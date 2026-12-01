@@ -57,14 +57,14 @@ public class Battle {
                         sc.next();
                     }
                     if (demon.ko) {                                 // Falls Dämon durch eigene Aktion KO, Effekte auflösen
-                        endSingleRoundEffects();
+                        endRoundEffectsDemon();
                         endLifelines();
                     }
                     checkVictory();                                 // Spieler hat Aktion ausgeführt, Prüfung auf Sieg, Flüche bei toten Gegnern aufösen
                     if (demon.ko && !encounter.beaten)              // Falls Dämon durch eigene Aktion KO und Kampf nicht gleichzeitig gewonnen, auf Niederlage prüfen
                         checkDefeat();
                 }                                                   // Ende Spielerzug
-                endSingleRoundEffects();                            // Effekte für diese Runde auflösen
+                endRoundEffectsDemon();                            // Effekte für diese Runde auflösen
 
                 //GEGNERZUG
                 while (!isPlayerTurn && !encounter.beaten) {
@@ -101,13 +101,14 @@ public class Battle {
                             }
                         }                                               // Ende Aktion einzelner Gegner
                         if (demon.ko) {                                 // Wenn Dämon besiegt, Effekte auflösen.
-                            endSingleRoundEffects();
+                            endRoundEffectsDemon();
                             endLifelines();
                         }
                         if (!e.ko)                                      // Keine Bestätigung nötig, wenn Aktion eines besiegten Gegners ausgefallen
                             enterToContinue();
                     }                                               // Ende Aktion Gegnerteam
-                    checkVictory();                                 // Check Victory nachdem Gegnerzug, falls letzter Gegner durch DOT besiegt
+                    endRoundEffectsEnemies();
+                    checkVictory();                                 // Check Victory nach Gegnerzug, falls letzter Gegner durch DOT besiegt
                     isPlayerTurn = true;
                 }
             } while (!demon.ko);                                    // Ende innerer Battle-Loop. Wiederholt, solange Dämon am Leben
@@ -214,6 +215,8 @@ public class Battle {
                 System.out.printf(" – Üble Saat (%d)", e.counterVSeed);
             if (e.doomed)
                 System.out.printf(" – Untergang (%d)", e.counterDoom);
+            if (e.soulGrabbed)
+                System.out.println(" – Seelendieb (1)");
             System.out.println();
         }
         System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
@@ -253,6 +256,8 @@ public class Battle {
                 System.out.printf(" – Üble Saat (%d)", e.counterVSeed);
             if (e.doomed)
                 System.out.printf(" – Untergang (%d)", e.counterDoom);
+            if (e.soulGrabbed)
+                System.out.println(" – Seelendieb (1)");
             System.out.println();
         }
     }
@@ -424,7 +429,7 @@ public class Battle {
                     } else if (Player.team.get(pick - 1).ko) {
                         System.out.printf("%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
                     } else {
-                        endSingleRoundEffects();
+                        endRoundEffectsDemon();
                         endLifelines();
                         Demon.summon(pick - 1);
                         inputValid = true;
@@ -443,8 +448,16 @@ public class Battle {
     }
 
     // Effekte beenden
-    public static void endSingleRoundEffects(){
+    public static void endRoundEffectsDemon(){
         demon.savage = false;
+    }
+    public static void endRoundEffectsEnemies(){
+        for (Enemy e : enemyTeam) {
+            if (e.soulGrabbed) {
+                e.soulGrabbed = false;
+                System.out.printf("Das Band zwischen Maleficarius und %s erlischt. \n", e.name);
+            }
+        }
     }
     public static void endLifelines(){
         for (Enemy e : enemyTeam) {
@@ -567,9 +580,9 @@ public class Battle {
         if (e.casts > 0) {
             for (Enemy f : enemyTeam) {
                 if (toHeal == null) {
-                    if (f.hp <= f.hpMax * 0.6f)
+                    if (!f.ko && f.hp <= f.hpMax * 0.6f)
                         toHeal = f;
-                } else if (f.hp < toHeal.hp) {
+                } else if (!f.ko && f.hp < toHeal.hp) {
                     toHeal = f;
                 }
             }

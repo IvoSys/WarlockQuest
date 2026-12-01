@@ -32,6 +32,8 @@ public abstract class Enemy {
     boolean carriesVSeed = false;
     int counterVSeed;
 
+    boolean soulGrabbed = false;
+
     int cry;
     int cryEnraged;
 
@@ -53,7 +55,7 @@ public abstract class Enemy {
             } else {
                 System.out.println(" und stirbt.");
                 if (onDeath != null)
-                    System.out.printf("%s: \"%s\"", name, onDeath);
+                    System.out.printf("%s: \"%s\"\n", name, onDeath);
                 die();
             }
         }
@@ -67,7 +69,7 @@ public abstract class Enemy {
         } else {
             System.out.println(" und stirbt.");
             if (onDeath != null)
-                System.out.printf("%s: \"%s\"", name, onDeath);
+                System.out.printf("%s: \"%s\"\n", name, onDeath);
             die();
         }
     }
@@ -125,6 +127,8 @@ public abstract class Enemy {
         inIronMaiden = false;
         if (carriesVSeed)
             BuildItems.viciousSeed.explode(this);
+        if (soulGrabbed)
+            BuildItems.soulreaper.reap(this);
     }
 
     //Standard-Angriff
@@ -537,7 +541,7 @@ class Boss01 extends Enemy{
     @Override
     public void battlecryEnraged(){
         cryEnraged++;
-        switch (cry) {
+        switch (cryEnraged) {
             case 1: System.out.println(name + ": \"Ich bin der Schild dieses Schlosses!\""); break;
             case 2: System.out.println(name + ": \"Ich bin das Feuer, mein Schwert ist die Flamme.\""); break;
             case 3: System.out.println(name + ": \"Mein Herz ist stärker als Euer Hass!\""); cryEnraged = 0; break;

@@ -12,6 +12,7 @@ public abstract class Spell {
     protected int mpCost;
     protected boolean aoe;
     protected boolean onDemon = false;
+    protected String noMana = "Der Zauber schlägt fehl – Maleficarius verfügt nicht über ausreichend Mana.";
 
     public Spell() {}
 
@@ -72,6 +73,7 @@ public abstract class Spell {
     public void tick(Enemy e) { }            // Verzögerte Wirkung setzt bei betroffenem Gegner ein
     public void ironMaiden(Enemy e) { }
     public void explode(Enemy e) { }
+    public void reap(Enemy e) { }
 }
 
 class Bloodletting extends Spell{
@@ -134,7 +136,7 @@ class Doom extends Spell {
             System.out.printf("Maleficarius belegt %s mit dem Fluch \"%s\". \n", target.name, name);
 
         } else {
-            System.out.println("Der Zauber schlägt fehl – Maleficarius verfügt nicht über ausreichend Mana.");
+            System.out.println(noMana);
         }
     }
 
@@ -177,7 +179,7 @@ class IronMaiden extends Spell {
             System.out.printf("Maleficarius belegt %s mit dem Fluch \"%s\". \n", target.name, name);
 
         } else {
-            System.out.println("Der Zauber schlägt fehl – Maleficarius verfügt nicht über ausreichend Mana.");
+            System.out.println(noMana);
         }
     }
 
@@ -214,7 +216,7 @@ class Lifeline extends Spell {
 
             System.out.printf("Maleficarius knüpft ein magisches Band zwischen %s und %s. \n", target.name, Battle.demon.name);
         } else {
-            System.out.println("Der Zauber schlägt fehl – Maleficarius verfügt nicht über ausreichend Mana.");
+            System.out.println(noMana);
         }
     }
 
@@ -234,7 +236,7 @@ class Lifeline extends Spell {
 
         System.out.printf("Über die Lebenslinie fließen %d HP von %s zu %s. \n", hpRestored, e.name, Battle.demon.name);
         if (e.ko)
-            System.out.println(e.name + " verwelkt unter der Blutmagie, das Lebenm wurde vollstänig entzogen.");
+            System.out.println(e.name + " verwelkt unter der Blutmagie, das Leben wurde vollstänig entzogen.");
         if (!e.ko && !e.lifelined) {
             System.out.println("Die Lebenslinie erlischt.");
         }
@@ -250,7 +252,7 @@ class Soulreaper extends Spell {
 
     public Soulreaper() {
         name = "Seelendieb";
-        desc = "Stiehlt die Seele eines geschwächten Feindes. \nAuf einen Gegner mit unter 20 % HP angewendet, \nstirbt dessen Körper sofort und seine Seele füllt deinen Manavorrat.";
+        desc = "Kann auf einen Gegner gewirkt werden, um nach seiner Seele zu greifen. \nStirbt dieser Gegner bis zum Ende dieser Runde, wird seine Seele in Mana umgewandelt.";
         textWhenLearned = "Du erlernst den Zauber \"Seelendieb\".";
         str = Player.spellpower * 2;
         mpCost = 0;
@@ -262,22 +264,28 @@ class Soulreaper extends Spell {
         Enemy target = Player.room.encounter.enemyTeam.get(enemyIndex);
 
         if (Player.applyMpCost(mpCost)) {
-            if (target.hp <= target.hpMax * 0.2f) {
-                System.out.println("Ein blaues Band spannt sich zwischen deinem Finger und der Brust des Gegners. \n" + target.name + " fällt leblos zu Boden und Maleficarius fühlt sich um " + str + " MP erfrischt.");
-                Player.mp += str;
-                if (Player.mp > Player.mpMax) {
-                    Player.mp = Player.mpMax;
-                }
-                target.die();
-            } else {
-                System.out.println("Der Zauber zeigt keine Wirkung.");
-            }
-
+            target.soulGrabbed = true;
+            System.out.println("Ein ätherisches Band spannt sich zwischen Maleficarius' ausgestreckter Hand und " + target.name + ".");
         } else {
-            System.out.println("Der Zauber schlägt fehl – Maleficarius verfügt nicht über ausreichend Mana.");
+            System.out.println(noMana);
         }
     }
+
+    @Override
+    public void reap (Enemy e) {
+        e.soulGrabbed = false;
+        Player.mp += str;
+        if (Player.mp > Player.mpMax)
+            Player.mp = Player.mpMax;
+        System.out.printf("Maleficarius stiehlt die Seele von %s und fühlt sich um %d MP erfrischt.\n", e.name, str);
+    }
+
 }
+
+
+
+
+
 
 class ViciousSeed extends Spell {
 
@@ -291,6 +299,7 @@ class ViciousSeed extends Spell {
         aoe = false;
     }
 
+    @Override
     public void cast(int enemyIndex) {
         Enemy target = Player.room.encounter.enemyTeam.get(enemyIndex);
 
@@ -299,7 +308,7 @@ class ViciousSeed extends Spell {
             target.counterVSeed = dur;
             System.out.printf("Maleficarius pflanzt einen Keim des Übels in %s, der in %d Runden aufspringen wird. \n", target.name, dur);
         } else {
-            System.out.println("Der Zauber schlägt fehl – Maleficarius verfügt nicht über ausreichend Mana.");
+            System.out.println(noMana);
         }
     }
 

@@ -12,7 +12,7 @@ public class Story {
 
     public static void inputLine() {
         System.out.print("> ");
-        Story.input = Story.sc.nextLine().toLowerCase().trim();
+        input = sc.nextLine().toLowerCase().trim();
     }
 
     public static void enterToContinue() {
@@ -67,8 +67,7 @@ class Daimon extends Story {
                             [4]\t Ich hasse den König.
                             [0]\t (Schweigen)"""
             );
-            System.out.print("> ");
-            input = sc.nextLine().toLowerCase().trim();
+            inputLine();
             switch (input) {
                 case "1":
                     System.out.println("DAIMON: \"Und ich kann meinen richtigen Namen nicht leiden. Hat dich aber auch nicht interessiert. \nIm Gegenteil, der Herr Liebwerk muss natürlich ein Riesending darum aufziehen, mit Beschwörungsformel und allem. \nTja.\"");
@@ -114,8 +113,7 @@ class Daimon extends Story {
                             [4]\t Ich muss ganz von vorne anfangen.
                             [0]\t (Schweigen)"""
             );
-            System.out.print("> ");
-            input = sc.nextLine().toLowerCase().trim();
+            inputLine();
             switch (input) {
                 case "1":
                     System.out.println("In gespielter Bestürzung wirft sich Daimon einen Handrücken vor die Stirn.");
@@ -165,8 +163,7 @@ class Daimon extends Story {
                         [4]\t Kannst du den Wärter mit Dämonenmagie in Brand stecken?
                         [0]\t (Lieber schweigen)"""
         );
-        System.out.print("> ");
-        input = sc.nextLine().toLowerCase().trim();
+        inputLine();
         switch (input) {
             case "1": System.out.println("DAIMON: \"Na klar, Chef!\""); break;
             case "2": System.out.println("DAIMON: \"Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.\""); break;
@@ -198,8 +195,7 @@ class Daimon extends Story {
                         "[1]\t … \n" +
                         "[2]\t … danke. "
         );
-        System.out.print("> ");
-        input = sc.nextLine().toLowerCase().trim();
+        inputLine();
         switch (input) {
             case "1": System.out.println("DAIMON: \"Meh, was hab ich erwartet.\""); break;
             case "2": System.out.println("DAIMON: \"Na, das hat doch gar nicht weh getan!\""); break;
@@ -217,8 +213,7 @@ class Daimon extends Story {
                         [2]\t Was … bist du eigentlich?
                         [3]\t Kannst du die Wachen mit deinen Dämonenklauen ist Stücke reißen?
                         [0]\t (Lieber schweigen)""");
-        System.out.print("> ");
-        input = sc.nextLine().toLowerCase().trim();
+        inputLine();
         switch (input) {
             case "1":
                 System.out.println("DAIMON: \"Na klar, Chef!\"");
@@ -325,7 +320,7 @@ class Descriptions extends Story {
             Im Süden liegt der Kerker. Im Norden geht es zur Wachkantine.
             """;
     static String descSolved012;
-    static String daimon012 = "DAIMON: \"Schau dir meine Arme an – dünn wie Zahnstocher! Ganz zu schweigen von den welken Lauchstangen, die dir aus den Schultern wuchern. \nWenn du den Wachen ohne Argumentationsverstärker vor den Knüppel kommst, machen sie Hexerkompott aus dir.\"";
+    static String daimon012 = "DAIMON: \"Schau dir meine Arme an – dünn wie Zahnstocher! Ganz zu schweigen von den welken Lauchstangen, die dir aus den Schultern wuchern. \nWenn du den Wachen ohne Argumentationsverstärker vor den Knüppel kommst, machen sie Ketzerkompott aus dir.\"";
     static String daimonB012 = "DAIMON: \"Jetzt hast du endlich SO einen Dämon. Also Mal, was hält dich noch – grau ist alle Theorie!\"";
     static String daimonSolved012;
     static String solved012 = "Platzhalter in Story-Klasse";
@@ -681,6 +676,56 @@ class Dialogue extends Story {
 
     }
 
+    public static void riddleLife(){
+        System.out.println("Was wird kürzer, je länger es wird?");
+        inputLine();
+        if (input.toLowerCase().contains("leben")) {
+            System.out.println("Genau, das Leben.");
+        } else {
+            System.out.println("Hmm, nee.");
+        }
+    }
+
+    public static void riddleWater(){
+        System.out.println("Was ist vor dem Waschen sauber und danach schmutzig?");
+        inputLine();
+        if (input.toLowerCase().contains("wasser")) {
+            System.out.println("Genau, das Wasser.");
+        } else {
+            System.out.println("Hmm, nee.");
+        }
+    }
+
+    public static void riddleFalsch(){
+        System.out.println("Welches Wort wird immer falsch geschrieben?");
+        inputLine();
+        if (input.toLowerCase().contains("falsch")) {
+            System.out.println("Genau, das Wort \"falsch\".");
+        } else {
+            System.out.println("Hmm, nee.");
+        }
+    }
+
+    public static void riddleBottle(){
+        System.out.println("Ich habe einen Hals, aber keinen Kopf. \nIch habe einen Bauch, aber keine Beine. \nWas bin ich?");
+        inputLine();
+        if (input.toLowerCase().contains("flasche")) {
+            System.out.println("Genau, eine Flasche.");
+        } else {
+            System.out.println("Hmm, nee.");
+        }
+    }
+
+    public static void riddleHole(){
+        System.out.println("Was wird weniger, je mehr man wegnimmt?");
+        inputLine();
+        if (input.toLowerCase().contains("loch")) {
+            System.out.println("Genau, ein Loch.");
+        } else {
+            System.out.println("Hmm, nee.");
+        }
+    }
+
 }
 
 class Intro extends Story {
@@ -689,10 +734,11 @@ class Intro extends Story {
         System.out.println(
                 """
                         Dieses Mal ist der König zu weit gegangen!
-                        Du, Maleficarius Liebwerk, der größte Hexenmeister, Alchemist und Dämonologe im Diesseits, sollst "ethisch nicht mehr tragbar" sein?! Lächerlich!
-                        Wo stünde dieses kümmerliche Reich schon ohne deine Forschung? "Aber Meister Liebwerk, Ihr lÄsTeRt DeR ScHöPfUnG GoTtEs!". Pahh!
+                        Du, Maleficarius Liebwerk, der größte Hexenmeister, Alchemist und Dämonologe im Diesseits,
+                        sollst "ethisch nicht mehr tragbar" sein?! Lächerlich! Wo stünde dieses kümmerliche Reich
+                        schon ohne deine Forschung? "Aber Meister Liebwerk, Ihr lÄsTeRt DeR ScHöPfUnG GoTtEs!". Pahh!
                         
-                        Und dann haben sie dich in den Kerker geworfen. Bauerntrampel ohne Ambition oder Vorstellungskraft!
+                        Und dann haben sie dich in den Kerker geworfen. Bauerntrampel ohne Ambition oder Vorstellungskraft! 
                         Es wird Zeit, den König über kleiner Flamme zu rösten!
                         
                         Dein Kopf brodelt vor Wut. Erst einmal solltest du wieder zu klaren Gedanken kommen.
@@ -731,7 +777,7 @@ class Tutorials extends Story {
                         \t\t\t\t\t|\t\t\t\t\t|               
                         Person ansprechen\t| (A)nsprechen \t\t| Beginnt ein Gespräch, wenn eine interessierte Person anwesend ist. 
                         \t\t\t\t\t|\t\t\t\t\t|
-                        Status anzeigen\t\t| (S)tatus\t\t\t| Zeigt den Stand von Lebens- und Magiepunkten an.
+                        Status anzeigen\t\t| (S)tatus\t\t\t| Zeigt den Stand von Lebenspunkten (HP) und Mana (MP) an.
                         Zauberbuch\t\t\t| (Z)auber\t\t\t| Listet die von dir gelernten Zauber auf, nutze sie im Kampf.
                         Codex infernalis\t| (C)odex\t\t\t| Öffnet das Nachschlagewerk zu den dir dienenden Dämonen.
                         Inventar zeigen\t\t| (I)tems\t\t\t| Zeigt an, welche Gegenstände du besitzt.
@@ -778,7 +824,7 @@ class Tutorials extends Story {
                         Zu Beginn des Kampfes beschwörst du einen Dämon. Wenn du am Zug bist, wird eine Liste mit Optionen angezeigt.
                         Oben stehen die Fähigkeiten des Dämons, unter der gestrichelten Linie die Möglichkeiten von Maleficarius.
                         Nach deinem Dämon sind die Gegner an der Reihe. Soll Maleficarius handeln, kann er dies vor dem Dämon tun,
-                        ohne dass dessen Zug verfällt. Einen Zauber zu wirken, kostet Manapunkte (MP).
+                        ohne dass dessen Zug verfällt. Einen Zauber zu wirken, kostet Mana (MP).
                         
                         Beispiel für eine Kampfsituation:
                         

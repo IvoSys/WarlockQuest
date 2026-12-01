@@ -229,6 +229,7 @@ class Minotauros extends Demon{
 
     @Override
     public void selfBuff() {
+        roar = 0;
         isRoar = true;
         System.out.println("Minotauros brüllt markerschütternd, eine unmissverständliche Drohung.");
     }

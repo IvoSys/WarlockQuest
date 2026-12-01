@@ -73,7 +73,7 @@ public class BuildItems {
     static Spell soulreaper = new Soulreaper();
     static Spell viciousSeed = new ViciousSeed();
 
-    static Spell[] allSpells = {bloodletting, doom, lifeline, soulreaper, viciousSeed};
+    static Spell[] allSpells = {bloodletting, soulreaper, lifeline, viciousSeed, doom};
     static ArrayList<Spell> freeSpells = new ArrayList<>(Arrays.asList(allSpells));
 
     //General Items
