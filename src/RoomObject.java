@@ -8,28 +8,29 @@ public class RoomObject {
     String descEmpty;                       // Wenn kein loot (mehr) vorhanden, Beschreibung ohne Hinweis auf loot.
     String tryLoot;                         // Textausgabe, wenn Spieler versucht, Raumobjekt zu nehmen.
     Item loot;
-    // sogar noch verwendbar machen mit Verwenden-Methode und Switch-Case?
-
+    int useID;                              // Wenn != 0, dann verwendbar
 
     // Konstruktoren mit 1/2/3/4 ansprechbaren Namen
-    public RoomObject(String name, String descFull, String descEmpty, String tryLoot, Item loot) {
+    public RoomObject(String name, String descFull, String descEmpty, String tryLoot, Item loot, int useID) {
         this.name = name;
         this.descFull = descFull;
         this.descEmpty = descEmpty;
         this.tryLoot = tryLoot;
         this.loot = loot;
+        this.useID = useID;
     }
 
-    public RoomObject(String name, String name2, String descFull, String descEmpty, String tryLoot, Item loot) {
+    public RoomObject(String name, String name2, String descFull, String descEmpty, String tryLoot, Item loot, int useID) {
         this.name = name;
         this.name2 = name2;
         this.descFull = descFull;
         this.descEmpty = descEmpty;
         this.tryLoot = tryLoot;
         this.loot = loot;
+        this.useID = useID;
     }
 
-    public RoomObject(String name, String name2, String name3, String descFull, String descEmpty, String tryLoot, Item loot) {
+    public RoomObject(String name, String name2, String name3, String descFull, String descEmpty, String tryLoot, Item loot, int useID) {
         this.name = name;
         this.name2 = name2;
         this.name3 = name3;
@@ -37,9 +38,10 @@ public class RoomObject {
         this.descEmpty = descEmpty;
         this.tryLoot = tryLoot;
         this.loot = loot;
+        this.useID = useID;
     }
 
-    public RoomObject(String name, String name2, String name3, String name4, String descFull, String descEmpty, String tryLoot, Item loot) {
+    public RoomObject(String name, String name2, String name3, String name4, String descFull, String descEmpty, String tryLoot, Item loot, int useID) {
         this.name = name;
         this.name2 = name2;
         this.name3 = name3;
@@ -48,6 +50,7 @@ public class RoomObject {
         this.descEmpty = descEmpty;
         this.tryLoot = tryLoot;
         this.loot = loot;
+        this.useID = useID;
     }
 
 

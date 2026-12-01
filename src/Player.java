@@ -274,10 +274,12 @@ public class Player {
 
     public static void showSpells() {
         boolean empty = true;
+        int count = 0;
         System.out.println("======================= ZAUBERBUCH =======================");
         System.out.println("Wirke diese Zauber IM KAMPF gegen MP: \n");
         for (Spell i : spellbook) {
-            System.out.printf("%s \n", i.name.toUpperCase());
+            count++;
+            System.out.printf("%d) %s \n", count, i.name.toUpperCase());
             System.out.printf("Manakosten: %d ", i.mpCost);
             if (i.dur != 0)
                 System.out.printf("\t\tDauer: %d Runden\n", i.dur);

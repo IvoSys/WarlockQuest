@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class WarlockQuest {
 
-    static String version = "v0.5.5";
+    static String version = "v0.5.6";
 
     static Scanner sc = new Scanner(System.in);
     static String input;
@@ -18,18 +18,16 @@ public class WarlockQuest {
         ASCII.title();
         Intro.intro();
 
-        //KAMPF-TEST: einmal "g.w" für Encounter
+        /*KAMPF-TEST: einmal "g.w" für Encounter
         Player.curX = 2;
         Player.curY = 2;
         Player.curZ = 2;
         Player.cheatAllDemsAndSpells();
-        //KAMPF-TEST ENDE
+        //KAMPF-TEST ENDE*/
 
-        /*
         Daimon.intro();
         Daimon.intro2();
         Intro.needHelp();
-        */
 
         gameLoop();
     }
@@ -47,8 +45,7 @@ public class WarlockQuest {
                 }
                 Player.moved = false;
             }
-            System.out.print("\n+++ Zeit zu handeln! +++ \n> ");
-            WarlockQuest.input = WarlockQuest.sc.nextLine().toLowerCase().trim();
+            CTA();
             if (input.equals("d") || input.equals("daimon")){
                 Daimon.speak();                                                                                         // Daimon
             } else if (input.equals("a") || input.equals("ansprechen")){
@@ -72,7 +69,7 @@ public class WarlockQuest {
                     } else if (inputSplit[1].contains("tasche") || inputSplit[1].contains("behälter")) {
                         Item.unpack(inputSplit[1]);                                                                     // Entpacke Bündel
                     } else {
-                        Player.room.unlockOrSolve(inputSplit[1]);                                                       // aufschließen/lösen
+                        Player.room.useItem(inputSplit[1]);                                                       // aufschließen/lösen
                     }
                 } else if (inputSplit[0].equals("b")) {
                     Player.examine(inputSplit[1]);                                                                      // Betrachte Item
@@ -109,6 +106,78 @@ public class WarlockQuest {
                 System.out.println("Sprich deutlich!");
             }
         }
+    }
+
+    /* ALTERNATIVE MIT CASE
+    public static void gameLoopCase(){
+        while (true){
+            Player.room = BuildCastle.castle[Player.curZ][Player.curY][Player.curX];
+            //if (Player.curZ >= 1)
+            //demoFinished();
+            if (Player.moved) {
+                Room.describe();
+                if (Player.room.encounter != null && !Player.room.encounterBeaten) {
+                    Battle.fight();
+                }
+                Player.moved = false;
+            }
+            CTA();
+
+            if (!input.contains(".")) {
+                switch (input) {
+                    case "daimon":
+                    case "d":
+                        break;
+                    case "ansprechen":
+                    case "a":
+                        break;
+                    case "items":
+                    case "i":
+                        break;
+                    case "status":
+                    case "s":
+                        break;
+                    case "zauber":
+                    case "z":
+                        break;
+                    case "raum":
+                    case "r":
+                        break;
+                    case "codex":
+                    case "c":
+                        break;
+                    case "hilfe":
+                    case "h":
+                        break;
+                    case "kampf":
+                    case "credits":
+                    case "tipp":
+                    case "ende":
+                    case "gib mir einfach die lösungen":
+                    case "ich bin der geist, der stets verneint!":
+                    default:
+                        System.out.println("Sprich deutlich!");
+                        break;
+                }
+            } else {
+                inputSplit = input.split("\\.", 3);
+                switch (inputSplit[0]) {
+                    case "g":
+                    case "b":
+                    case "n":
+                    case "v":
+                    case "k":
+                    default:
+                        System.out.println("Du redest wirr!");
+                        break;
+                }
+            }
+        }
+    } */
+
+    public static void CTA(){
+        System.out.print("\n+++ Zeit zu handeln! +++ \n> ");
+        input = sc.nextLine().toLowerCase().trim();
     }
 
     public static void credits(){

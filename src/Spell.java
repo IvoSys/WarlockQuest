@@ -4,6 +4,7 @@ public abstract class Spell {
 
     Random rnd = new Random();
 
+    protected int id;                       //Für Sortierung
     protected String name;
     protected String desc;
     protected String textWhenLearned;
@@ -33,7 +34,7 @@ public abstract class Spell {
             System.out.println("Dann überträgst du die Formel auf eine neue Seite deines Zauberbuchs.");
             System.out.println("Die Schriftrolle verbrennt unter deinen Fingern und du lernst den Zauber \"" + toLearn.name + "\".");
         }
-
+        sortSpells();
     }
     public static void learnOnUse(String nameScroll) {              //Zauber lernen, wenn Schriftrolle VERWENDEN
         Spellscroll toUse = null;
@@ -65,6 +66,23 @@ public abstract class Spell {
                 System.out.println("Die Schriftrolle verbrennt unter deinen Fingern und du lernst den Zauber \"" + toLearn.name + "\".");
             }
         }
+        sortSpells();
+    }
+    public static void sortSpells() {
+        Spell temp;
+        boolean changed;
+
+        do {
+            changed = false;
+            for (int i = 0; i < (Player.spellbook.size()-1); i++){
+                if (Player.spellbook.get(i).id > Player.spellbook.get(i+1).id){
+                    temp = Player.spellbook.get(i);
+                    Player.spellbook.set(i, Player.spellbook.get(i+1));
+                    Player.spellbook.set(i+1, temp);
+                    changed = true;
+                }
+            }
+        } while (changed);
     }
 
     public void cast(int enemyIndex) { }     // Single target
@@ -74,12 +92,14 @@ public abstract class Spell {
     public void ironMaiden(Enemy e) { }
     public void explode(Enemy e) { }
     public void reap(Enemy e) { }
+
 }
 
 class Bloodletting extends Spell{
     static float savageBonus = 1.3f;
 
     public Bloodletting() {
+        id = 1;
         name = "Aderlass";
         desc = "Opfert Lebenspunkte deines Dämons, um deine Manareserven aufzufüllen. \nDer Dämon wird außerdem wütend und verursacht in dieser Runde höheren Schaden.";
         textWhenLearned = "Du erlernst den Zauber \"Aderlass\".";
@@ -118,6 +138,7 @@ class Bloodletting extends Spell{
 class Doom extends Spell {
 
     public Doom() {
+        id = 5;
         name = "Untergang";
         desc = "Verflucht einen Gegner, sodass er über mehrere Runden hinweg stetig ansteigenden Schaden erleidet.";
         textWhenLearned = "Du erlernst den Zauber \"Untergang\".";
@@ -197,6 +218,7 @@ class IronMaiden extends Spell {
 class Lifeline extends Spell {
 
     public Lifeline() {
+        id = 3;
         name = "Lebenslinie";
         desc = "Spannt ein magisches Band zwischen deinem Dämon und einem Gegner. \nIn den folgenden Runden geht vor jeder Aktion dieses Gegners \nLebenskraft von ihm auf deinen Dämon über.";
         textWhenLearned = "Du erlernst den Zauber \"Lebenslinie\".";
@@ -251,6 +273,7 @@ class RaiseUndead extends Spell {
 class Soulreaper extends Spell {
 
     public Soulreaper() {
+        id = 2;
         name = "Seelendieb";
         desc = "Kann auf einen Gegner gewirkt werden, um nach seiner Seele zu greifen. \nStirbt dieser Gegner bis zum Ende dieser Runde, wird seine Seele in Mana umgewandelt.";
         textWhenLearned = "Du erlernst den Zauber \"Seelendieb\".";
@@ -282,14 +305,10 @@ class Soulreaper extends Spell {
 
 }
 
-
-
-
-
-
 class ViciousSeed extends Spell {
 
     public ViciousSeed() {
+        id = 4;
         name = "Üble Saat";
         desc = "Pflanzt einen Keim in einem Gegner ein, der nach Ablauf der Dauer \noder mit Tod des Gegners aufplatzt und bei allen Gegnern Schaden verursacht.";
         textWhenLearned = "Du erlernst den Zauber \"Üble Saat\".";

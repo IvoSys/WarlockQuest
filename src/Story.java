@@ -787,10 +787,10 @@ class Tutorials extends Story {
                         Betrachte Item\t\t| B.[Item]\t\t\t| Zeigt eine genauere (B)eschreibung zu Gegenständen im Inventar 
                         \t\t\t\t\t|\t\t\t\t\t| \toder Objekten im aktuellen Raum an.
                         \t\t\t\t\t|\t\t\t\t\t|
-                        Verwende Item \t\t| V.[Item]\t\t\t| Verwendet einen Gegenstand IM INVENTAR:                         
-                        \t\t\t\t\t|\t\t\t\t\t| \t· Verwende Schlüssel und sonstige Items, um sie im aktuellen Raum anzuwenden.
+                        Verwende Item \t\t| V.[Item]\t\t\t| Verwendet einen Gegenstand im Inventar oder im aktuellen Raum:                         
                         \t\t\t\t\t|\t\t\t\t\t| \t· Verwende Schriftrollen und Formeln, um die darin verborgenen Künste zu erlernen.
                         \t\t\t\t\t|\t\t\t\t\t| \t· Verwende Taschen und Behälter, um die Inhalte auszupacken und ins Inventar zu legen.
+                        \t\t\t\t\t|\t\t\t\t\t| \t· Verwende Schlüssel und sonstige Items, um sie im aktuellen Raum anzuwenden.
                         \t\t\t\t\t|\t\t\t\t\t| \tz. B. "v.Zellenschlüssel", "v.Schriftrollenbehälter"
                         \t\t\t\t\t|\t\t\t\t\t|
                         Kombiniere Items\t| K.[Item].[Item]\t| Kombiniert zwei Items aus dem Inventar miteinander,
@@ -821,21 +821,25 @@ class Tutorials extends Story {
                 """
                         ================================================= KAMPFTUTORIAL =================================================
                         Maleficarius lässt einen Dämonen für sich kämpfen und unterstützt ihn mit Hexerei.
+                        
                         Zu Beginn des Kampfes beschwörst du einen Dämon. Wenn du am Zug bist, wird eine Liste mit Optionen angezeigt.
                         Oben stehen die Fähigkeiten des Dämons, unter der gestrichelten Linie die Möglichkeiten von Maleficarius.
                         Nach deinem Dämon sind die Gegner an der Reihe. Soll Maleficarius handeln, kann er dies vor dem Dämon tun,
                         ohne dass dessen Zug verfällt. Einen Zauber zu wirken, kostet Mana (MP).
                         
+                        Jeder Dämon verfügt über drei Fähigkeiten: Einen Angriff gegen einen Gegner,
+                        einen Angriff gegen alle Gegner und eine Fähigkeit, die den Dämon selbst verstärkt.
+                        
                         Beispiel für eine Kampfsituation:
                         
                         [NAME GEGNERTEAM]
-                        Soldat Max\t(53/80 HP) \t\t\t\t\t<--- Name und Lebenspunkte der Gegner
-                        Soldat Jörg\t(63/80 HP) – Üble Saat (2)\t<--- Auf Gegner wirkende Zauber und verbleibende Dauer
-                        Soldatin Franziska\t(80/80 HP)\t\s
+                        Wache Alfred\t(23/50 HP) \t\t\t\t\t<--- Name und Lebenspunkte der Gegner
+                        Wache Helga\t(45/50 HP) – Üble Saat (2)\t<--- Auf Gegner wirkende Zauber und verbleibende Dauer
+                        Wache Wenzel\t(50/50 HP)\t\s
                         
                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         
-                        [NAME DÄMON] \t(67/100 HP)\t\t<--- Name und Lebenspunkte des aktiven Dämons
+                        [NAME DÄMON] \t(87/120 HP)\t\t<--- Name und Lebenspunkte des aktiven Dämons
                         [1] [Einzelangriff]\t\t\t\t<--- Dämon-Angriff gegen einzelnen Gegner
                         [2] [Flächenangriff]\t\t\t<--- Dämon-Angriff gegen alle Gegner
                         [3] [Selfbuff]\t\t\t\t\t<--- Dämon wirkt eine Fähigkeit auf sich selbst
@@ -848,9 +852,6 @@ class Tutorials extends Story {
                         
                         Den meisten konventionellen Angriffen kann mit gewisser Chance ausgewichen werden.
                         Die Flüche eines Hexenmeisters binden sich an die Seele eines Wesens und verfehlen niemals.
-                        
-                        Jeder Dämon verfügt über drei Fähigkeiten: Einen Angriff gegen einen Gegner,
-                        einen Angriff gegen alle Gegner und eine Fähigkeit, die den Dämon selbst verstärkt.
                         
                         Du kannst einen neuen Dämon beschwören, anschließend sind aber zuerst die Gegner an der Reihe.
                         Zu jedem Zeitpunkt kann nur ein Dämon im Kampf sein.
