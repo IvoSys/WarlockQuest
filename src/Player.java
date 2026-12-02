@@ -2,8 +2,6 @@ import java.util.ArrayList;
 
 public class Player {
 
-    static String name = "Maleficarius";
-
     static int mp = 50;
     static int mpMax = 50;
     static int spellpower = 10;
@@ -51,7 +49,6 @@ public class Player {
             System.out.println("Hier geht es nicht weiter.");
         }
     }
-
     public static void examine(String input) {
         boolean inInv = false;
         boolean inRoomLoot = false;
@@ -61,8 +58,6 @@ public class Player {
         for (Item i : inv) {                                // Inventar durchsuchen,
             if (input.contains(i.name.toLowerCase())) {     // bei Treffer Beschreibung ausgeben
                 System.out.println(i.desc);
-                //if (i == BuildItems.belongings)
-                //    showCoreItems();
                 if (i == BuildItems.bagAlche)               // Bei bestimmten Items außerdem Methode starten
                     showIngredients();
                 else if (i == BuildItems.bagPotions)
@@ -110,7 +105,7 @@ public class Player {
         }
 
         if (!inInv && !inRoomLoot && !inRoomObjects) {      // Will Spieler vll mehr über eine Person wissen?
-            if (input.equals(Player.name.toLowerCase()) || input.equals("maleficarius") || input.equals("mal")) {
+            if (input.equals("maleficarius") || input.equals("mal")) {
                 System.out.println(Descriptions.malDesc);
                 isPerson = true;
             } else if (input.equals("daimon")) {
@@ -123,7 +118,6 @@ public class Player {
         if (!inInv && !inRoomLoot && !inRoomObjects && !isPerson)        // Zonk
             System.out.println("Nicht zu finden.");
     }
-
     public static void loot(String input) {
         boolean received = false;
         boolean lootExists = false;
@@ -247,7 +241,21 @@ public class Player {
         }
         System.out.println("==============================================");
     }
-
+    public static void showIngredients() {
+        boolean noIngred = true;
+        System.out.println("=============== ALCHEMIEZUTATEN ==============");
+        System.out.println("Braue Tränke aus diesen Zutaten:");
+        for (Item i : inv) {
+            if (i instanceof Ingredience) {
+                System.out.printf("· %s [%d] \n", i.name, i.num);
+                noIngred = false;
+            }
+        }
+        if (noIngred) {
+            System.out.println("[Keine einzige Zutat]");
+        }
+        System.out.println("==============================================");
+    }
     public static void showDemons() {
         System.out.println("==================== CODEX INFERNALIS ====================");
         System.out.println("Das Nachschlagewerk zu den dir dienenden Dämonen.\n");
@@ -271,7 +279,6 @@ public class Player {
         System.out.println("Das Teufelchen auf deiner Schulter.");
         System.out.println("==========================================================");
     }
-
     public static void showSpells() {
         boolean empty = true;
         int count = 0;
@@ -293,23 +300,6 @@ public class Player {
         }
         System.out.println("==========================================================");
     }
-
-    public static void showIngredients() {
-        boolean noIngred = true;
-        System.out.println("=============== ALCHEMIEZUTATEN ==============");
-        System.out.println("Braue Tränke aus diesen Zutaten:");
-        for (Item i : inv) {
-            if (i instanceof Ingredience) {
-                System.out.printf("· %s [%d] \n", i.name, i.num);
-                noIngred = false;
-            }
-        }
-        if (noIngred) {
-            System.out.println("[Keine einzige Zutat]");
-        }
-        System.out.println("==============================================");
-    }
-
     public static void showPotions() {
         boolean noPotion = true;
         System.out.println("=================== TRÄNKE ===================");
@@ -326,19 +316,9 @@ public class Player {
         }
         System.out.println("==============================================");
     }
-
-    public static void showCoreItems() {
-        for (Item i : inv) {
-            if (i instanceof CoreItem) {
-                System.out.printf("· %s \n", i.name);
-            }
-        }
-        System.out.println("\nSieh dir deine Besitztümer jederzeit genauer an.");
-    }
-
     public static void showStatus() {
         System.out.println("=============== STATUS ===============");
-        System.out.printf("%s: \t%d/%d MP \n", name, mp, mpMax);
+        System.out.printf("Maleficarius: \t%d/%d MP \n", mp, mpMax);
         System.out.printf("Hexenmeister der Stufe %d \n", level);
         System.out.printf("Zaubermacht: %d \n", spellpower);
         System.out.println("--------------------------------------");
@@ -406,9 +386,9 @@ public class Player {
         }
 
         if (alreadyMax) {
-            System.out.println(name + " kann nicht mehr stärker werden.");
+            System.out.println("Maleficarius kann nicht mehr stärker werden.");
         } else {
-            System.out.println(name + " und seine Dämonen steigen auf Stufe " + level + " auf.");
+            System.out.println("Maleficarius und seine Dämonen steigen auf Stufe " + level + " auf.");
         }
 
         return !alreadyMax;
@@ -423,26 +403,6 @@ public class Player {
             return false;
         }
     }
-
-
-    //CleanUpInv() funktioniert nicht richtig!!!
-    /*public static void cleanUpInv() {
-        boolean merge;
-        // Schleife von hinten nach vorne durchlaufen, damit keine Fehler entstehen,
-        // wenn sich die Indexe durch Löschen eines Eintrags verschieben
-        for (int i = inv.size() - 1; i >= 1; i--) {
-            for (int j = i - 1; j >= 0; j--) {
-                if (inv.get(i).name.equals(inv.get(j).name)) {
-                    inv.get(j).num += inv.get(i).num;
-                    inv.remove(i);
-                    break;
-                }
-            }
-        }
-        System.out.println("Gegenstände aufgeräumt.");
-    }
-
-     */
 
     public static void cheatAllDemsAndSpells() {
         for (Demon d : BuildItems.freeDem)

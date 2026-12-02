@@ -128,8 +128,8 @@ class Minotauros extends Demon{
     protected int roar = 0;
 
     public Minotauros() {
-        name = Descriptions.trueNameDem01;
-        nameList = Descriptions.trueNameDem01;
+        name = Riddles.trueNameDem01;
+        nameList = Riddles.trueNameDem01;
         altName = "der Gehörnte";
         desc = "Ein aufrecht gehender Stier, bewaffnet mit einer mächtigen Streitaxt. ";
         textWhenSummoned = "Aus Fleisch, Knochen und kochendem Blut formt sich der Körper eines gehörnten Untiers. Wut lodert in seinen Augen.";
@@ -247,8 +247,8 @@ class Efreet extends Demon{
     protected String aoeAttackBattleDescBlazing;
 
     public Efreet() {
-        name = Descriptions.trueNameDem02;
-        nameList = (Descriptions.trueNameDem02 + "\t");
+        name = Riddles.trueNameDem02;
+        nameList = (Riddles.trueNameDem02 + "\t");
         altName = "die Entflammte";
         desc = "Ein Geistwesen, geschaffen aus rauchlosem Feuer.";
         textWhenSummoned = "Flammen ziehen sich in einem Strudel zusammen und bilden eine Frau in roten Seidengewändern. Ihre goldenen Armreife glühen heiß.";
@@ -309,8 +309,8 @@ class Abaddon extends Demon{
     Random rnd = new Random();
 
     public Abaddon() {
-        name = Descriptions.trueNameDem03;
-        nameList = Descriptions.trueNameDem03;
+        name = Riddles.trueNameDem03;
+        nameList = Riddles.trueNameDem03;
         altName = "der Abgründige";
         desc = "Der gefallene Engel, der zurückblickt, wenn du tief in den Schlund schaust.";
         textWhenSummoned = "Aus den Schatten tritt eine verhüllte Gestalt. Eine schwarze Pfütze \nwandert an ihren Füßen mit ihr, dünne Tentakel züngeln daraus hevor.";

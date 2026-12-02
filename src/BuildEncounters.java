@@ -6,8 +6,8 @@ public class BuildEncounters {
     static Enemy guard03 = new Guard("Wache Helga", "dem Knüppel", 50, 5, 5, 0);
     static Enemy guard04 = new Guard("Wache Wenzel", "dem Knüppel", 50, 5, 5, 0);
     static Enemy guard05 = new Guard("Wache Bertha", "dem Knüppel", 50, 5, 5, 0);
-    static Enemy guard06 = new Guard("Wache Hedwig", "dem Knüppel", 50, 5, 5, 0);
-    static Enemy guard07 = new Guard("Wache Hans", "dem Knüppel", 50, 5, 5, 0);
+    static Enemy guard06 = new Guard("Wache Hans", "dem Knüppel", 50, 5, 5, 0);
+    static Enemy guard07 = new Guard("Wache Hedwig", "dem Knüppel", 50, 5, 5, 0);
     static Enemy guard08 = new Guard("Wache XX", "dem Knüppel", 50, 5, 5, 0);
     static Enemy guard09 = new Guard("Wache XY", "dem Knüppel", 50, 5, 5, 0);
 
@@ -21,7 +21,7 @@ public class BuildEncounters {
     static Enemy dog08 = new Watchdog("Hündin Flauschi",35, 5, 10);
     static Enemy dog09 = new Watchdog("Hund Brutus",35, 5, 10);
 
-    static Enemy soldier01 = new Soldier("Aufseher Otto", "dem Schwert", 60, 10, 8, 1);
+    static Enemy soldier01 = new Soldier("Aufseher Otto", "dem Schwert", 65, 10, 8, 1);
     static Enemy soldier02 = new Soldier("Soldatin Barbara", "dem Schwert", 60, 10, 8, 0);
     static Enemy soldier03 = new Soldier("Soldat Hermann", "dem Schwert", 60, 10, 8, 0);
     static Enemy soldier04 = new Soldier("Soldatin X", "dem Schwert", 60, 10, 8, 0);
@@ -52,7 +52,7 @@ public class BuildEncounters {
     static Enemy apprentice09 = new Apprentice("Student X", "dem Zauber \"Froststrahl\"", 30, 10, 8, 0);
 
     static Enemy novice01 = new Novice("Schwester Friede", "dem Streitkolben", 55, 10, 8, 0);
-    static Enemy novice02 = new Novice("Bruder X", "dem Streitkolben", 55, 10, 8, 0);
+    static Enemy novice02 = new Novice("Bruder Garbi", "dem Streitkolben", 55, 10, 8, 0);
     static Enemy novice03 = new Novice("Schwester X", "dem Streitkolben", 55, 10, 8, 0);
     static Enemy novice04 = new Novice("Bruder X", "dem Streitkolben", 55, 10, 8, 0);
     static Enemy novice05 = new Novice("Schwester X", "dem Streitkolben", 55, 10, 8, 0);
@@ -108,8 +108,8 @@ public class BuildEncounters {
     // ENCOUNTER
     static Encounter encStandard = new Encounter("Testwachen", true, guard02, guard03, guard04, "Achtung, Testüberfall!", "Achtung, Testüberfall beendet!", BuildItems.gold, null);
     static Encounter enc022 = new Encounter("Angeheiterte Wachen", true, guard02, guard03, guard04, Descriptions.enc022Intro, Descriptions.enc022Outro, BuildItems.scrollLifeline, null);
+    static Encounter encXXX = new Encounter("Saubere Wachen", true, guard05, guard06, novice02, Descriptions.enc021Intro, Descriptions.enc021Outro, BuildItems.alche201, null);
     static Encounter enc010 = new Encounter("Aufseher Otto", false, dog01, soldier01, dog02, Descriptions.enc010Intro, Descriptions.enc010Outro, BuildItems.key012, null);
-    static Encounter enc021 = new Encounter("Erwachte Wachen", true, guard05, guard06, guard07, Descriptions.enc021Intro, Descriptions.enc021Outro, BuildItems.alche201, BuildItems.alche202);
     static Encounter enc012 = new Encounter("Dame Beatrix", false, guard01, boss01, novice01, Descriptions.enc012Intro, Descriptions.enc012Outro, BuildItems.evoc02, BuildItems.alche502);
 
 }

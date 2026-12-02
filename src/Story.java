@@ -1,3 +1,4 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class Story {
@@ -5,10 +6,10 @@ public class Story {
     static Scanner sc = new Scanner(System.in);
     static String input = "0";
 
+    static Random rnd = new Random();
+
     static int refuseViolence = 0;
     static String daimonDidNotUnderstand = "DAIMON: \"Was nuschelst du da in deinen Ziegenbart?\" \n";
-
-
 
     public static void inputLine() {
         System.out.print("> ");
@@ -25,26 +26,21 @@ public class Story {
             System.out.println("ERROR: " + e.getMessage());
         }
     }
-
-
-    //Fähigkeiten von Dämonen mit flavor
-
-    //Kills mit Flavor
 }
 
 class Daimon extends Story {
 
     public static void speak() {
-        System.out.println(Player.room.daimon);                           // Daimon-Kommentar für diesen Raum
-
-        if ((Player.room.ID == -1) && (Player.room.reward != null)) {     // Methoden für bestimmte Räume
-            getKey000();
+        System.out.println(Player.room.daimon);             // Daimon-Kommentar für diesen Raum
+                                                            // Methoden für bestimmte Räume
+        if ((Player.room.ID == -1) && (Player.room.reward != null)) {
+            getKey000();                                    // Zelle: Dialog zum Schlüsselholen
         }
         if ((Player.room.ID == 12) && (!Player.team.contains(BuildItems.dem01))) {
-            brainstorm012();
+            brainstorm012();                                // Vorraum: Warnung vor Wachen
         }
         if ((Player.room.ID == 10)) {
-            forAlfred010();
+            forAlfred010();                                 // Offiziersstube
         }
     }
 
@@ -498,7 +494,7 @@ class Descriptions extends Story {
             """
                     Das Standardwerk über Hexerei, Alchemie und Dämonologie, verfasst von Meister Maleficarius Liebwerk:
                     […] Zauber werden mittels Schriftrollen im Zauberbuch festgehalten und können dann bis zur geistigen Erschöpfung gewirkt werden.
-                    […] Tränke werden aus gleichfarbigen Ingredienzen gebraut und entfalten unvergleichliche Wirkungen, selbst bei Dämonen.
+                    […] Tränke werden aus gleichfarbigen Ingredienzien gebraut und entfalten unvergleichliche Wirkungen, selbst bei Dämonen.
                     […] Spricht man den wahren Namen eines Dämonen deutlich aus, zwingt man ihn in seinen Dienst. Doch Obacht, er wird dies nicht schätzen!""";
 
     static String employeeOfTheMonth =
@@ -523,61 +519,7 @@ class Descriptions extends Story {
                     DAIMON: "Die müssen sich wohl ganz schön ins Zeug gelegt haben, damit der Laden hier läuft."
                     """;
 
-    //Rätsel Dämonen
-    /*static String riddleDem00 = """
-            Diese okkulte Formel hast du vor einer Weile schon entschlüsselt
-            und ihre Kraft entladen, als du den Dämon an dich gebunden hast.
-            
-            Der wahre Name des vertrauten Geistes lautet:
-            \033[3mGenius Daimonion, Spritus familiaris\033[0m
-            
-            DAIMON: "Nooohh, Malle, ich bin doch schon bei dir!"
-            
-            … ob es so eine gute Idee war, diesen Plagegeist zu beschwören?
-            """;
 
-     */  // Beschreibung Beschwörungsformel Daimon
-
-    static String riddleDem01 = """
-            Du blickst auf die Schriftrolle, da steht:
-            
-            Du hörst es hallen, das Gebrüll aus den Gängen.
-            Wenn er dich in die Irre führt, findest du dann noch zurück?
-            Schau hinab und suche den Pflasterstein, der vorher kam,
-            ein Schritt nach dem anderen:
-            ;ompzsitpd
-            """;
-    static String trueNameDem01 = "Minotauros";
-
-    static String riddleDem02 = """
-            Du blickst auf die Schriftrolle, das wellige Papier
-            ist an den Rändern angesengt, und immer wieder wird
-            der Text von verbrannte Stellen unterbrochen:
-            
-            Gebor⬤n aus Feuer und Wüstenwind
-            Deinem Willen ⬤eindlich gesinnt
-            Ein Geist de⬤ Flammen, lod⬤rnder Zorn
-            Sprich m⬤inen Namen, oder du bis⬤ verlor'n
-            """;
-    static String trueNameDem02 = "Efreet";
-
-    static String riddleDem03 = """
-            Du blickst auf die Schriftrolle, die Formel enthält nichts als einen tiefschwarzen Tintenklecks:
-            
-            ⠀⠀⠀⠀⠀⠀⠀         ⠀⠀⠀\u001B[30m\u001B[40m⢀⣀⣤⣤⣤⣤⣴⣤⣤⣄⡀\u001B[0m⠀⠀⠀⠀⠀⠀⠀⠀⠀
-                    ⠀⠀⠀⠀⠀⠀⠀\u001B[30m\u001B[40m⣀⣴⣾⠿⠛⠋⠉⠁⠀⠀⠀⠈⠙⠻⢷⣦⡀\u001B[0m⠀⠀⠀⠀⠀⠀
-                    ⠀⠀⠀⠀⠀\u001B[30m\u001B[40m⣤⣾⡿⠋⠁⠀⣠⣶⣿⡿⢿⣷⣦⡀⠀⠀⠀⠙⠿⣦⣀\u001B[0m⠀⠀⠀⠀
-                    ⠀⠀\u001B[30m\u001B[40m⢀⣴⣿⡿⠋⠀⠀⢀⣼⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⢻⣿⣷⣶⣄\u001B[0m⠀
-                    ⠀\u001B[30m\u001B[40m⣴⣿⣿⠋⠀⠀⠀⠀⠸⣿⣿Abaddon⣿⣿⡆⠀⠀⠐⡄⡌⢻⣿⣿⡷\u001B[0m
-                    \u001B[30m\u001B[40m⢸⣿⣿⠃⢂⡋⠄⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀⠀⢦⣷⣿⠿⠛⠁\u001B[0m
-                    ⠀\u001B[30m\u001B[40m⠙⠿⢾⣤⡈⠙⠂⢤⢀⠀⠙⠿⢿⣿⣿⡿⠟⠁⠀⣀⣀⣤⣶⠟⠋⠁\u001B[0m⠀⠀⠀
-                    ⠀⠀⠀⠀\u001B[30m\u001B[40m⠈⠙⠿⣾⣠⣆⣅⣀⣠⣄⣤⣴⣶⣾⣽⢿⠿⠟⠋\u001B[0m⠀⠀⠀⠀⠀⠀⠀
-                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀\u001B[30m\u001B[40m⠉⠙⠛⠛⠙⠋⠉⠉\u001B[0m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-            
-            Du fühlst dich beobachtet.
-            """;
-
-    static String trueNameDem03 = "Abaddon";
 }
 
 class Dialogue extends Story {
@@ -676,56 +618,6 @@ class Dialogue extends Story {
 
     }
 
-    public static void riddleLife(){
-        System.out.println("Was wird kürzer, je länger es wird?");
-        inputLine();
-        if (input.toLowerCase().contains("leben")) {
-            System.out.println("Genau, das Leben.");
-        } else {
-            System.out.println("Hmm, nee.");
-        }
-    }
-
-    public static void riddleWater(){
-        System.out.println("Was ist vor dem Waschen sauber und danach schmutzig?");
-        inputLine();
-        if (input.toLowerCase().contains("wasser")) {
-            System.out.println("Genau, das Wasser.");
-        } else {
-            System.out.println("Hmm, nee.");
-        }
-    }
-
-    public static void riddleFalsch(){
-        System.out.println("Welches Wort wird immer falsch geschrieben?");
-        inputLine();
-        if (input.toLowerCase().contains("falsch")) {
-            System.out.println("Genau, das Wort \"falsch\".");
-        } else {
-            System.out.println("Hmm, nee.");
-        }
-    }
-
-    public static void riddleBottle(){
-        System.out.println("Ich habe einen Hals, aber keinen Kopf. \nIch habe einen Bauch, aber keine Beine. \nWas bin ich?");
-        inputLine();
-        if (input.toLowerCase().contains("flasche")) {
-            System.out.println("Genau, eine Flasche.");
-        } else {
-            System.out.println("Hmm, nee.");
-        }
-    }
-
-    public static void riddleHole(){
-        System.out.println("Was wird weniger, je mehr man wegnimmt?");
-        inputLine();
-        if (input.toLowerCase().contains("loch")) {
-            System.out.println("Genau, ein Loch.");
-        } else {
-            System.out.println("Hmm, nee.");
-        }
-    }
-
 }
 
 class Intro extends Story {
@@ -758,6 +650,149 @@ class Intro extends Story {
             enterToContinue();
         }
         System.out.println("Du siehst dich noch einmal um: ");
+    }
+
+}
+
+class Riddles extends Story {
+
+    // RÄTSEL DÄMONEN
+    static String riddleDem01 = """
+            Du blickst auf die Schriftrolle, da steht:
+            
+            Du hörst es hallen, das Gebrüll aus den Gängen.
+            Wenn er dich in die Irre führt, findest du dann noch zurück?
+            Schau hinab und suche den Pflasterstein, der vorher kam,
+            ein Schritt nach dem anderen:
+            ;ompzsitpd
+            """;
+    static String trueNameDem01 = "Minotauros";
+
+    static String riddleDem02 = """
+            Du blickst auf die Schriftrolle, das wellige Papier
+            ist an den Rändern angesengt, und immer wieder wird
+            der Text von verbrannte Stellen unterbrochen:
+            
+            Gebor⬤n aus Feuer und Wüstenwind
+            Deinem Willen ⬤eindlich gesinnt
+            Ein Geist de⬤ Flammen, lod⬤rnder Zorn
+            Sprich m⬤inen Namen, oder du bis⬤ verlor'n
+            """;
+    static String trueNameDem02 = "Efreet";
+
+    static String riddleDem03 = """
+            Du blickst auf die Schriftrolle, die Formel enthält nichts als einen tiefschwarzen Tintenklecks:
+            
+            ⠀⠀⠀⠀⠀⠀⠀         ⠀⠀⠀\u001B[30m\u001B[40m⢀⣀⣤⣤⣤⣤⣴⣤⣤⣄⡀\u001B[0m⠀⠀⠀⠀⠀⠀⠀⠀⠀
+                    ⠀⠀⠀⠀⠀⠀⠀\u001B[30m\u001B[40m⣀⣴⣾⠿⠛⠋⠉⠁⠀⠀⠀⠈⠙⠻⢷⣦⡀\u001B[0m⠀⠀⠀⠀⠀⠀
+                    ⠀⠀⠀⠀⠀\u001B[30m\u001B[40m⣤⣾⡿⠋⠁⠀⣠⣶⣿⡿⢿⣷⣦⡀⠀⠀⠀⠙⠿⣦⣀\u001B[0m⠀⠀⠀⠀
+                    ⠀⠀\u001B[30m\u001B[40m⢀⣴⣿⡿⠋⠀⠀⢀⣼⣿⣿⣿⣿⣿⣿⣿⣿⡆⠀⠀⠀⠀⢻⣿⣷⣶⣄\u001B[0m⠀
+                    ⠀\u001B[30m\u001B[40m⣴⣿⣿⠋⠀⠀⠀⠀⠸⣿⣿Abaddon⣿⣿⡆⠀⠀⠐⡄⡌⢻⣿⣿⡷\u001B[0m
+                    \u001B[30m\u001B[40m⢸⣿⣿⠃⢂⡋⠄⠀⠀⠀⢿⣿⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀⠀⢦⣷⣿⠿⠛⠁\u001B[0m
+                    ⠀\u001B[30m\u001B[40m⠙⠿⢾⣤⡈⠙⠂⢤⢀⠀⠙⠿⢿⣿⣿⡿⠟⠁⠀⣀⣀⣤⣶⠟⠋⠁\u001B[0m⠀⠀⠀
+                    ⠀⠀⠀⠀\u001B[30m\u001B[40m⠈⠙⠿⣾⣠⣆⣅⣀⣠⣄⣤⣴⣶⣾⣽⢿⠿⠟⠋\u001B[0m⠀⠀⠀⠀⠀⠀⠀
+                    ⠀⠀⠀⠀⠀⠀⠀⠀⠀\u001B[30m\u001B[40m⠉⠙⠛⠛⠙⠋⠉⠉\u001B[0m⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+            
+            Du fühlst dich beobachtet.
+            """;
+
+    static String trueNameDem03 = "Abaddon";
+
+
+    // WORTRÄTSEL
+    static int riddleCounter = 0;
+
+    static String riddleText01 = "Was wird kürzer, je länger es wird?";
+    static String riddleSolv01 = "Leben";
+    static String riddleConf01 = "Genau, das Leben.";
+
+    static String riddleText02 = "Was ist vor dem Waschen sauber und danach schmutzig?";
+    static String riddleSolv02 = "Wasser";
+    static String riddleConf02 = "Genau, das Wasser.";
+
+    static String riddleText03 = "Welches Wort wird immer falsch geschrieben?";
+    static String riddleSolv03 = "falsch";
+    static String riddleConf03 = "Genau, das Wort \"falsch\".";
+
+    static String riddleText04 = "Ich habe einen Hals, aber keinen Kopf. Ich habe einen Bauch, aber keine Beine. Was bin ich?";
+    static String riddleSolv04 = "Flasche";
+    static String riddleConf04 = "Genau, eine Flasche. Das hat meine Ex-Frau auch immer gesagt.";
+
+    static String riddleText05 = "Was wird größer, je mehr man wegnimmt?";
+    static String riddleSolv05 = "Loch";
+    static String riddleConf05 = "Genau, ein Loch.";
+
+    static String riddleWrongAnswer1 = "Hmm, nee.";
+    static String riddleWrongAnswer2 = "Ne, das war's nicht.";
+    static String riddleWrongAnswer3 = "Nein, nein.";
+    static String riddleWrongAnswer4 = "Bestimmt nicht.";
+    static String riddleWrongAnswer5 = "Das ging irgendwie anders.";
+
+    static String[] riddleTexts = {riddleText01, riddleText02, riddleText03, riddleText04, riddleText05};
+    static String[] riddleSolvs = {riddleSolv01, riddleSolv02, riddleSolv03, riddleSolv04, riddleSolv05};
+    static String[] riddleConfs = {riddleConf01, riddleConf02, riddleConf03, riddleConf04, riddleConf05};
+    static String[] riddleWrongs = {riddleWrongAnswer1, riddleWrongAnswer2, riddleWrongAnswer3, riddleWrongAnswer4, riddleWrongAnswer5};
+
+    public static boolean riddle(int num){
+        boolean solved = false;
+        System.out.println(riddleTexts[num-1]);
+        inputLine();
+        if (input.toLowerCase().contains(riddleSolvs[num-1].toLowerCase())) {
+            System.out.println(riddleConfs[num-1]);
+            solved = true;
+        } else {
+            int numWrong = rnd.nextInt(riddleWrongs.length);
+            System.out.println(riddleWrongs[numWrong]);
+        }
+        return solved;
+    }
+
+    public static void nextRiddle(){
+        if (riddleCounter < riddleTexts.length) {
+            System.out.println(riddleTexts[riddleCounter]);
+            inputLine();
+            if (input.toLowerCase().contains(riddleSolvs[riddleCounter].toLowerCase())) {
+                System.out.println(riddleConfs[riddleCounter]);
+                riddleCounter++;
+            } else {
+                int numWrong = rnd.nextInt(riddleWrongs.length);
+                System.out.println(riddleWrongs[numWrong]);
+            }
+        }  else {
+            System.out.println("Du hast schon alle Rätsel gelöst!");
+        }
+    }
+
+    public static void showAnswer(){
+        String answer = "Das ist natürlich: ";
+        System.out.println("Wie lautet das Rätsel?");
+        inputLine();
+        if (input.contains(riddleText01.toLowerCase()))
+            System.out.println(answer + riddleSolv01);
+        else if (input.contains(riddleText02.toLowerCase()))
+            System.out.println(answer + riddleSolv02);
+        else if (input.contains(riddleText03.toLowerCase()))
+            System.out.println(answer + riddleSolv03);
+        else if (input.contains(riddleText04.toLowerCase()))
+            System.out.println(answer + riddleSolv04);
+        else if (input.contains(riddleText05.toLowerCase()))
+            System.out.println(answer + riddleSolv05);
+        else
+            System.out.println("Keine Ahnung!");
+    }
+
+    public static void showName() {
+        String answer = "Dieser Dämon heißt: ";
+        System.out.println("Wie nennt man den Dämon, dessen wahren Namen du suchst?");
+        inputLine();
+        if (input.contains("gehörnt"))
+            System.out.println(answer + trueNameDem01);
+        else if (input.contains("entflammt"))
+            System.out.println(answer + trueNameDem02);
+        else if (input.contains("abgründig"))
+            System.out.println(answer + trueNameDem03);
+        else
+            System.out.println("Ein solcher Dämon wandelt nicht auf Erden.");
     }
 
 }
@@ -864,19 +899,6 @@ class Tutorials extends Story {
         );
     }
 
-    public static void answers() {
-        System.out.println("\n================ LÖSUNGEN DER RÄTSEL ================");
-        System.out.print("Erster Dämon, ");
-        System.out.print(BuildItems.dem01.altName + ": \t\t");
-        System.out.println(Descriptions.trueNameDem01);
-        System.out.print("Zweiter Dämon, ");
-        System.out.print(BuildItems.dem02.altName + ": \t\t");
-        System.out.println(Descriptions.trueNameDem02);
-        System.out.print("Dritter Dämon, ");
-        System.out.print(BuildItems.dem02.altName + ": \t\t");
-        System.out.println(Descriptions.trueNameDem03);
-        System.out.println("=====================================================");
-    }
 
 }
 

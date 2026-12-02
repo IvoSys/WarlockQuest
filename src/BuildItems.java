@@ -5,9 +5,9 @@ import java.util.List;
 public class BuildItems {
 
     //BESCHWÖRUNGSFORMELN
-    static Evocation evoc01 = new Evocation("Beschwörungsformel des Gehörnten", "Schriftrolle", Descriptions.riddleDem01, "Minotauros", "Die \"Pflastersteine\" sind die Tasten auf der Tastatur.");
-    static Evocation evoc02 = new Evocation("Beschwörungsformel der Entflammten", "Schriftrolle", Descriptions.riddleDem02, "Efreet", "Das Feuer verzehrt sich nach seiner Meisterin.");
-    static Evocation evoc03 = new Evocation("Beschwörungsformel des Abgründigen", "Schriftrolle", Descriptions.riddleDem03, "Abaddon", "Fahre mit dem Finger über den Tintenklecks");
+    static Evocation evoc01 = new Evocation("Beschwörungsformel des Gehörnten", "Schriftrolle", Riddles.riddleDem01, "Minotauros", "Die \"Pflastersteine\" sind die Tasten auf der Tastatur.");
+    static Evocation evoc02 = new Evocation("Beschwörungsformel der Entflammten", "Schriftrolle", Riddles.riddleDem02, "Efreet", "Das Feuer verzehrt sich nach seiner Meisterin.");
+    static Evocation evoc03 = new Evocation("Beschwörungsformel des Abgründigen", "Schriftrolle", Riddles.riddleDem03, "Abaddon", "Fahre mit dem Finger über den Tintenklecks");
 
     //DÄMONEN
     static Minotauros dem01 = new Minotauros();
@@ -77,7 +77,6 @@ public class BuildItems {
     static ArrayList<Spell> freeSpells = new ArrayList<>(Arrays.asList(allSpells));
 
     //General Items
-    //static GeneralItem belongings = new GeneralItem("Maleficarius' Habseligkeiten", "Habe", "Maleficarius trägt eine bodenlange violette Robe, hohe Stiefel \nund eine Umhängetasche mit wichtigen Büchern und Utensilien:\n", "", 0, 0);
     static GeneralItem bag011 = new GeneralItem("Schriftrollenbehälter", "Behälter", "Eine verschließbare Röhre aus Leder, in der Maleficarius seine Schriftrollen transportiert.", "Ein dir wohlbekannter Schriftrollenbehälter wurde achtlos in die Ecke geworfen. \n", 0, -1);
 
     //Core-Items
@@ -86,8 +85,6 @@ public class BuildItems {
     static CoreItem bookCodex = new CoreItem("Codex infernalis", "Ein schwarzes Buch, gebunden in mysteriöses Leder. \n");
     static CoreItem bagAlche = new CoreItem("Alchemiebeutel", "Ein samtener Beutel, in dem Maleficarius \nall seine alchemistischen Zutaten aufbewahrt: \n");
     static CoreItem bagPotions = new CoreItem("Trankgurt", "Ein System aus Lederriemen, mit denen Maleficarius \ngefüllte Trankfläschchen am Gürtel befestigt. \n");
-    //static CoreItem evoc00 = new CoreItem("Beschwörungsformel des Vertrauten", Descriptions.riddleDem00);
-
 
     //Schlüssel
     static Key key000 = new Key("Zellenschlüssel", "Schlüssel", "Ein rostiger Klumpen von Schlüssel.", null, -1, 0);
@@ -99,7 +96,7 @@ public class BuildItems {
     static PuzzleItem cheeseBread = new PuzzleItem("Käsebrot", "", "Bestechend einfach und beinahe perfekt.", null, 0, 13);
     static PuzzleItem pickle = new PuzzleItem("Essiggurke", "Essiggurken", "Süß-sauer eingelegt mit Senfkörnern und Dill. Rundet geschmacklich so einiges gelungen ab.", null, 0, 13);
     static PuzzleItem sandwich = new PuzzleItem("Käsebrot mit Essiggurke", "Käsebrot mit Essiggurke", "Ein herzhaft-würziges Käsebrot mit Essiggurke. Eine ideale Zwischenmahlzeit.", null, 0, 0);    // roomID 0, da Item in Dialog verwendet
-    static PuzzleItem rock = new PuzzleItem("Stein", "Steine", "Es ist ein Stein.", null, 20, 0);
+    static PuzzleItem rock = new PuzzleItem("Stein", "Steine", "Es ist ein Stein.", null, 0, 0);
     static PuzzleItem gold = new PuzzleItem("Goldklumpen", "", "Alchemistisch betrachtet wertlos.", null, 0, 0);
 
     //Startitems

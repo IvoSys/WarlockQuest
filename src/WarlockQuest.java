@@ -35,149 +35,90 @@ public class WarlockQuest {
     // GAME LOOP
     public static void gameLoop(){
         while (true){
-            Player.room = BuildCastle.castle[Player.curZ][Player.curY][Player.curX];
-            //if (Player.curZ >= 1)
-                //demoFinished();
-            if (Player.moved) {
-                Room.describe();
-                if (Player.room.encounter != null && !Player.room.encounterBeaten) {
-                    Battle.fight();
-                }
-                Player.moved = false;
-            }
-            CTA();
-            if (input.equals("d") || input.equals("daimon")){
-                Daimon.speak();                                                                                         // Daimon
-            } else if (input.equals("a") || input.equals("ansprechen")){
-                Dialogue.speak();                                                                                       // Sprechen
-            } else if (input.equals("i") || input.equals("items")){
-                Player.showInv();                                                                                       // Inventar
-            } else if (input.contains(".")) {
-                inputSplit = input.split("\\.", 3);
-                if (inputSplit[0].equals("n") || inputSplit[0].equals("t")){
-                    Player.loot(inputSplit[1]);                                                                         // Nimm Item
-                } else if (inputSplit[0].equals("v") || inputSplit[0].equals("u")) {                            // Verwenden
-                    if (inputSplit[1].contains("trank") && !inputSplit[1].contains("gurt")) {
-                        Potion.drink(inputSplit[1]);                                                                    // Trinke Trank
-                    } else if (inputSplit[1].contains("zauberschriftrolle ")) {
-                        Spell.learnOnUse(inputSplit[1]);                                                                // Lerne Zauber
-                    } else if (inputSplit[1].contains(BuildItems.evoc01.name.toLowerCase()) ||
-                            inputSplit[1].contains(BuildItems.evoc02.name.toLowerCase()) ||
-                            inputSplit[1].contains(BuildItems.evoc03.name.toLowerCase())) {
-                        Player.examine(inputSplit[1]);
-                        Evocation.bind();                                                                               // Binde Dämon
-                    } else if (inputSplit[1].contains("tasche") || inputSplit[1].contains("behälter")) {
-                        Item.unpack(inputSplit[1]);                                                                     // Entpacke Bündel
-                    } else {
-                        Player.room.useItem(inputSplit[1]);                                                       // aufschließen/lösen
-                    }
-                } else if (inputSplit[0].equals("b")) {
-                    Player.examine(inputSplit[1]);                                                                      // Betrachte Item
-                } else if (inputSplit[0].equals("k")){
-                    Item.combine(inputSplit[1], inputSplit[2]);                                                         // Kombiniere Items
-                } else if (inputSplit[0].equals("g") || inputSplit[0].equals("m")){
-                    Player.move(inputSplit[1]);                                                                         // Bewegen
-                } else {
-                    System.out.println("Du redest wirr!");
-                }
-            } else if (input.equals("s")|| input.equals("status")){
-                Player.showStatus();                                                                                    // Status
-            } else if (input.equals("z") || input.equals("zauber")){
-                Player.showSpells();                                                                                    // Zauberbuch
-            } else if (input.equals("r") || input.equals("raum")){
-                Room.describe();                                                                                        // Raum ansehen
-            } else if (input.equals("c") || input.equals("codex")){
-                Player.showDemons();                                                                                    // Dämonen anzeigen
-            } else if (input.equals("h") || input.equals("hilfe")){
-                Tutorials.help();                                                                                       // Hilfe
-            } else if (input.equals("kampf")){
-                Tutorials.helpBattle();                                                                                 // Kampftutorial
-            } else if (input.equals("credits")) {
-                credits();                                                                                              // Credits
-            } else if (input.equals("tipp")) {
-                Evocation.hint();                                                                                       // Hinweis zu Beschwörungsformel
-            } else if (input.equals("ende")){
-                quit();                                                                                                 // Beenden
-            } else if (input.equals("gib mir einfach die lösungen")) {
-                Tutorials.answers();
-            } else if (input.equals("ich bin der geist, der stets verneint!")) {
-                Player.cheatAllDemsAndSpells();
-            } else {
-                System.out.println("Sprich deutlich!");
-            }
-        }
-    }
-
-    /* ALTERNATIVE MIT CASE
-    public static void gameLoopCase(){
-        while (true){
-            Player.room = BuildCastle.castle[Player.curZ][Player.curY][Player.curX];
-            //if (Player.curZ >= 1)
-            //demoFinished();
-            if (Player.moved) {
-                Room.describe();
-                if (Player.room.encounter != null && !Player.room.encounterBeaten) {
-                    Battle.fight();
-                }
-                Player.moved = false;
-            }
-            CTA();
-
+            whereAmI();
+            callToAction();
             if (!input.contains(".")) {
                 switch (input) {
                     case "daimon":
-                    case "d":
-                        break;
+                    case "d": Daimon.speak(); break;
                     case "ansprechen":
-                    case "a":
-                        break;
+                    case "a": Dialogue.speak(); break;
                     case "items":
-                    case "i":
-                        break;
+                    case "i": Player.showInv(); break;
                     case "status":
-                    case "s":
-                        break;
+                    case "s": Player.showStatus(); break;
                     case "zauber":
-                    case "z":
-                        break;
+                    case "z": Player.showSpells(); break;
                     case "raum":
-                    case "r":
-                        break;
+                    case "r": Room.describe(); break;
                     case "codex":
-                    case "c":
-                        break;
+                    case "c": Player.showDemons(); break;
                     case "hilfe":
-                    case "h":
-                        break;
-                    case "kampf":
-                    case "credits":
-                    case "tipp":
-                    case "ende":
-                    case "gib mir einfach die lösungen":
-                    case "ich bin der geist, der stets verneint!":
-                    default:
-                        System.out.println("Sprich deutlich!");
-                        break;
+                    case "h": Tutorials.help(); break;
+                    case "kampf": Tutorials.helpBattle(); break;
+                    case "credits": credits(); break;
+                    case "tipp": Evocation.hint(); break;
+                    case "ende": quit(); break;
+                    case "nenn mir einen namen": Riddles.showName(); break;
+                    case "stell mir ein rätsel": Riddles.nextRiddle(); break;
+                    case "löse ein rätsel": Riddles.showAnswer(); break;
+                    case "ich bin der geist, der stets verneint!": Player.cheatAllDemsAndSpells(); break;
+                    default: System.out.println("Sprich deutlich!"); break;
                 }
             } else {
                 inputSplit = input.split("\\.", 3);
                 switch (inputSplit[0]) {
-                    case "g":
-                    case "b":
-                    case "n":
-                    case "v":
-                    case "k":
-                    default:
-                        System.out.println("Du redest wirr!");
-                        break;
+                    case "gehe":
+                    case "g": Player.move(inputSplit[1]); break;
+                    case "betrachte":
+                    case "beschreibe":
+                    case "b": Player.examine(inputSplit[1]); break;
+                    case "nimm":
+                    case "nehme":
+                    case "n": Player.loot(inputSplit[1]); break;
+                    case "kombiniere":
+                    case "k": Item.combine(inputSplit[1], inputSplit[2]); break;
+                    case "verwende":
+                    case "v": use(inputSplit); break;
+                    default: System.out.println("Du redest wirr!"); break;
                 }
             }
         }
-    } */
+    }
 
-    public static void CTA(){
+    public static void callToAction(){
         System.out.print("\n+++ Zeit zu handeln! +++ \n> ");
         input = sc.nextLine().toLowerCase().trim();
+    }
+
+    public static void whereAmI(){
+        Player.room = BuildCastle.castle[Player.curZ][Player.curY][Player.curX];
+        //if (Player.curZ >= 1)
+        //demoFinished();
+        if (Player.moved) {
+            Room.describe();
+            if (Player.room.encounter != null && !Player.room.encounterBeaten) {
+                Battle.fight();
+            }
+            Player.moved = false;
+        }
+    }
+
+    public static void use(String[] inputSplit){
+        if (inputSplit[1].contains("trank") && !inputSplit[1].contains("gurt")) {
+            Potion.drink(inputSplit[1]);
+        } else if (inputSplit[1].contains("zauberschriftrolle ")) {
+            Spell.learnOnUse(inputSplit[1]);
+        } else if (inputSplit[1].contains(BuildItems.evoc01.name.toLowerCase()) ||
+                inputSplit[1].contains(BuildItems.evoc02.name.toLowerCase()) ||
+                inputSplit[1].contains(BuildItems.evoc03.name.toLowerCase())) {
+            Player.examine(inputSplit[1]);
+            Evocation.bind();
+        } else if (inputSplit[1].equals(BuildItems.bag011.name)) {
+            Item.unpack(inputSplit[1]);
+        } else {
+            Player.room.useItem(inputSplit[1]);
+        }
     }
 
     public static void credits(){
