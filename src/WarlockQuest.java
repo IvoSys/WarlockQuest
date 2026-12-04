@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class WarlockQuest {
 
-    static String version = "v0.5.6";
+    static String version = "v0.5.7";
 
     static Scanner sc = new Scanner(System.in);
     static String input;
@@ -11,19 +11,15 @@ public class WarlockQuest {
 
     static void main(String[] args){
 
-        BuildCastle.buildCastle();
+        BuildCastle.addLoot();
         BuildCastle.addRoomObjects();
+        BuildCastle.buildCastle();
         BuildItems.giveStartItems();
 
         ASCII.title();
         Intro.intro();
 
-        /*KAMPF-TEST: einmal "g.w" für Encounter
-        Player.curX = 2;
-        Player.curY = 2;
-        Player.curZ = 2;
-        Player.cheatAllDemsAndSpells();
-        //KAMPF-TEST ENDE*/
+        //battleTest();         // Aktivieren, um Kampfsystem zu testen. Einmal "g.w" für Encounter.
 
         Daimon.intro();
         Daimon.intro2();
@@ -142,6 +138,15 @@ public class WarlockQuest {
         System.out.println("Die Demo von Warlock Quest endet hier – vielen Dank fürs Spielen!");
         System.out.println("Komm gerne für die Vollversion zurück, wenn sie fertig ist.");
         System.exit(0);
+    }
+
+    public static void battleTest(){
+        Player.curX = 2;
+        Player.curY = 2;
+        Player.curZ = 2;
+        System.out.println("\nIch bin der Geist, der stets verneint!");
+        Player.cheatAllDemsAndSpells();
+        gameLoop();
     }
 
 }

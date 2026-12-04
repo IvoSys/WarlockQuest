@@ -106,10 +106,50 @@ public class BuildEncounters {
 
 
     // ENCOUNTER
-    static Encounter encStandard = new Encounter("Testwachen", true, guard02, guard03, guard04, "Achtung, Testüberfall!", "Achtung, Testüberfall beendet!", BuildItems.gold, null);
-    static Encounter enc022 = new Encounter("Angeheiterte Wachen", true, guard02, guard03, guard04, Descriptions.enc022Intro, Descriptions.enc022Outro, BuildItems.scrollLifeline, null);
-    static Encounter encXXX = new Encounter("Saubere Wachen", true, guard05, guard06, novice02, Descriptions.enc021Intro, Descriptions.enc021Outro, BuildItems.alche201, null);
-    static Encounter enc010 = new Encounter("Aufseher Otto", false, dog01, soldier01, dog02, Descriptions.enc010Intro, Descriptions.enc010Outro, BuildItems.key012, null);
-    static Encounter enc012 = new Encounter("Dame Beatrix", false, guard01, boss01, novice01, Descriptions.enc012Intro, Descriptions.enc012Outro, BuildItems.evoc02, BuildItems.alche502);
+    static Encounter encStandard = new Encounter(
+            "Testwachen", true,
+            guard02, guard03, guard04,
+            BuildItems.gold, null,
+            "Achtung, Testüberfall!",
+            "Achtung, Testüberfall beendet!"
+    );
+
+    static Encounter enc022 = new Encounter(
+            "Angeheiterte Wachen", true,
+            guard02, guard03, guard04,
+            BuildItems.scrollLifeline, null,
+            "An einem der Tische sitzen drei Wachen mit Bierhumpen.\nEiner hält ein Stück auseinandergerolltes Pergament in der Hand und liest wild gestikulierend daraus vor, \ndie anderen kichern rotnasig. Dramatisch reckt der Vortragende seine Faust gen Zimmerdecke, \nwährend er eine ausgedachte Zauberformel rezitiert und seine Stimme immer höher schraubt, \nals würde sie sich vor Aufregung überschlagen. \nDabei wirkt er irgendwie wie … wie du! \nDie anderen Wachen brechen in haltloses Gelächter aus. \nAngesäuert stößt du die Tür auf, drei Augenpaare wenden sich überrascht zu dir um.",
+            "Röchelnd gehen die Wachen zu Boden. Im nächsten Leben wird ihnen das eine Lehre sein. \nDu sammelst die Schriftrolle auf."
+    );
+
+    static Encounter encXXX = new Encounter(
+            "Saubere Wachen", true,
+            guard05, guard06, novice02,
+            BuildItems.alche201, null,
+            "",
+            ""
+    );
+
+    static Encounter enc010 = new Encounter(
+            "Aufseher Otto", false,
+            dog01, soldier01, dog02,
+            BuildItems.key012, null,
+            "Verduzt kauend starrt der Aufseher dich an. Nach angestrengtem Schlucken prustet er empört: \"Du bist nicht Alfred!\", \nein Stück Essiggurke wird aus seinem Mund katapultiert. \nDie beiden vor dem Feuer zusammengerollten Hunde erwachen. Der Aufseher zieht sein Schwert.",
+            "Du holst dir den Kerkerschlüssel von Ottos Kette. Dein Blick fällt auf deine Besitztümer auf dem Schreibtisch, \nals laute Rufe durch das Kerkergewölbe hallen. Wer im Schlafsaal noch geschlafen hat, ist jetzt wohl wach."
+    );
+
+    static Encounter enc012 = new Encounter(
+            "Dame Beatrix", false,
+            guard01, boss01, novice01,
+            BuildItems.evoc02, BuildItems.alche502,
+            """
+            "Dies endet nun, Hexer!"
+            Dame Beatrix, die sagenumwobene Schwertmeisterin, tritt die Treppe herab.
+            Der Anblick dieses Paladins in silberner Rüstung soll weinende Kinder verstummen lassen. Ihr folgen eine Heilerin
+            und der – jetzt nicht mehr schlafende – Wächter aus dem Kerker, mit einer auffälligen Schramme am Kinn.
+            Beatrix zieht ihr Flambergschwert Ignis, die gewellte Klinge taucht den Vorraum in ein magisches Licht.
+            "Hier und jetzt ziehe ich Euch zur Rechenschaft." """,
+            "[Dame Beatrix Outro]"
+    );
 
 }

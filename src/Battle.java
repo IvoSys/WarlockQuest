@@ -529,7 +529,7 @@ public class Battle {
             BuildCastle.castle[0][1][2].desc = BuildCastle.castle[0][1][2].descB;
         } else if (encounter == BuildEncounters.enc010) {
             BuildCastle.castle[0][1][2].encounter = BuildEncounters.enc012;
-            BuildCastle.castle[0][2][0].desc = BuildCastle.castle[0][2][0].descPostBattle;
+            BuildCastle.castle[0][2][0].desc = BuildCastle.castle[0][2][0].descB;
         }
 
         WarlockQuest.gameLoop();

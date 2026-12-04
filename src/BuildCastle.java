@@ -1,122 +1,709 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 public class BuildCastle {
 
-    //3D-Array erstellen
+    // Zuerst Schloss als 3D-Array anlegen
     static Room[][][] castle = new Room[3][3][3];
 
-    //Methode: Schloss bauen
-    public static void buildCastle() {
+    // region Räume
+    // region Konstruktor-Muster
+    static Room room000 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
 
-        // 000 Zelle
-        //    [z][y][x]
-        castle[0][0][0] = new Room("Gefängniszelle", Descriptions.desc000, Descriptions.descDoors000, Descriptions.daimon000,
-                false, false, false, false, false, false, true, -1);
-        castle[0][0][0].reward = BuildItems.key000;
-        castle[0][0][0].unlockedText = Descriptions.unlocked000;
-        castle[0][0][0].descSolved = Descriptions.descSolved000;
-        castle[0][0][0].daimonSolved = Descriptions.daimonSolved000;
-        castle[0][0][0].descDoorsB = Descriptions.descDoorsB000;
+            null,
+            null,
+            null,
 
-        // 001 Kerker
-        castle[0][0][1] = new Room("Kerker", Descriptions.desc001, Descriptions.descDoors001, Descriptions.daimon001,
-                false, true, false, true, false, false, true, 1);
-        castle[0][0][1].loot.add(BuildItems.alche108);
+            null,
+            null,
 
-        // 002 Kellergang
-        castle[0][0][2] = new Room("Zugiger Kellergang", Descriptions.desc002, Descriptions.descDoors002, Descriptions.daimon002,
-                true, false, false, true, false, false, false, 2);
-        castle[0][0][2].descB = Descriptions.descB002;
+            null,
+            null,
+            null,
+            null,
 
-        // 010 Offiziersstube
-        castle[0][1][0] = new Room("Offiziersquartier", Descriptions.desc010, Descriptions.descDoors010, Descriptions.daimon010,
-                true, false, false, false, false, false, false, 10);
-        castle[0][1][0].encounter = BuildEncounters.enc010;
-        castle[0][1][0].loot.add(BuildItems.alche501);
-        castle[0][1][0].loot.add(BuildItems.scrollDoom);
+            null,
 
-        // 011 Vorratskammer
-        castle[0][1][1] = new Room("Vorratskammer", Descriptions.desc011, Descriptions.descDoors011, Descriptions.daimon011,
-                false, true, false, false, false, false, false, 11);
-        castle[0][1][1].loot.add(BuildItems.bag011);
-        castle[0][1][1].loot.add(BuildItems.alche101);
-        castle[0][1][1].loot.add(BuildItems.alche201);
+            false, false, false, false, false, false
+    );
+    // endregion
 
-        // 012 Vorraum
-        castle[0][1][2] = new Room("Vorraum", Descriptions.desc012, Descriptions.descDoors012, Descriptions.daimon012,
-                true, false, true, true, false, false, false, 12);
-        castle[0][1][2].daimonB = Descriptions.daimonB012;
-        castle[0][1][2].descB = Descriptions.descB012;
+    // region RÄUME UG
+    static Room prisonCell000 = new Room(
+        -1,
+        "Gefängniszelle",
+        "Eine klamme Nische hinter Eisenstangen, gegenüber ein schnarchender Wärter mit einem Schlüssel am Gürtel. Klassiker. \n",
+        "Die Tür nach Osten steht offen, aber erst mal muss Maleficarius sich aus der Zelle befreien.",
+        "DAIMON: \"Bei dem Schnarchen ist's nur eine Frage der Zeit, bis der Wärter die Gitterstäbe selbst durchgesägt hat …\"",
 
-        // 020 Badestube
-        castle[0][2][0] = new Room("Badestube", Descriptions.desc020, Descriptions.descDoors020, Descriptions.daimon020,
-                false, true, false, false, false, false, true, 20);
-        castle[0][2][0].descPostBattle = Descriptions.descPostBattle020;
+        null,
+        null,
+        null,
 
-        // 021 Schlafsaal
-        castle[0][2][1] = new Room("Schlafsaal", Descriptions.desc021, Descriptions.descDoors021, Descriptions.daimon021,
-                false, true, false, true, false, false, false, 21);
-        castle[0][2][1].loot.add(BuildItems.alche202);
+        "Mit rostigem Knarzen schwingt die Zellentür auf, \nMaleficarius kann nach Osten aus der Zelle heraustreten.\n",
+        "Die Zellentür nach Osten steht nun offen.",
 
-        // 022 Kantine
-        castle[0][2][2] = new Room("Wachkantine", Descriptions.desc022, Descriptions.descDoors022, Descriptions.daimon022,
-                false, false, true, true, false, false, false, 22);
-        castle[0][2][2].encounter = BuildEncounters.enc022;
-        castle[0][2][2].loot.add(BuildItems.alche102);
+        null,
+        null,
+        "DAIMON: \"Der Wärter ratzt einfach weiter …\"",
+        BuildItems.key000,
 
-        //EG, Reihe unten
-        castle[1][0][0] = new Room("", Descriptions.desc100, Descriptions.descDoors100, Descriptions.daimon100,
-                false, false, false, false, false, false, false, 100);
-        castle[1][0][1] = new Room("", Descriptions.desc101, Descriptions.descDoors101, Descriptions.daimon101,
-                false, false, false, false, false, false, false, 101);
-        castle[1][0][2] = new Room("", Descriptions.desc102, Descriptions.descDoors102, Descriptions.daimon102,
-                false, false, false, false, false, false, false, 102);
+        null,
 
-        //EG, Reihe Mitte
-        castle[1][1][0] = new Room("", Descriptions.desc110, Descriptions.descDoors110, Descriptions.daimon110,
-                false, false, false, false, false, false, false, 110);
-        castle[1][1][1] = new Room("", Descriptions.desc111, Descriptions.descDoors111, Descriptions.daimon111,
-                false, false, false, false, false, false, false, 111);
-        castle[1][1][2] = new Room("", Descriptions.desc112, Descriptions.descDoors112, Descriptions.daimon112,
-                false, false, false, false, false, false, false, 112);
+        false, false, false, false, false, false
+    );
 
-        //EG, Reihe oben
-        castle[1][2][0] = new Room("", Descriptions.desc120, Descriptions.descDoors120, Descriptions.daimon120,
-                false, false, false, false, false, false, false, 120);
-        castle[1][2][1] = new Room("", Descriptions.desc121, Descriptions.descDoors121, Descriptions.daimon121,
-                false, false, false, false, false, false, false, 121);
-        castle[1][2][2] = new Room("", Descriptions.desc122, Descriptions.descDoors122, Descriptions.daimon122,
-                false, false, false, false, false, false, false, 122);
+    static Room dungeon001 = new Room(
+            1,
+            "Kerker",
+            "Der Wachraum liefert guten Blick auf die westliche Zelle – wenn man wach bleibt. \nDer Wächter schläft immer noch. Auf dem Tisch steht eine Stundenkerze und eine Schale Radieschen.",
+            "Durch die offene Tür im Osten kriecht ein kalter Zug.",
+            "DAIMON: \"Sieh mal zu, dass du dein Zeug wiederbekommst. Die Königsgarde hat dir alles abgenommen, bevor man dich eingebuchtet hat.\"",
 
-        //OG, Reihe unten
-        castle[2][0][0] = new Room("", Descriptions.desc200, Descriptions.descDoors200, Descriptions.daimon200,
-                false, false, false, false, false, false, false, 200);
-        castle[2][0][1] = new Room("", Descriptions.desc201, Descriptions.descDoors201, Descriptions.daimon201,
-                false, false, false, false, false, false, false, 201);
-        castle[2][0][2] = new Room("", Descriptions.desc202, Descriptions.descDoors202, Descriptions.daimon202,
-                false, false, false, false, false, false, false, 202);
+            null,
+            null,
+            null,
 
-        //OG, Reihe Mitte
-        castle[2][1][0] = new Room("", Descriptions.desc210, Descriptions.descDoors210, Descriptions.daimon210,
-                false, false, false, false, false, false, false, 210);
-        castle[2][1][1] = new Room("", Descriptions.desc211, Descriptions.descDoors211, Descriptions.daimon211,
-                false, false, false, false, false, false, false, 211);
-        castle[2][1][2] = new Room("", Descriptions.desc212, Descriptions.descDoors212, Descriptions.daimon212,
-                false, false, false, false, false, false, false, 212);
+            null,
+            null,
 
-        //OG, Reihe oben
-        castle[2][2][0] = new Room("", Descriptions.desc220, Descriptions.descDoors220, Descriptions.daimon220,
-                false, false, false, false, false, false, false, 220);
-        castle[2][2][1] = new Room("TESTRAUM A", Descriptions.desc221, Descriptions.descDoors221, Descriptions.daimon221,
-                false, true, false, false, false, false, false, 221);
-        castle[2][2][1].encounter = BuildEncounters.enc012;
-        castle[2][2][2] = new Room("TESTRAUM B", Descriptions.desc222, Descriptions.descDoors222, Descriptions.daimon222,
-                false, false, false, true, false, false, false, 222);
-    }
+            null,
+            null,
+            null,
+            null,
 
-    //RAUM-OBJEKTE              name 1-4, descFull, descEmpty, tryLoot, Item loot           static RoomObject o = new RoomObject();
+            null,
+
+            false, true, false, true, false, false
+    );
+
+    static Room dungeonCorridor002 = new Room(
+            2,
+            "Zugiger Kellergang",
+            "Aus Westen kommend führt der Gang um die Ecke nach Norden, aus der Ferne hallen Geräusche. \nAus der Ostwand sind einige Steine ausgebrochen, die auf dem Boden verstreut liegen, \ndoch hinter der Mauer tritt nur wurzeldurchzogenes Erdreich zutage.",
+            null,
+            "DAIMON: \"Ein langer Gang ohne was drin? Faule Architekten.\"",
+
+            "Aus Westen kommend führt der Gang um die Ecke nach Norden. \nAus der Ostwand sind einige Steine ausgebrochen, die auf dem Boden verstreut liegen, \ndoch hinter der Mauer tritt nur wurzeldurchzogenes Erdreich zutage.",
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            true, false, false, true, false, false
+    );
+
+    static Room officersRoom010 = new Room(
+            10,
+            "Offiziersquartier",
+            "Auf dem schweren Holztisch in der Mitte des Raumes liegt eine Schriftrolle ausgebreitet, \nbeschwert mit einem Glas mit einer konservierten dunklen Wurzel aus deinem eigenen Vorrat. \nAn der Südwand sind Waffen- und Rüstungsständer mit Knüppeln, Schwertern, Schilden und Rüstungen aufgereiht. \nIm Kamin prasselt ein Feuer.",
+            "Im Norden ist die Tür zurück in die Badestube angelehnt.",
+            "Daimon spuckt auf Aufseher Ottos Leiche.\nDAIMON: \"Das war für Alfred!\"",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            BuildEncounters.enc010,
+
+            true, false, false, false, false, false
+    );
+
+    static Room pantry011 = new Room(
+            11,
+            "Vorratskammer",
+            """
+                    Eine Vielzahl von Gerüchen umgibt dich: Von der Decke hängen verschiedene Würste und Schinken,
+                    ein angeschnittener Laib Käse liegt auf einem Tisch, daneben einige in Leinen geschlagene Brote.
+                    An der Wand sind Fässer mit Bier und Wein aufgestapelt, ein weiteres Fass ist mit Essiggurken gefüllt.""",
+            "Die Tür im Osten führt zurück in den Vorraum.",
+            "DAIMON: \"Eine Vorratskammer! Nimm alles mit, was nicht niet- und nagelfest ist!\"",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, true, false, false, false, false
+    );
+
+    static Room antechamber012 = new Room(
+            12,
+            "Vorraum",
+            """
+                    Der Vorraum des Untergeschosses. Im Westen sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
+                    Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
+                    Im Süden liegt der Kerker. Im Norden geht es zur Kantine, aus der das Grölen einiger Wachen hallt.""",
+            null,
+            "DAIMON: \"Schau dir meine Arme an – dünn wie Zahnstocher! Ganz zu schweigen von den welken Lauchstangen, die dir aus den Schultern wuchern. \nWenn du den Wachen ohne Argumentationsverstärker vor den Knüppel kommst, machen sie Ketzerkompott aus dir.",
+
+            """
+                    Der Vorraum des Untergeschosses. Im Westen sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
+                    Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
+                    Im Süden liegt der Kerker. Im Norden geht es zur Wachkantine.""",
+            "DAIMON: \"Jetzt hast du endlich SO einen Dämon. Also Mal, was hält dich noch – grau ist alle Theorie!\"",
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            true, false, true, true, false, false
+    );
+
+    static Room bath020 = new Room(
+            20,
+            "Badestube",
+            """
+                    Am Westende ist ein Kessel aufgestellt, aus dem, wenn angeheizt, warmes Wasser geschöpft werden kann. Daneben ein großer Kübel mit kaltem Wasser.
+                    Einige Badezuber stehen im Raum verteilt. Hier und da liegen Haarbüschel am Boden.
+                    Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch. Östlich geht es zum Schlafsaal.
+                    Im Süden eine Tür, darüber steht deutlich geschrieben: "Offiziersstube, Waffenausgabe". Sie ist abgeschlossen, aber ein Murmeln ist dahinter zu hören.""",
+            null,
+            "DAIMON: \"Da drüben, die Offiziersstube, da murmelt wer. Vielleicht sollten wir einfach mal reinrufen, ob wer mit uns spricht?\"",
+
+            """
+                    Am Westende ist ein Kessel aufgestellt, aus dem, wenn angeheizt, warmes Wasser geschöpft werden kann. Daneben ein großer Kübel mit kaltem Wasser.
+                    Einige Badezuber stehen im Raum verteilt. Hier und da liegen Haarbüschel am Boden.
+                    Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch. Östlich geht es zum Schlafsaal.
+                    Im Süden eine Tür, darüber steht deutlich geschrieben: "Offiziersstube, Waffenausgabe".""",
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            "DAIMON: \"Der Horror-Chef hat die Tür zur Offiziersstube offen gelassen.\"",
+            null,
+
+            null,
+
+            false, true, false, false, false, false
+    );
+
+    static Room dorm021 = new Room(
+            21,
+            "Schlafsaal",
+            "Es ist spät am Abend und einige Betten sind von Wachen aus der Frühschicht belegt. Du schleichst auf Zehenspitzen. \nAn der Nordwand steht eine große Tafel mit der Überschrift \"Mitarbeitende des Monats\". \nNach Westen geht es in die Badestube, nach Osten in die Wachkantine.",
+            "descDoors",
+            "DAIMON: \"Schau mal, da hat einer Mitternachtskraut auf dem Nachttisch liegen. \nDer hätte dem Gefängniswärter besser was davon abgegeben. Also besser für den Wärter, nicht für dich.\"",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, true, false, true, false, false
+    );
+
+    static Room mess022 = new Room(
+            22,
+            "Wachkantine",
+            "Der Speise- und Aufenthaltsraum der Wachbelegschaft. Die langen Tische sind spartanisch gedeckt, \nnur auf einem lässt ein Blümchen in einem halbvollen Wassergals den Kopf hängen. \nÜber dem glimmenden Kaminfeuer hängt ein großer Topf.",
+            "Die Tür im Süden führt in den Vorraum, nach Westen geht es in den Schlafsaal.",
+            "DAIMON: \"Du solltest zusehen, deinen Dämon zu heilen, bevor es weitergeht. \nAlso nicht mich – den mit der großen Axt.\"",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            BuildEncounters.enc022,
+
+            false, true, true, false, false, false
+    );
+    // endregion
+
+    // region Räume EG
+    static Room room100 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room101 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room102 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room110 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room111 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room112 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room120 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room121 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room122 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+    // endregion
+
+    // region Räume OG
+    static Room room200 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room201 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room202 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room210 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room211 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room212 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room220 = new Room(
+            0,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room221 = new Room(
+            0,
+            "name",
+            "*** Hier werden Encounter getestet ***",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            BuildEncounters.enc012,
+
+            false, false, false, false, false, false
+    );
+
+    static Room room222 = new Room(
+            0,
+            "name",
+            "*** Im Raum westlich werden Encounter getestet ***",
+            "descDoors",
+            "daimon",
+
+            null,
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            false, false, false, true, false, false
+    );
+    // endregion
+    //endregion
+
+    // region Raumobjekte
+                            // name 1-4, descFull, descEmpty, tryLoot, Item loot           static RoomObject o = new RoomObject();
     //000 Zelle
     static RoomObject dummyKey = new RoomObject("Schlüssel", "Zellenschlüssel", "Schlüsselring", "", "Ein rostiger Klumpen von Schlüssel, der dem Wärter am Gürtel hängt.", "Du kommst nicht dran.", null, 0);
     static RoomObject guard = new RoomObject("Wärter", "Wächter", "Gefängniswärter", "", "Ein leicht untersetzter Mann mit Schlüsselring, Schlagstock und schlechtem Schlafmanagement", "… nein.", null, 0);
@@ -147,10 +734,6 @@ public class BuildCastle {
     static RoomObject cheese = new RoomObject("Käse", "Ein Laib nussig-cremiger und sehr nahrhafter Käse.", "Ein Laib nussig-cremiger und sehr nahrhafter Käse. Eine Scheibe hast du abgeschnitten.", "Mehr ist nicht nötig.", BuildItems.cheese, 0);
     static RoomObject bread = new RoomObject("Brot", "Ein Laib fluffiges Brot mit knuspernder Kruste.", "Ein Laib fluffiges Brot mit knuspernder Kruste. Eine Scheibe hast du abgeschnitten.", "Mehr ist nicht nötig.", BuildItems.bread, 0);
     static RoomObject pickles = new RoomObject("Essiggurke", "Essiggurken", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt.", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt. Eine hast du dir rausgeholt.", "Mehr ist nicht nötig.", BuildItems.pickle, 0);
-    //KEINE Objekte, sollen nach Looten aus Raumnbeschreibung verschwinden: Tasche, Molchauge, Mondbeeren
-    //castle[0][1][1].viewable.put("tasche", "Eindeutig deine, etliche Schriftrollen sollten da drin sein.");
-    //castle[0][1][1].viewable.put("kugel", "Ist das etwa … aus deinem Labor?");
-    //castle[0][1][1].viewable.put("beeren", "Vitaminreich und Zutat bestimmter Tränke.");
 
     //012 Vorraum
     static RoomObject gate = new RoomObject("Gitter", "Gittertür", "Treppe", "", "Die Gittertür vor der Treppe ins Erdgeschoss ist fest verschlossen. \nEinen Schlüssel könntest du von einem Aufseher erhalten.", "Fest verankert.", null, 0);
@@ -162,32 +745,64 @@ public class BuildCastle {
     static RoomObject hair = new RoomObject("Haar", "Haare", "Haarbüschel", "", "Der Barbier muss da gewesen sein.", "Ich mache mir Sorgen wegen der Hygiene.", null, 0);
 
     //021 Schlafsaal
-    //static RoomObject o = new RoomObject();
 
     //022 Wachkantine
     static RoomObject pot = new RoomObject("Topf", "Kessel", "", "Braun und eintönig köchelt ein Eintopf da drin schon ewig vor sich hin.", "Zu schwer. Zu schmutzig.", null, 0);
+    // endregion
 
-    public static void addRoomObjects() {
-        castle[0][0][0].objects.add(guard); castle[0][0][0].objects.add(dummyKey); castle[0][0][0].objects.add(bars); castle[0][0][0].objects.add(cell); castle[0][0][0].objects.add(cot); castle[0][0][0].objects.add(bucket);
-        castle[0][0][1].objects.add(guard); castle[0][0][1].objects.add(candleClock); castle[0][0][1].objects.add(stuff); castle[0][0][1].objects.add(cell);
-        castle[0][0][2].objects.add(earth); castle[0][0][2].objects.add(rocks);
-        castle[0][1][0].objects.add(sword); castle[0][1][0].objects.add(bat); castle[0][1][0].objects.add(shield); castle[0][1][0].objects.add(armor);
-        castle[0][1][1].objects.add(sausage); castle[0][1][1].objects.add(ham); castle[0][1][1].objects.add(beer); castle[0][1][1].objects.add(wine); castle[0][1][1].objects.add(bread); castle[0][1][1].objects.add(cheese); castle[0][1][1].objects.add(pickles);
-        castle[0][1][2].objects.add(gate); castle[0][1][2].objects.add(padlock);
-        castle[0][2][0].objects.add(tub); castle[0][2][0].objects.add(water); castle[0][2][0].objects.add(hair);
-        //castle[0][2][1].objects.add();
-        castle[0][2][2].objects.add(pot);
-
+    //SCHLOSS BAUEN: Loot und Raumobjekte hinzufügen, Räume in 3D-Array anordnen
+    public static void addLoot(){
+        dungeon001.loot.add(BuildItems.alche108);
+        officersRoom010.loot.add(BuildItems.alche501); officersRoom010.loot.add(BuildItems.scrollDoom);
+        pantry011.loot.add(BuildItems.bag011); pantry011.loot.add(BuildItems.alche101); pantry011.loot.add(BuildItems.alche201);
+        dorm021.loot.add(BuildItems.alche202);
+        mess022.loot.add(BuildItems.alche102);
     }
 
+    public static void addRoomObjects(){
+        prisonCell000.objects.add(guard); prisonCell000.objects.add(dummyKey); prisonCell000.objects.add(bars); prisonCell000.objects.add(cell); prisonCell000.objects.add(cot); prisonCell000.objects.add(bucket);
+        dungeon001.objects.add(guard); dungeon001.objects.add(candleClock); dungeon001.objects.add(stuff); dungeon001.objects.add(cell);
+        dungeonCorridor002.objects.add(earth); dungeonCorridor002.objects.add(rocks);
+        officersRoom010.objects.add(sword); officersRoom010.objects.add(bat); officersRoom010.objects.add(shield); officersRoom010.objects.add(armor);
+        pantry011.objects.add(sausage); pantry011.objects.add(ham); pantry011.objects.add(beer); pantry011.objects.add(wine); pantry011.objects.add(bread); pantry011.objects.add(cheese); pantry011.objects.add(pickles);
+        antechamber012.objects.add(gate); antechamber012.objects.add(padlock);
+        bath020.objects.add(tub); bath020.objects.add(water); bath020.objects.add(hair);
+        mess022.objects.add(pot);
+    }
 
+    public static void buildCastle() {
 
+        // UG [z][y][x]
+        castle[0][0][0] = prisonCell000;
+        castle[0][0][1] = dungeon001;
+        castle[0][0][2] = dungeonCorridor002;
+        castle[0][1][0] = officersRoom010;
+        castle[0][1][1] = pantry011;
+        castle[0][1][2] = antechamber012;
+        castle[0][2][0] = bath020;
+        castle[0][2][1] = dorm021;
+        castle[0][2][2] = mess022;
 
+        // EG [z][y][x]
+        castle[1][0][0] = room100;
+        castle[1][0][1] = room101;
+        castle[1][0][2] = room102;
+        castle[1][1][0] = room110;
+        castle[1][1][1] = room111;
+        castle[1][1][2] = room112;
+        castle[1][2][0] = room120;
+        castle[1][2][1] = room121;
+        castle[1][2][2] = room122;
 
-
-
-
-
-
-
+        // OG [z][y][x]
+        castle[2][0][0] = room200;
+        castle[2][0][1] = room201;
+        castle[2][0][2] = room202;
+        castle[2][1][0] = room210;
+        castle[2][1][1] = room211;
+        castle[2][1][2] = room212;
+        castle[2][2][0] = room220;
+        castle[2][2][1] = room221;
+        castle[2][2][2] = room222;
+    }
 }

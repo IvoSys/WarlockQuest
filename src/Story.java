@@ -15,12 +15,14 @@ public class Story {
         System.out.print("> ");
         input = sc.nextLine().toLowerCase().trim();
     }
-
     public static void enterToContinue() {
-        System.out.println("(Weiter mit Eingabetaste)");
+        System.out.println("(Weiter mit Eingabetaste …)");
         System.out.print("> ");
         try {
-            System.in.read();
+            do {
+                System.in.read();
+            } while(System.in.available() > 0);
+
         }
         catch(Exception e){
             System.out.println("ERROR: " + e.getMessage());
@@ -29,21 +31,20 @@ public class Story {
 }
 
 class Daimon extends Story {
-
     public static void speak() {
         System.out.println(Player.room.daimon);             // Daimon-Kommentar für diesen Raum
                                                             // Methoden für bestimmte Räume
-        if ((Player.room.ID == -1) && (Player.room.reward != null)) {
+        if ((Player.room.id == -1) && (Player.room.reward != null)) {
             getKey000();                                    // Zelle: Dialog zum Schlüsselholen
         }
-        if ((Player.room.ID == 12) && (!Player.team.contains(BuildItems.dem01))) {
+        if ((Player.room.id == 12) && (!Player.team.contains(BuildItems.dem01))) {
             brainstorm012();                                // Vorraum: Warnung vor Wachen
         }
-        if ((Player.room.ID == 10)) {
+        if ((Player.room.id == 10)) {
             forAlfred010();                                 // Offiziersstube
         }
     }
-
+    // region Daimon-Dialoge
     public static void intro() {
         System.out.println(
                 """
@@ -91,7 +92,6 @@ class Daimon extends Story {
             }
         } while (!input.equals("0"));
     }
-
     public static void intro2() {
         System.out.println(
                 """
@@ -147,7 +147,6 @@ class Daimon extends Story {
         } while (!input.equals("0"));
 
     }
-
     public static void getKey000() {
         System.out.println();
         System.out.println(
@@ -173,7 +172,6 @@ class Daimon extends Story {
             default: System.out.println(daimonDidNotUnderstand);
         }
     }
-
     public static void refuseViolence() {
         if (refuseViolence == 0) {
             refuseViolence++;
@@ -183,7 +181,6 @@ class Daimon extends Story {
             System.out.printf("DAIMON: \"Ich sag's dir jetzt zum %d. Mal: Ich bin nicht SO ein Dämon!\" \n", refuseViolence);
         }
     }
-
     public static void solved000Comment() {
         System.out.println("DAIMON: \"Und jetzt lächle und sag brav danke.\"");
         System.out.println(
@@ -199,7 +196,6 @@ class Daimon extends Story {
                 System.out.println(daimonDidNotUnderstand);
         }
     }
-
     public static void brainstorm012() {
         System.out.println();
         System.out.println(
@@ -226,7 +222,6 @@ class Daimon extends Story {
                 System.out.println(daimonDidNotUnderstand);
         }
     }
-
     public static void forAlfred010() {
         System.out.println("""
             Wähle eine Antwort:
@@ -254,230 +249,11 @@ class Daimon extends Story {
             default: System.out.println(daimonDidNotUnderstand); break;
         }
     }
-
+    // endregion
 }
 
 class Descriptions extends Story {
-
-    //RAUM-BESCHREIBUNGEN UND DAIMON-KOMMENTARE
-    //region
-    //Zelle
-    static String desc000 = "Eine klamme Nische hinter Eisenstangen, gegenüber ein schnarchender Wärter mit einem Schlüssel am Gürtel. Klassiker. \n";
-    static String descDoors000 = "Die Tür nach Osten steht offen, aber erst mal muss Maleficarius sich aus der Zelle befreien.";
-    static String descDoorsB000 = "Die Zellentür nach Osten steht nun offen.";
-    static String descSolved000;
-    static String daimon000 = "DAIMON: \"Bei dem Schnarchen ist's nur eine Frage der Zeit, bis der Wärter die Gitterstäbe selbst durchgesägt hat …\"";
-    static String daimonSolved000 = "DAIMON: \"Der Wärter ratzt einfach weiter …\"";
-    static String unlocked000 = "Mit rostigem Knarzen schwingt die Zellentür auf, \nMaleficarius kann nach Osten aus der Zelle heraustreten.\n";
-    //Kerker
-    static String desc001 = "Der Wachraum liefert guten Blick auf die westliche Zelle – wenn man wach bleibt. \nDurch die offene Tür im Osten kriecht ein kalter Zug. \nDer Wächter schläft immer noch. Auf dem Tisch steht eine Stundenkerze und eine Schale Radieschen.";
-    static String descDoors001;
-    static String descSolved001;
-    static String daimon001 = "DAIMON: \"Sieh mal zu, dass du dein Zeug wiederbekommst. Die Königsgarde hat dir alles abgenommen, bevor man dich eingebuchtet hat.\"";
-    static String daimonSolved001;
-    static String solved001 = "";
-    //Kellergang
-    static String desc002 = "Aus Westen kommend führt der Gang um die Ecke nach Norden, aus der Ferne hallen Geräusche. \nAus der Ostwand sind einige Steine ausgebrochen, die auf dem Boden verstreut liegen, \ndoch hinter der Mauer tritt nur wurzeldurchzogenes Erdreich zutage.";
-    static String descDoors002;
-    static String descB002 = "Aus Westen kommend führt der Gang um die Ecke nach Norden. \nAus der Ostwand sind einige Steine ausgebrochen, die auf dem Boden verstreut liegen, \ndoch hinter der Mauer tritt nur wurzeldurchzogenes Erdreich zutage.";
-    static String descSolved002;
-    static String daimon002 = "DAIMON: \"Ein langer Gang ohne was drin? Faule Architekten.\"";
-    static String daimonSolved002;
-    static String solved002 = "";
-    //Offiziersquartier
-    static String desc010 = "Auf dem schweren Holztisch in der Mitte des Raumes liegt eine Schriftrolle ausgebreitet, \nbeschwert mit einem Glas mit einer konservierten dunklen Wurzel aus deinem eigenen Vorrat. \nAn der Südwand sind Waffen- und Rüstungsständer mit Knüppeln, Schwertern, Schilden und Rüstungen aufgereiht. \nIm Kamin prasselt ein Feuer.";
-    static String descDoors010;
-    static String descSolved010;
-    static String daimon010 = "Daimon spuckt auf Aufseher Ottos Leiche.\nDAIMON: \"Das war für Alfred!\"";
-    static String daimonSolved010;
-    static String solved010;
-    static String enc010Intro = "Verduzt kauend starrt der Aufseher dich an. Nach angestrengtem Schlucken prustet er empört: \"Du bist nicht Alfred!\", \nein Stück Essiggurke wird aus seinem Mund katapultiert. \nDie beiden vor dem Feuer zusammengerollten Hunde erwachen. Der Aufseher zieht sein Schwert.";
-    static String enc010Outro = "Du holst dir den Kerkerschlüssel von Ottos Kette. Dein Blick fällt auf deine Besitztümer auf dem Schreibtisch, \nals laute Rufe durch das Kerkergewölbe hallen. Wer im Schlafsaal noch geschlafen hat, ist jetzt wohl wach.";
-    //Vorratskammer
-    static String desc011 = """
-            Eine Vielzahl von Gerüchen umgibt dich: Von der Decke hängen verschiedene Würste und Schinken,
-            ein angeschnittener Laib Käse liegt auf einem Tisch, daneben einige in Leinen geschlagene Brote.
-            An der Wand sind Fässer mit Bier und Wein aufgestapelt, ein weiteres Fass ist mit Essiggurken gefüllt. """;
-    static String descDoors011 = "Die Tür im Osten führt zurück in den Vorraum.";
-    static String descSolved011;
-    static String daimon011 = "DAIMON: \"Eine Vorratskammer! Nimm alles mit, was nicht niet- und nagelfest ist!\"";
-    static String daimonSolved011;
-    static String solved011 = "Platzhalter in Story-Klasse";
-    //Vorraum (UG)
-    static String desc012 = """
-            Der Vorraum des Untergeschosses. Im Westen sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
-            Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
-            Im Süden liegt der Kerker. Im Norden geht es zur Kantine, aus der das Grölen einiger Wachen hallt.
-            """;
-    static String descDoors012;
-    static String descB012 = """
-            Der Vorraum des Untergeschosses. Im Westen sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
-            Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
-            Im Süden liegt der Kerker. Im Norden geht es zur Wachkantine.
-            """;
-    static String descSolved012;
-    static String daimon012 = "DAIMON: \"Schau dir meine Arme an – dünn wie Zahnstocher! Ganz zu schweigen von den welken Lauchstangen, die dir aus den Schultern wuchern. \nWenn du den Wachen ohne Argumentationsverstärker vor den Knüppel kommst, machen sie Ketzerkompott aus dir.\"";
-    static String daimonB012 = "DAIMON: \"Jetzt hast du endlich SO einen Dämon. Also Mal, was hält dich noch – grau ist alle Theorie!\"";
-    static String daimonSolved012;
-    static String solved012 = "Platzhalter in Story-Klasse";
-    static String enc012Intro = """
-    "Dies endet nun, Hexer!"
-    Dame Beatrix, die sagenumwobene Schwertmeisterin, tritt die Treppe herab.
-    Der Anblick dieses Paladins in silberner Rüstung soll weinende Kinder verstummen lassen. Ihr folgen eine Heilerin
-    und der – jetzt nicht mehr schlafende – Wächter aus dem Kerker, mit einer auffälligen Schramme am Kinn.
-    Beatrix zieht ihr Flambergschwert Ignis, die gewellte Klinge taucht den Vorraum in ein magisches Licht.
-    "Hier und jetzt ziehe ich Euch zur Rechenschaft." """;
-    static String enc012Outro = "";
-    //Waschraum
-    static String desc020 = """
-            Am Westende ist ein Kessel aufgestellt, aus dem, wenn angeheizt, warmes Wasser geschöpft werden kann. Daneben ein großer Kübel mit kaltem Wasser.
-            Einige Badezuber stehen im Raum verteilt. Hier und da liegen Haarbüschel am Boden.
-            Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch. Östlich geht es zum Schlafsaal.
-            Im Süden eine Tür, darüber steht deutlich geschrieben: "Offiziersstube, Waffenausgabe". Sie ist abgeschlossen, aber ein Murmeln ist dahinter zu hören.
-            """;
-    static String descDoors020;
-    static String descSolved020;
-    static String daimon020 = "DAIMON: \"Da drüben, die Offiziersstube, da murmelt wer. Vielleicht sollten wir einfach mal reinrufen, ob wer mit uns spricht?\"";
-    static String daimonSolved020 = "DAIMON: \"Der Horror-Chef hat die Tür zur Offiziersstube offen gelassen.\"";
-    static String solved020 = "Platzhalter in Story-Klasse";
-    static String descPostBattle020 = """
-            Am Westende ist ein Kessel aufgestellt, aus dem, wenn angeheizt, warmes Wasser geschöpft werden kann. Daneben ein großer Kübel mit kaltem Wasser.
-            Einige Badezuber stehen im Raum verteilt. Hier und da liegen Haarbüschel am Boden.
-            Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch. Östlich geht es zum Schlafsaal.
-            Im Süden eine Tür, darüber steht deutlich geschrieben: "Offiziersstube, Waffenausgabe".
-            """;
-    //Schlafsaal
-    static String desc021 = "Es ist spät am Abend und einige Betten sind von Wachen aus der Frühschicht belegt. Du schleichst auf Zehenspitzen. \nAn der Nordwand steht eine große Tafel mit der Überschrift \"Mitarbeitende des Monats\". \nNach Westen geht es in die Badestube, nach Osten in die Wachkantine.";
-    static String descDoors021;
-    static String descSolved021;
-    static String daimon021 = "DAIMON: \"Schau mal, da hat einer Mitternachtskraut auf dem Nachttisch liegen. \nDer hätte dem Gefängniswärter besser was davon abgegeben. Also besser für den Wärter, nicht für dich.\"";
-    static String daimonSolved021;
-    static String solved021;
-    static String enc021Intro;
-    static String enc021Outro;
-
-    //Wachkantine
-    static String desc022 = "Speise- und Aufenthaltsraum der Wachbelegschaft. Die langen Tische sind spartanisch gedeckt, \nnur auf einem lässt ein Blümchen in einem halbvollen Wassergals den Kopf hängen. \nÜber dem glimmenden Kaminfeuer hängt ein großer Topf. \nDie Tür im Süden führt in den Vorraum, nach Westen geht es in den Schlafsaal.";
-    static String descDoors022;
-    static String descSolved022;
-    static String daimon022 = "DAIMON: \"Du solltest zusehen, deinen Dämon zu heilen, bevor es weitergeht. \nAlso nicht mich – den mit der großen Axt.\"";
-    static String daimonSolved022;
-    static String solved022;
-    static String enc022Intro = "An einem der Tische sitzen drei Wachen mit Bierhumpen.\nEiner hält ein Stück auseinandergerolltes Pergament in der Hand und liest wild gestikulierend daraus vor, \ndie anderen kichern rotnasig. Dramatisch reckt der Vortragende seine Faust gen Zimmerdecke, \nwährend er eine ausgedachte Zauberformel rezitiert und seine Stimme immer höher schraubt, \nals würde sie sich vor Aufregung überschlagen. \nDabei wirkt er irgendwie wie … wie du! \nDie anderen Wachen brechen in haltloses Gelächter aus. \nAngesäuert stößt du die Tür auf, drei Augenpaare wenden sich überrascht zu dir um. ";
-    static String enc022Outro = "Röchelnd gehen die Wachen zu Boden. Im nächsten Leben wird ihnen das eine Lehre sein. \nDu sammelst die Schriftrolle auf.";
-
-    static String desc100 = "Platzhalter unten in Story-Klasse";
-    static String descDoors100;
-    static String descSolved100;
-    static String daimon100 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved100;
-    static String solved100 = "Platzhalter unten in Story-Klasse";
-    static String desc101 = "Platzhalter unten in Story-Klasse";
-    static String descDoors101;
-    static String descSolved101;
-    static String daimon101 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved101;
-    static String solved101 = "Platzhalter unten in Story-Klasse";
-    static String desc102 = "Platzhalter unten in Story-Klasse";
-    static String descDoors102;
-    static String descSolved102;
-    static String daimon102 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved102;
-    static String solved102 = "Platzhalter unten in Story-Klasse";
-    static String desc110 = "Platzhalter unten in Story-Klasse";
-    static String descDoors110;
-    static String descSolved110;
-    static String daimon110 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved110;
-    static String solved110 = "Platzhalter unten in Story-Klasse";
-    static String desc111 = "Platzhalter unten in Story-Klasse";
-    static String descDoors111;
-    static String descSolved111;
-    static String daimon111 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved111;
-    static String solved111 = "Platzhalter unten in Story-Klasse";
-    static String desc112 = "Platzhalter unten in Story-Klasse";
-    static String descDoors112;
-    static String descSolved112;
-    static String daimon112 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved112;
-    static String solved112 = "Platzhalter unten in Story-Klasse";
-    static String desc120 = "Platzhalter unten in Story-Klasse";
-    static String descDoors120;
-    static String descSolved120;
-    static String daimon120 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved120;
-    static String solved120 = "Platzhalter unten in Story-Klasse";
-    static String desc121 = "Platzhalter unten in Story-Klasse";
-    static String descDoors121;
-    static String descSolved121;
-    static String daimon121 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved121;
-    static String solved121 = "Platzhalter unten in Story-Klasse";
-    static String desc122 = "Platzhalter unten in Story-Klasse";
-    static String descDoors122;
-    static String descSolved122;
-    static String daimon122 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved122;
-    static String solved122 = "Platzhalter unten in Story-Klasse";
-
-    static String desc200 = "Platzhalter unten in Story-Klasse";
-    static String descDoors200;
-    static String descSolved200;
-    static String daimon200 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved200;
-    static String solved200 = "Platzhalter unten in Story-Klasse";
-    static String desc201 = "Platzhalter unten in Story-Klasse";
-    static String descDoors201;
-    static String descSolved201;
-    static String daimon201 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved201;
-    static String solved201 = "Platzhalter unten in Story-Klasse";
-    static String desc202 = "Platzhalter unten in Story-Klasse";
-    static String descDoors202;
-    static String descSolved202;
-    static String daimon202 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved202;
-    static String solved202 = "Platzhalter unten in Story-Klasse";
-    static String desc210 = "Platzhalter unten in Story-Klasse";
-    static String descDoors210;
-    static String descSolved210;
-    static String daimon210 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved210;
-    static String solved210 = "Platzhalter unten in Story-Klasse";
-    static String desc211 = "Platzhalter unten in Story-Klasse";
-    static String descDoors211;
-    static String descSolved211;
-    static String daimon211 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved211;
-    static String solved211 = "Platzhalter unten in Story-Klasse";
-    static String desc212 = "Platzhalter unten in Story-Klasse";
-    static String descDoors212;
-    static String descSolved212;
-    static String daimon212 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved212;
-    static String solved212 = "Platzhalter unten in Story-Klasse";
-    static String desc220 = "Platzhalter unten in Story-Klasse";
-    static String descDoors220;
-    static String descSolved220;
-    static String daimon220 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved220;
-    static String solved220 = "Platzhalter unten in Story-Klasse";
-    static String desc221 = "*** Hier werden Encounter getestet ***";
-    static String descDoors221;
-    static String descSolved221;
-    static String daimon221 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved221;
-    static String solved221 = "Platzhalter unten in Story-Klasse";
-    static String desc222 = "*** Im Raum westlich werden Encounter getestet ***";
-    static String descDoors222;
-    static String descSolved222;
-    static String daimon222 = "DAIMON: \"Platzhalter unten in Story-Klasse\"";
-    static String daimonSolved222;
-    static String solved222 = "Platzhalter unten in Story-Klasse";
-    //endregion
-
-    //Items mit langen Beschreibungen
+    //region Items mit langen Beschreibungen
     static String daimonDesc = """
             Dieses Teufelchen hat Maleficarius vor einer Weile an sich gebunden, nun
             nimmt es vornehmlich auf seiner Schulter Platz und erteilt unerbetene Ratschläge.
@@ -492,54 +268,23 @@ class Descriptions extends Story {
 
     static String bookBlackArtsDesc =
             """
-                    Das Standardwerk über Hexerei, Alchemie und Dämonologie, verfasst von Meister Maleficarius Liebwerk:
-                    […] Zauber werden mittels Schriftrollen im Zauberbuch festgehalten und können dann bis zur geistigen Erschöpfung gewirkt werden.
-                    […] Tränke werden aus gleichfarbigen Ingredienzien gebraut und entfalten unvergleichliche Wirkungen, selbst bei Dämonen.
-                    […] Spricht man den wahren Namen eines Dämonen deutlich aus, zwingt man ihn in seinen Dienst. Doch Obacht, er wird dies nicht schätzen!""";
-
-    static String employeeOfTheMonth =
-            """
-                    Du trittst näher an die Tafel heran und studierst die Aufschrift.
-                    
-                    === MITARBEITENDE DES MONDES – A.D. 1475 ===
-                    Eismond:\t
-                    Thaumond:\t
-                    Lenzmond:\t
-                    Keimmond:\t
-                    Wonnemond:\t
-                    Brachmond:\t
-                    Heumond:\t
-                    Erntemond:\t
-                    Herbstmond:\t
-                    Weinmond:\t
-                    Nebelmond:\t
-                    Julmond:\t
-                    ============================================
-                    
-                    DAIMON: "Die müssen sich wohl ganz schön ins Zeug gelegt haben, damit der Laden hier läuft."
-                    """;
-
-
+            Das Standardwerk über Hexerei, Alchemie und Dämonologie, verfasst von Meister Maleficarius Liebwerk:
+            […] Zauber werden mittels Schriftrollen im Zauberbuch festgehalten und können dann bis zur geistigen Erschöpfung gewirkt werden.
+            […] Tränke werden aus gleichfarbigen Ingredienzien gebraut und entfalten unvergleichliche Wirkungen, selbst bei Dämonen.
+            […] Spricht man den wahren Namen eines Dämonen deutlich aus, zwingt man ihn in seinen Dienst. Doch Obacht, er wird dies nicht schätzen!""";
+    // endregion
 }
 
 class Dialogue extends Story {
-
     public static void speak() {
-        if (!Player.room.hasDialogue)
-            System.out.println("Niemand da.");
-        else {
-            switch (Player.room.ID) {
-                case -1: dialogue000(); break;
-                case 1: dialogue001(); break;
-                case 20: dialogue020(); break;
-
-                default:
-                    System.out.println("DEBUG: Dialog nicht gefunden.");
-                    break;
+        switch (Player.room.id) {
+            case -1: dialogue000(); break;
+            case 1: dialogue001(); break;
+            case 20: dialogue020(); break;
+            default: System.out.println("Niemand da."); break;
             }
-        }
-
     }
+    // region NPC-Dialoge
 
     public static void dialogue000() {
         System.out.println("DAIMON: \"Den solltest du lieber schlafen lassen.\"");
@@ -600,8 +345,8 @@ class Dialogue extends Story {
                     System.out.println("STIMME HINTER DER TÜR: \"Dann mach mal hinne, Alfred!");
                     break;
                 case "2":
-                    BuildCastle.castle[0][2][0].south = true;
-                    BuildCastle.castle[0][2][0].daimon = Descriptions.daimonSolved020;
+                    BuildCastle.bath020.south = true;
+                    BuildCastle.bath020.daimon = BuildCastle.bath020.daimonSolved;
                     Item.consume(BuildItems.sandwich);
                     System.out.println("STIMME HINTER DER TÜR: \"Wurde auch Zeit.\"");
                     System.out.println("Mit einem Klacken wird die Tür entriegelt, öffnet sich einen Spalt, eine Hand kommt hervor, greift sich das Käsebrot und zieht sich hinter die Tür zurück. \nDie Tür schließt sich wieder, doch das Schloss klickt nicht erneut.");
@@ -618,10 +363,11 @@ class Dialogue extends Story {
 
     }
 
+    // endregion
 }
 
 class Intro extends Story {
-
+    // region Intro-Methoden
     public static void intro() {
         System.out.println(
                 """
@@ -638,9 +384,8 @@ class Intro extends Story {
         );
         enterToContinue();
     }
-
     public static void needHelp() {
-        System.out.println("Du hast dich wieder etwas beruhigt. Also, wie ging das Ganze hier noch gleich?");
+        System.out.println("Du hast dich etwas beruhigt. Also, wie ging das Ganze hier noch gleich?");
         System.out.println("Anleitung anzeigen? (j/n)");
         System.out.print("> ");
 
@@ -651,12 +396,11 @@ class Intro extends Story {
         }
         System.out.println("Du siehst dich noch einmal um: ");
     }
-
+    // endregion
 }
 
 class Riddles extends Story {
-
-    // RÄTSEL DÄMONEN
+    // region Rätsel Dämonen
     static String riddleDem01 = """
             Du blickst auf die Schriftrolle, da steht:
             
@@ -698,8 +442,22 @@ class Riddles extends Story {
 
     static String trueNameDem03 = "Abaddon";
 
+    public static void showName() {
+        String answer = "Dieser Dämon heißt: ";
+        System.out.println("Wie nennt man den Dämon, dessen wahren Namen du suchst?");
+        inputLine();
+        if (input.contains("gehörnt"))
+            System.out.println(answer + trueNameDem01);
+        else if (input.contains("entflammt"))
+            System.out.println(answer + trueNameDem02);
+        else if (input.contains("abgründig"))
+            System.out.println(answer + trueNameDem03);
+        else
+            System.out.println("Ein solcher Dämon wandelt nicht auf Erden.");
+    }
 
-    // WORTRÄTSEL
+    // endregion
+    // region Worträtsel
     static int riddleCounter = 0;
 
     static String riddleText01 = "Was wird kürzer, je länger es wird?";
@@ -781,24 +539,11 @@ class Riddles extends Story {
             System.out.println("Keine Ahnung!");
     }
 
-    public static void showName() {
-        String answer = "Dieser Dämon heißt: ";
-        System.out.println("Wie nennt man den Dämon, dessen wahren Namen du suchst?");
-        inputLine();
-        if (input.contains("gehörnt"))
-            System.out.println(answer + trueNameDem01);
-        else if (input.contains("entflammt"))
-            System.out.println(answer + trueNameDem02);
-        else if (input.contains("abgründig"))
-            System.out.println(answer + trueNameDem03);
-        else
-            System.out.println("Ein solcher Dämon wandelt nicht auf Erden.");
-    }
-
+    // endregion
 }
 
 class Tutorials extends Story {
-
+    // region Tutorial-Methoden
     public static void help() {
         System.out.println(
                 """
@@ -850,7 +595,6 @@ class Tutorials extends Story {
                         """
         );
     }
-
     public static void helpBattle() {
         System.out.println(
                 """
@@ -898,7 +642,6 @@ class Tutorials extends Story {
                         """
         );
     }
-
-
+    // endregion
 }
 

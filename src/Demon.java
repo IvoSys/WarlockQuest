@@ -149,7 +149,6 @@ class Minotauros extends Demon{
         aoeAttackBattleDesc = "In Raserei schlägt Minotauros wild um sich:";
         selfBuffName = "Schreckliches Gebrüll";
         selfBuffDesc = "Minotauros brüllt fürchterlich. Bis zum nächsten Zug weicht Minotaurus \nkeinen Angriffen aus, erhält nur halben Schaden und sein nächster Angriff \nmit der Streitaxt wird um den erlittenen Schaden erhöht. ";
-        //obliterated = "wird gespalten.";  // wenn Gegner mit besonders starken Schlag besiegt wird: "Gegner erhält 27 Schaden und …"
     }
 
     @Override
@@ -270,7 +269,6 @@ class Efreet extends Demon{
         aoeAttackBattleDescBlazing = "Der Raum explodiert in einem Flammenmeer:";
         selfBuffName = "Innere Glut";
         selfBuffDesc = "Eine Runde lang lodern Flammen wild um Efreet. \nIm Nahkampf angreifende Gegner verbrennen sich und der Angriff \"Feuersbrunst\" wird verstärkt.";
-        //obliterated = "";
     }
 
     @Override

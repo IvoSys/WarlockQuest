@@ -104,7 +104,7 @@ public class Player {
             }
         }
 
-        if (!inInv && !inRoomLoot && !inRoomObjects) {      // Will Spieler vll mehr über eine Person wissen?
+        if (!inInv && !inRoomLoot && !inRoomObjects) {      // Will Spieler vll mehr über Mal oder Daimon wissen?
             if (input.equals("maleficarius") || input.equals("mal")) {
                 System.out.println(Descriptions.malDesc);
                 isPerson = true;

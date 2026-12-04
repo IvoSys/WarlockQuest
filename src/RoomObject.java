@@ -8,7 +8,7 @@ public class RoomObject {
     String descEmpty;                       // Wenn kein loot (mehr) vorhanden, Beschreibung ohne Hinweis auf loot.
     String tryLoot;                         // Textausgabe, wenn Spieler versucht, Raumobjekt zu nehmen.
     Item loot;
-    int useID;                              // Wenn != 0, dann verwendbar
+    int useID;                              // Wenn != 0, dann verwendbar; für Switch-Case in Room.useRoomObject()
 
     // Konstruktoren mit 1/2/3/4 ansprechbaren Namen
     public RoomObject(String name, String descFull, String descEmpty, String tryLoot, Item loot, int useID) {

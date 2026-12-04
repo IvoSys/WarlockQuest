@@ -18,7 +18,7 @@ public class BuildItems {
 
 
     //ALCHEMIEZUTATEN
-    //Weiß, Katalysator
+    //Weiß, Katalysator             ab Stockwerk 2 für neue Trankstufe in Betracht ziehen
     //static Ingredience alche01 = new Ingredience("", "", "", "", 10);
     //static Ingredience alche02 = new Ingredience("", "", "", "", 10);
     //Rot, ergibt Heiltränke
@@ -101,13 +101,11 @@ public class BuildItems {
 
     //Startitems
     public static void giveStartItems() {
-        //Player.inv.add(belongings);
         Player.inv.add(bookBlackArts);
         Player.inv.add(bookSpells);
         Player.inv.add(bookCodex);
         Player.inv.add(bagPotions);
         Player.inv.add(bagAlche);
-        //Player.inv.add(evoc00);
     }
 
 }
