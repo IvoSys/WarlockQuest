@@ -21,6 +21,7 @@ public class Story {
         try {
             do {
                 System.in.read();
+                System.out.println();
             } while(System.in.available() > 0);
 
         }
@@ -32,17 +33,16 @@ public class Story {
 
 class Daimon extends Story {
     public static void speak() {
-        System.out.println(Player.room.daimon);             // Daimon-Kommentar für diesen Raum
-                                                            // Methoden für bestimmte Räume
-        if ((Player.room.id == -1) && (Player.room.reward != null)) {
-            getKey000();                                    // Zelle: Dialog zum Schlüsselholen
-        }
-        if ((Player.room.id == 12) && (!Player.team.contains(BuildItems.dem01))) {
-            brainstorm012();                                // Vorraum: Warnung vor Wachen
-        }
-        if ((Player.room.id == 10)) {
-            forAlfred010();                                 // Offiziersstube
-        }
+        if (Player.room.daimon != null)
+            System.out.printf("DAIMON: \"%s\"", Player.room.daimon);        // Daimon-Kommentar für diesen Raum
+
+        // Methoden für bestimmte Räume
+        if ((Player.room.id == -1) && (Player.room.reward != null))
+            getKey000();                                                    // Zelle: Dialog zum Schlüsselholen
+        if ((Player.room.id == 12) && (!Player.team.contains(BuildItems.dem01)))
+            brainstorm012();                                                // Vorraum: Warnung vor Wachen
+        if ((Player.room.id == 10))
+            forAlfred010();                                                 // Offiziersstube
     }
     // region Daimon-Dialoge
     public static void intro() {
@@ -125,11 +125,10 @@ class Daimon extends Story {
                     break;
                 case "3":
                     System.out.println("DAIMON: \"Und ausgerechnet meine Seite haben sie übersehen, so ein … Glück!");
-                    System.out.println("Du kannst also keine gefährlichen Dämonen herbeirufen und bist wehrlos wie ein Baby.\"");
+                    System.out.println("Du kannst also keine gefährlichen Dämonen herbeirufen und bist wehrlos wie ein Säugling.\"");
                     enterToContinue();
                     System.out.println("DAIMON: \"Sieh mich nicht so an, ich bin nicht SO ein Dämon!");
                     System.out.println("Wenn du hier rauskommst und die Wachen dich erwischen, verarbeiten sie dich zu Hexerhack.\"");
-                    refuseViolence++;
                     enterToContinue();
                     break;
                 case "4":
@@ -164,7 +163,7 @@ class Daimon extends Story {
             case "2": System.out.println("DAIMON: \"Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.\""); break;
             case "3":
                 System.out.println("DAIMON: \"Ach, auf einmal hast du's eilig und willst meine Hilfe, was? \nNa gut, bin ja nicht so ein Sauertopf wie du …\" \n\nDaimon schlüpft durch die Gitterstäbe und fingert den Schlüssel aus dem Gürtelring \ndes Wärters, der dies mit verschlafenem Grunzen quittiert. Dann kehrt das Teufelchen \nzu dir zurück, dreht noch einmal um, verknotet dem Wärter die Schnürsenkel, \nhuscht zurück in die Zelle und hält dir den Zellenschlüssel unter die Nase. \nDAIMON: \"Da, nimm!\"");
-                Player.room.loot.add(Player.room.reward);
+                BuildCastle.jail000.loot.add(BuildCastle.jail000.reward);
                 Player.room.reward = null;
                 break;
             case "4": refuseViolence(); break;
@@ -195,6 +194,9 @@ class Daimon extends Story {
             default:
                 System.out.println(daimonDidNotUnderstand);
         }
+        System.out.println();
+        System.out.println("Maleficarius kann aus der Zelle heraustreten und sich im Kerker frei bewegen. \nDer Hexer sieht sich noch einmal um:");
+        enterToContinue();
     }
     public static void brainstorm012() {
         System.out.println();
@@ -223,6 +225,7 @@ class Daimon extends Story {
         }
     }
     public static void forAlfred010() {
+        System.out.println("Daimon spuckt auf Aufseher Ottos Leiche.\nDAIMON: \"Das war für Alfred!");
         System.out.println("""
             Wähle eine Antwort:
             [1] … Alfred haben wir vorhin vermutlich selbst umgebracht.
@@ -257,7 +260,7 @@ class Descriptions extends Story {
     static String daimonDesc = """
             Dieses Teufelchen hat Maleficarius vor einer Weile an sich gebunden, nun
             nimmt es vornehmlich auf seiner Schulter Platz und erteilt unerbetene Ratschläge.
-            Der Pakt zwingt ihn, Maleficarius zu unterstützen. Nichts zwingt ihn, angenehm zu sein.
+            Der Pakt zwingt Daimon, den Hexer zu unterstützen. Nichts zwingt ihn, angenehm zu sein.
             … Ob es so eine gute Idee war, diesen Plagegeist zu beschwören?""";
 
     static String malDesc = """

@@ -131,6 +131,8 @@ public class Player {
                     } else {
                         inv.add(i);
                         System.out.printf("Du nimmst an dich: %s \n", i.name);
+                        if (i.onPickup != null)
+                            System.out.println(i.onPickup);
                     }
                     room.loot.remove(i);
                     received = true;

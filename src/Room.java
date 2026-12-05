@@ -13,11 +13,11 @@ public class Room {
     protected String descPostBattle;            // Beschreibung des Raumes nach gewonnenem Encounter
 
     protected boolean doorUnlocked = false;     // Marker, ob Tür aufgeschlossen
-    protected String unlockedText;              // Text, wenn Tür aufgeschlossen wird
+    protected String whenUnlocked;              // Text, wenn Tür aufgeschlossen wird
     protected String descDoorsB;                // Beschreibung der offenen/geschlossenen Türen NACH AUFSCHLIESSEN
 
     protected boolean puzzleSolved = false;     // Marker, ob Rätsel gelöst
-    protected String solvedText;                // Text, wenn Rätsel gelöst wird
+    protected String whenSolved;                // Text, wenn Rätsel gelöst wird
     protected String descSolved;                // Beschreibung des Raumes nach gelöstem Rätsel
     protected String daimonSolved;              // Daimon-Kommentar nach gelöstem Rätsel
     protected Item reward;                      // Nach Lösung des Rätsels erhältlicher Gegenstand, wird in Loot-Array verschoben.
@@ -28,7 +28,7 @@ public class Room {
     protected ArrayList<Item> loot = new ArrayList<>();                     // Liste von erhältlichen Objekten
     protected ArrayList<RoomObject> objects = new ArrayList<>();            // Liste von Objekten im Raum, die näher angesehen oder verwendet werden können
 
-    protected boolean north, east, south, west, up, down;   //In welche Richtungen der Raum verlassen werden kann
+    protected boolean north, east, south, west, up, down;   // In welche Richtungen der Raum verlassen werden kann
 
     public Room(int ID, String Name, String Description, String Doors, String Daimon, String DescriptionB, String DaimonB, String DescPostBattle, String WhenUnlocked, String DoorsUnlocked, String WhenSolved, String DescSolved, String DaimonSolved, Item RewardItem, Encounter Encounter, boolean North, boolean East, boolean South, boolean West, boolean Up, boolean Down) {
         this.id = ID;
@@ -41,10 +41,10 @@ public class Room {
         this.daimonB = DaimonB;
         this.descPostBattle = DescPostBattle;
 
-        this.unlockedText = WhenUnlocked;
+        this.whenUnlocked = WhenUnlocked;
         this.descDoorsB = DoorsUnlocked;
 
-        this.solvedText = WhenSolved;
+        this.whenSolved = WhenSolved;
         this.descSolved = DescSolved;
         this.daimonSolved = DaimonSolved;
         this.reward = RewardItem;
@@ -63,8 +63,8 @@ public class Room {
         boolean first = true;
         System.out.println();
         System.out.println(Player.room.name.toUpperCase());             // RAUMNAME
-        System.out.print(Player.room.desc);                             // Raumbeschreibung; Loot-Beschreibung 1, 2, 3
-        for (Item i : Player.room.loot){                                // Tür-Beschreibung
+        System.out.print(Player.room.desc);                             // Raumbeschreibung
+        for (Item i : Player.room.loot){                                // Loot-Beschreibung 1, 2, 3
             if (i.descInRoom != null) {
                 if (first)
                     System.out.println();
@@ -72,8 +72,7 @@ public class Room {
                 first = false;
             }
         }
-        if (!first)
-            System.out.println();
+        System.out.println();
         if (Player.room.descDoors != null) {
             System.out.println(Player.room.descDoors);
         }
@@ -106,12 +105,12 @@ public class Room {
     public void unlock(Item i){                     // Aktuelle Lösung mit "if != null" für automatische Umsetzung oder doch alles in Switch-Case für Übersicht, was wann passiert?
         Room room = Player.room;
         room.doorUnlocked = true;
-        if (room.unlockedText != null)              // Text zum Aufschließen des Raums ausgeben
-            System.out.println(room.unlockedText);
+        if (room.whenUnlocked != null)              // Text zum Aufschließen des Raums ausgeben
+            System.out.println(room.whenUnlocked);
         if (room.descDoorsB != null)                // Türbeschreibungen aktualisieren
             room.descDoors = room.descDoorsB;
         switch (room.id){                           //Individuelle Ereignisse für entriegelte Räume
-            case -1:                                            //Zellentür öffnet sich, Raum kann nach Osten verlassen werden
+            case -1:                                            //Legacy
                 BuildCastle.castle[0][0][0].east = true;
                 Daimon.solved000Comment();
                 break;
@@ -128,7 +127,10 @@ public class Room {
 
     public void solve(Item i){
         Room room = Player.room;
-        System.out.println(Player.room.solvedText); // Text zum gelösten Rätsel ausgeben
+        if (room.whenSolved != null) {
+            System.out.println(Player.room.whenSolved); // Text zum gelösten Rätsel ausgeben
+            System.out.println();
+        }
         if (room.reward != null){
             loot.add(room.reward);                  // Belohnung wird in Loot-Array verschoben und kann eingesammelt werden
             room.reward = null;
@@ -138,6 +140,11 @@ public class Room {
         if (room.daimonSolved != null)              // Daimon-Kommentar aktualisieren
             room.daimon = room.daimonSolved;
         switch (room.id){                           //Individuelle Ereignisse für gelöste Räume
+            case -1:
+                BuildCastle.castle[0][0][0] = BuildCastle.dungeon000;
+                Player.moved = true;
+                Daimon.solved000Comment();
+                break;
             default:
                 System.out.println("DEBUG: Passende IDs, aber kein Case in Room.solve() hinterlegt.");
                 break;

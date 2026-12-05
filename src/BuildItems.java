@@ -5,9 +5,9 @@ import java.util.List;
 public class BuildItems {
 
     //BESCHWÖRUNGSFORMELN
-    static Evocation evoc01 = new Evocation("Beschwörungsformel des Gehörnten", "Schriftrolle", Riddles.riddleDem01, "Minotauros", "Die \"Pflastersteine\" sind die Tasten auf der Tastatur.");
-    static Evocation evoc02 = new Evocation("Beschwörungsformel der Entflammten", "Schriftrolle", Riddles.riddleDem02, "Efreet", "Das Feuer verzehrt sich nach seiner Meisterin.");
-    static Evocation evoc03 = new Evocation("Beschwörungsformel des Abgründigen", "Schriftrolle", Riddles.riddleDem03, "Abaddon", "Fahre mit dem Finger über den Tintenklecks");
+    static Evocation evoc01 = new Evocation("Beschwörungsformel des Gehörnten", "Schriftrolle", Riddles.riddleDem01, null, "Minotauros", "Die \"Pflastersteine\" sind die Tasten auf der Tastatur.");
+    static Evocation evoc02 = new Evocation("Beschwörungsformel der Entflammten", "Schriftrolle", Riddles.riddleDem02, null, "Efreet", "Das Feuer verzehrt sich nach seiner Meisterin.");
+    static Evocation evoc03 = new Evocation("Beschwörungsformel des Abgründigen", "Schriftrolle", Riddles.riddleDem03, null, "Abaddon", "Fahre mit dem Finger über den Tintenklecks");
 
     //DÄMONEN
     static Minotauros dem01 = new Minotauros();
@@ -16,24 +16,23 @@ public class BuildItems {
     static Demon[] allDem = {dem01, dem02, dem03};
     static List<Demon> freeDem = new ArrayList<>(Arrays.asList(allDem));
 
-
     //ALCHEMIEZUTATEN
     //Weiß, Katalysator             ab Stockwerk 2 für neue Trankstufe in Betracht ziehen
     //static Ingredience alche01 = new Ingredience("", "", "", "", 10);
     //static Ingredience alche02 = new Ingredience("", "", "", "", 10);
     //Rot, ergibt Heiltränke
-    static Ingredience alche101 = new Ingredience("Molchauge", "Kugel", "Feine Blutgefäße ziehen sich in unruhigen Fäden durch den Augapfel.", "In einem Einmachglas schwimmt eine einzelne glitschige Kugel. ", 1);
-    static Ingredience alche102 = new Ingredience("Glutorchidee", "Blümchen", "Rein dem Aussehen nach wird diese empfindliche Blüte ihrem Namen gerecht.", null, 1);
-    static Ingredience alche103 = new Ingredience("Fliegenpilz", "Pilz", "Dieses gefährliche Gewächs zu entgiften und gar zu einem Trank zu verbrauen, \nsollte einem Meisteralchemisten vorbehalten sein. Wie dir.", null, 1);
-    static Ingredience alche104 = new Ingredience("Marienkäferflügel", "", "Zart durchscheinende Häutchen, noch verbunden mit einer gepunkteten Chitinschicht.", null, 1);
-    static Ingredience alche105 = new Ingredience("Sperlingszunge", "", "", null, 1);
-    static Ingredience alche106 = new Ingredience("Rosenblüten", "Blüten", "Für sinnliches Badevergnügen.", null, 1);
-    static Ingredience alche107 = new Ingredience("Tollwurm", "Wurm", "Furia infernalis! Ein rostrotes und, in falschen Händen, hochgiftiges Insekt.", null, 1);
-    static Ingredience alche108 = new Ingredience("Radieschen", "Radieschen", "Raphanus sativus. Diese kleinen Wurzelknollen entfalten mitunter einen scharfen Geschmack. \nBreit verfügbar und günstig, dennoch für einfache Tränke geeignet.", null, 1);
+    static Ingredience alche101 = new Ingredience("Molchauge", "Kugel", "Feine Blutgefäße ziehen sich in unruhigen Fäden durch den Augapfel.", "In einem Einmachglas schwimmt eine einzelne glitschige Kugel. ", "DAIMON: \"Die Würste lässt er hängen, aber das Molchauge hat er schneller in den dürren Fingern, als der Lurch blinzelt.\"", 1);
+    static Ingredience alche102 = new Ingredience("Glutorchidee", "Blümchen", "Rein dem Aussehen nach wird diese empfindliche Blüte ihrem Namen gerecht.", null, null, 1);
+    static Ingredience alche103 = new Ingredience("Fliegenpilz", "Pilz", "Dieses gefährliche Gewächs zu entgiften und gar zu einem Trank zu verbrauen, \nsollte einem Meisteralchemisten vorbehalten sein. Wie dir.", null, null, 1);
+    static Ingredience alche104 = new Ingredience("Marienkäferflügel", "", "Zart durchscheinende Häutchen, noch verbunden mit einer gepunkteten Chitinschicht.", null, null, 1);
+    static Ingredience alche105 = new Ingredience("Sperlingszunge", "", "", null, null, 1);
+    static Ingredience alche106 = new Ingredience("Rosenblüten", "Blüten", "Für sinnliches Badevergnügen.", null, null, 1);
+    static Ingredience alche107 = new Ingredience("Tollwurm", "Wurm", "Furia infernalis! Ein rostrotes und, in falschen Händen, hochgiftiges Insekt.", null, null, 1);
+    static Ingredience alche108 = new Ingredience("Radieschen", "Radieschen", "Raphanus sativus. Diese kleinen Wurzelknollen entfalten mitunter einen scharfen Geschmack. \nBreit verfügbar und günstig, dennoch für einfache Tränke geeignet.", "Auf der Tischpalatte liegen einige Spielkarten verstreut sowie eine Schale Radieschen.", null, 1);
     //Blau, ergibt Manatränke
-    static Ingredience alche201 = new Ingredience("Mondbeeren", "Beeren", "Eisblaue Früchte, die den Geist erfrischen.", "In einer Schale ist eine Handvoll hellblaue Beeren übrig. ", 2);
-    static Ingredience alche202 = new Ingredience("Mitternachtskraut", "Kraut", "Fahlblaue Blätter, die sich lieber dem Mondlicht als der Sonne zuwenden. \nGeschätzt von denjenigen, die Nachts wach bleiben müssen.", null, 2);
-    static Ingredience alche203 = new Ingredience("Eisenhut", "Kraut", "Eine Blüte wie ein blauer Helm.", null, 2);
+    static Ingredience alche201 = new Ingredience("Mondbeeren", "Beeren", "Eisblaue Früchte, die den Geist erfrischen.", "In einer Schale ist eine Handvoll hellblaue Beeren übrig. ", null, 2);
+    static Ingredience alche202 = new Ingredience("Mitternachtskraut", "Kraut", "Fahlblaue Blätter, die sich lieber dem Mondlicht als der Sonne zuwenden. \nGeschätzt von denjenigen, die Nachts wach bleiben müssen.", null, null, 2);
+    static Ingredience alche203 = new Ingredience("Eisenhut", "Kraut", "Eine Blüte wie ein blauer Helm.", null, null, 2);
     //Gelb, frei (Wiederbelebung?)
     //gelb static Ingredience alche301 = new Ingredience("", "", "", "", 3);
     //gelb static Ingredience alche302 = new Ingredience("", "", "", "", 3);
@@ -41,9 +40,8 @@ public class BuildItems {
     //grün static Ingredience alche401 = new Ingredience("", "", "", "", 4);
     //grün static Ingredience alche402 = new Ingredience("", "", "", "", 4);
     //Schwarz, ergibt Level-up-Tränke
-    static Ingredience alche501 = new Ingredience("Maluswurzel", "Wurzel", "Das gewundene dunkle Wurzelwerk der Crassula ovata.", null, 5);
-    static Ingredience alche502 = new Ingredience("Tollkirsche", "", "In falschen Händen tödlich.", null, 5);
-
+    static Ingredience alche501 = new Ingredience("Maluswurzel", "Wurzel", "Das gewundene dunkle Wurzelwerk der Crassula ovata.", null, null, 5);
+    static Ingredience alche502 = new Ingredience("Tollkirsche", "", "In falschen Händen tödlich.", null, null, 5);
 
     //TRÄNKE
     static Item potHealth1 = new Healthpotion("Heiltrank", "", "Ein rot strahlender Trank, stellt 80 HP wiederher.", 80, 11);
@@ -56,14 +54,13 @@ public class BuildItems {
     //static Item potGreen1 = new ItemPotion("Grüner Trank", "", "", 30, 44);
     static Item potLevelUp = new Levelpotion("Trank des Abgrunds", "", "Ein tiefschwarzer Trank. \nDas Elixir ist so perfekt schwarz, dass die kugelrunde Flasche unnatürlich formlos erscheint, wie ein blinder Fleck in deinem Sichtfeld. \nSie nimmt den Blick gefangen, und nach einer Weile verfestigt \nsich das Gefühl, dass irgendetwas zurückstarrt. ", 55);
 
-
     //SCHRIFTROLLEN
-    static Spellscroll scrollBloodletting = new Spellscroll("Zauberschriftrolle des Aderlasses", "", "Diese Schriftrolle lehrt verbotene Blutmagie.", null, "Aderlass");
-    static Spellscroll scrollDoom = new Spellscroll("Zauberschriftrolle des Untergangs", "", "Diese Schriftrolle lehrt einen furchtbaren Fluch.", null, "Untergang");
-    static Spellscroll scrollIronMaiden = new Spellscroll("Zauberschriftrolle der eisernen Jungfrau", "", "Diese Schriftrolle lehrt einen furchtbaren Fluch.", null, "Eiserne Jungfrau");
-    static Spellscroll scrollLifeline = new Spellscroll("Zauberschriftrolle der Lebenslinie", "", "Diese Schriftrolle lehrt verbotene Blutmagie.", null, "Lebenslinie");
-    static Spellscroll scrollSoulreaper = new Spellscroll("Zauberschriftrolle des Seelendiebes", "", "Diese Schriftrolle lehrt finstere Hexerei.", null, "Seelendieb");
-    static Spellscroll scrollViciousSeed = new Spellscroll("Zauberschriftrolle der üblen Saat", "", "Diese Schriftrolle lehrt finstere Hexerei.", null, "Üble Saat");
+    static Spellscroll scrollBloodletting = new Spellscroll("Zauberschriftrolle des Aderlasses", "", "Diese Schriftrolle lehrt verbotene Blutmagie.", null, null, "Aderlass");
+    static Spellscroll scrollDoom = new Spellscroll("Zauberschriftrolle des Untergangs", "", "Diese Schriftrolle lehrt einen furchtbaren Fluch.", null, null, "Untergang");
+    static Spellscroll scrollIronMaiden = new Spellscroll("Zauberschriftrolle der eisernen Jungfrau", "", "Diese Schriftrolle lehrt einen furchtbaren Fluch.", null, null, "Eiserne Jungfrau");
+    static Spellscroll scrollLifeline = new Spellscroll("Zauberschriftrolle der Lebenslinie", "", "Diese Schriftrolle lehrt verbotene Blutmagie.", null, null, "Lebenslinie");
+    static Spellscroll scrollSoulreaper = new Spellscroll("Zauberschriftrolle des Seelendiebes", "", "Diese Schriftrolle lehrt finstere Hexerei.", null, null, "Seelendieb");
+    static Spellscroll scrollViciousSeed = new Spellscroll("Zauberschriftrolle der üblen Saat", "", "Diese Schriftrolle lehrt finstere Hexerei.", null, null, "Üble Saat");
 
     //ZAUBER
     static Spell bloodletting = new Bloodletting();
@@ -77,7 +74,7 @@ public class BuildItems {
     static ArrayList<Spell> freeSpells = new ArrayList<>(Arrays.asList(allSpells));
 
     //General Items
-    static GeneralItem bag011 = new GeneralItem("Schriftrollenbehälter", "Behälter", "Eine verschließbare Röhre aus Leder, in der Maleficarius seine Schriftrollen transportiert.", "Ein dir wohlbekannter Schriftrollenbehälter wurde achtlos in die Ecke geworfen. \n", 0, -1);
+    static GeneralItem bag011 = new GeneralItem("Schriftrollenbehälter", "Behälter", "Eine verschließbare Röhre aus Leder, in der Maleficarius seine Schriftrollen transportiert.", "Ein dir wohlbekannter Schriftrollenbehälter wurde achtlos in die Ecke geworfen. \n", null, 0, -1);
 
     //Core-Items
     static CoreItem bookBlackArts = new CoreItem("\"Die schwarzen Künste\"", Descriptions.bookBlackArtsDesc);
@@ -87,17 +84,17 @@ public class BuildItems {
     static CoreItem bagPotions = new CoreItem("Trankgurt", "Ein System aus Lederriemen, mit denen Maleficarius \ngefüllte Trankfläschchen am Gürtel befestigt. \n");
 
     //Schlüssel
-    static Key key000 = new Key("Zellenschlüssel", "Schlüssel", "Ein rostiger Klumpen von Schlüssel.", null, -1, 0);
-    static Key key012 = new Key("Kerkerschlüssel", "Schlüssel", "Der Schlüssel zum Kerker … und AUS dem Kerker.", null, 12, 0);
+    static PuzzleItem key000 = new PuzzleItem("Zellenschlüssel", "Schlüssel", "Ein rostiger Klumpen von Schlüssel.", null, null, -1, 0);
+    static Key key012 = new Key("Kerkerschlüssel", "Schlüssel", "Der Schlüssel zum Kerker … und AUS dem Kerker.", null, null, 12, 0);
 
     //Puzzle-Item
-    static PuzzleItem bread = new PuzzleItem("Brot", "Brot", "Eine Scheibe fluffiges Brot mit knuspernder Kruste. Malzig im Geschmack und reich an Ballaststoffen.", null, 0, 12);
-    static PuzzleItem cheese = new PuzzleItem("Käse", "Käse", "Eine Scheibe nussig-cremiger Bergkäse. Vollmundig und sehr nahrhaft.", null, 0, 12);
-    static PuzzleItem cheeseBread = new PuzzleItem("Käsebrot", "", "Bestechend einfach und beinahe perfekt.", null, 0, 13);
-    static PuzzleItem pickle = new PuzzleItem("Essiggurke", "Essiggurken", "Süß-sauer eingelegt mit Senfkörnern und Dill. Rundet geschmacklich so einiges gelungen ab.", null, 0, 13);
-    static PuzzleItem sandwich = new PuzzleItem("Käsebrot mit Essiggurke", "Käsebrot mit Essiggurke", "Ein herzhaft-würziges Käsebrot mit Essiggurke. Eine ideale Zwischenmahlzeit.", null, 0, 0);    // roomID 0, da Item in Dialog verwendet
-    static PuzzleItem rock = new PuzzleItem("Stein", "Steine", "Es ist ein Stein.", null, 0, 0);
-    static PuzzleItem gold = new PuzzleItem("Goldklumpen", "", "Alchemistisch betrachtet wertlos.", null, 0, 0);
+    static PuzzleItem bread = new PuzzleItem("Brot", "Brot", "Eine Scheibe fluffiges Brot mit knuspernder Kruste. Malzig im Geschmack und reich an Ballaststoffen.", null, null, 0, 12);
+    static PuzzleItem cheese = new PuzzleItem("Käse", "Käse", "Eine Scheibe nussig-cremiger Bergkäse. Vollmundig und sehr nahrhaft.", null, null, 0, 12);
+    static PuzzleItem cheeseBread = new PuzzleItem("Käsebrot", "", "Bestechend einfach und beinahe perfekt.", null, null, 0, 13);
+    static PuzzleItem pickle = new PuzzleItem("Essiggurke", "Essiggurken", "Süß-sauer eingelegt mit Senfkörnern und Dill. Rundet geschmacklich so einiges gelungen ab.", null, null, 0, 13);
+    static PuzzleItem sandwich = new PuzzleItem("Käsebrot mit Essiggurke", "Käsebrot mit Essiggurke", "Ein herzhaft-würziges Käsebrot mit Essiggurke. Eine ideale Zwischenmahlzeit.", null, null, 0, 0);    // roomID 0, da Item in Dialog verwendet
+    static PuzzleItem rock = new PuzzleItem("Stein", "Steine", "Es ist ein Stein.", null, null, 0, 0);
+    static PuzzleItem gold = new PuzzleItem("Goldklumpen", "", "Alchemistisch betrachtet wertlos.", null, null, 0, 0);
 
     //Startitems
     public static void giveStartItems() {
@@ -107,5 +104,4 @@ public class BuildItems {
         Player.inv.add(bagPotions);
         Player.inv.add(bagAlche);
     }
-
 }

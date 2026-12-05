@@ -4,12 +4,12 @@ public abstract class Item {
     protected String desc;
     protected String nameVague;
     protected String descInRoom;           // Room.describe() geht Loot-Liste des Raumes durch und hängt für jedes Item diese Variable an die Raumbeschreibung an. Wurde Item bereits gelootet, wird es nicht mehr erwähnt!
+    protected String onPickup;             // String beim Einsammeln
     protected int num = 1;
     protected boolean isConsumed = true;
     protected int ID = 0;                  // ID für Schlüssel und Rätselitems, wird mit der ID des Raums abgeglichen, 0 für neutral, room000 stattdessen -1
     protected int combiID = 0;             // ID zum Kombinieren zweier Items. Zwei Items mit gleicher combiID können kombiniert werden, Items mit combiID  0 können nicht kombiniert werden, daher Standardwert.
                                            // Negative combiID für Bündel – mit "u.(name)" verwenden, um auszupacken. Bündel wird gelöscht, Inhalt kommt ins Inventar.
-
 
     public static void consume(Item itemConsumed) {
         if (Player.inv.contains(itemConsumed)) {
@@ -110,6 +110,9 @@ public abstract class Item {
             Item item1 = null;
             Item item2 = null;
 
+            if (input1.equals("daimon") || input2.equals("daimon"))
+                System.out.println("DAIMON: \"Denk nicht mal dran!\"");
+
             for (Item i : Player.inv) {                                // Inventar durchgeben,
                 if (input1.equals(i.name.toLowerCase())) {      // wenn input mit Namen eines Items genau übereinstimmt
                     item1 = i;                                  // Item in Wegwerfvariable speichern
@@ -189,10 +192,11 @@ class Evocation extends Item {
     String demonName;
     String hint;
 
-    public Evocation(String scrollTitle, String nameVague, String desc, String demonName, String hint) {
+    public Evocation(String scrollTitle, String nameVague, String desc, String onPickup, String demonName, String hint) {
         name = scrollTitle;                     //Name der Beschwörungsformel
         this.nameVague = nameVague;
         this.desc = desc;                       //Text mit Rätsel zum trueName des Dämonen
+        this.onPickup = onPickup;
         this.demonName = demonName;   //Kann mit name-Variablen des Dämonen abgeglichen werden
         this.hint = hint;
     }
@@ -248,11 +252,12 @@ class Evocation extends Item {
 }
 
 class GeneralItem extends Item {
-    public GeneralItem(String name, String nameVague, String desc, String descInRoom, int roomID, int combiID) {
+    public GeneralItem(String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
         this.descInRoom = descInRoom;
+        this.onPickup = onPickup;
         this.ID = roomID;
         this.combiID = combiID;
     }
@@ -270,23 +275,24 @@ class CoreItem extends Item {
 
 class Ingredience extends Item {
 
-    public Ingredience(String name, String nameVague, String desc, String descInRoom, int combiID) {
+    public Ingredience(String name, String nameVague, String desc, String descInRoom, String onPickup, int combiID) {
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
         this.descInRoom = descInRoom;
+        this.onPickup = onPickup;
         this.combiID = combiID;
-
     }
 }
 
 class Key extends Item {
 
-    public Key(String name, String nameVague, String desc, String descInRoom, int roomID, int combiID) {
+    public Key(String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
         this.descInRoom = descInRoom;
+        this.onPickup = onPickup;
         this.ID = roomID;
         this.combiID = combiID;
     }
@@ -294,11 +300,12 @@ class Key extends Item {
 
 class PuzzleItem extends Item {
 
-    public PuzzleItem(String name, String nameVague, String desc, String descInRoom, int roomID, int combiID) {
+    public PuzzleItem(String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
         this.descInRoom = descInRoom;
+        this.onPickup = onPickup;
         this.ID = roomID;
         this.combiID = combiID;
     }
@@ -429,11 +436,12 @@ class Spellscroll extends Item {
 
     String nameSpell;
 
-    public Spellscroll(String name, String nameVague, String desc, String descInRoom, String nameSpell) {
+    public Spellscroll(String name, String nameVague, String desc, String descInRoom, String onPickup, String nameSpell) {
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
         this.descInRoom = descInRoom;
+        this.onPickup = onPickup;
         this.nameSpell = nameSpell;
     }
 }
