@@ -28,7 +28,7 @@ public class BuildItems {
     static Ingredience alche105 = new Ingredience("Sperlingszunge", "", "", null, null, 1);
     static Ingredience alche106 = new Ingredience("Rosenblüten", "Blüten", "Für sinnliches Badevergnügen.", null, null, 1);
     static Ingredience alche107 = new Ingredience("Tollwurm", "Wurm", "Furia infernalis! Ein rostrotes und, in falschen Händen, hochgiftiges Insekt.", null, null, 1);
-    static Ingredience alche108 = new Ingredience("Radieschen", "Radieschen", "Raphanus sativus. Diese kleinen Wurzelknollen entfalten mitunter einen scharfen Geschmack. \nBreit verfügbar und günstig, dennoch für einfache Tränke geeignet.", "Auf der Tischpalatte liegen einige Spielkarten verstreut sowie eine Schale Radieschen.", null, 1);
+    static Ingredience alche108 = new Ingredience("Radieschen", "Rotes", "Raphanus sativus. Diese kleinen Wurzelknollen entfalten mitunter einen scharfen Geschmack. \nBreit verfügbar und günstig, dennoch für einfache Tränke geeignet.", null, null, 1);
     //Blau, ergibt Manatränke
     static Ingredience alche201 = new Ingredience("Mondbeeren", "Beeren", "Eisblaue Früchte, die den Geist erfrischen.", "In einer Schale ist eine Handvoll hellblaue Beeren übrig. ", null, 2);
     static Ingredience alche202 = new Ingredience("Mitternachtskraut", "Kraut", "Fahlblaue Blätter, die sich lieber dem Mondlicht als der Sonne zuwenden. \nGeschätzt von denjenigen, die Nachts wach bleiben müssen.", null, null, 2);

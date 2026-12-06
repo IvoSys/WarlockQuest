@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class WarlockQuest {
 
-    static String version = "v0.5.7";
+    static String version = "v0.5.8";
 
     static Scanner sc = new Scanner(System.in);
     static String input;
@@ -17,10 +17,11 @@ public class WarlockQuest {
         BuildItems.giveStartItems();
 
         ASCII.title();
+
+        //battleTest();             // Aktivieren, um Kampfsystem zu testen. Einmal "g.w" für Encounter.
+        //startInRoom(0, 0, 0);     // Aktivieren, um direkt in Raum ZYX zu beginnen
+
         Intro.intro();
-
-        //battleTest();         // Aktivieren, um Kampfsystem zu testen. Einmal "g.w" für Encounter.
-
         Daimon.intro();
         Daimon.intro2();
         Intro.needHelp();
@@ -141,11 +142,19 @@ public class WarlockQuest {
     }
 
     public static void battleTest(){
-        Player.curX = 2;
-        Player.curY = 2;
         Player.curZ = 2;
+        Player.curY = 2;
+        Player.curX = 2;
         System.out.println("\nIch bin der Geist, der stets verneint!");
         Player.cheatAllDemsAndSpells();
+        gameLoop();
+    }
+
+    public static void startInRoom(int z, int y, int x){
+        Player.curZ = z;
+        Player.curY = y;
+        Player.curX = x;
+        System.out.printf("\nENTWICKLER-FEATURE: Du beginnst in Raum %d%d%d.\n", z, y, x);
         gameLoop();
     }
 

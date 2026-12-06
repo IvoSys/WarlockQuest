@@ -161,6 +161,15 @@ public class Room {
             if (input.equals(i.name.toLowerCase()) || input.equals(i.name2.toLowerCase()) || input.equals(i.name3.toLowerCase()) || input.equals(i.name4.toLowerCase())){
                 switch (i.useID) {
                     case 0: System.out.println("Nein."); break;
+                    case 21:
+                        BuildCastle.kitchen021.south = true;
+                        BuildCastle.kitchen021.doorUnlocked = true;
+                        BuildCastle.kitchen021.descDoors = BuildCastle.kitchen021.descDoorsB;
+                        BuildCastle.pantry011.north = true;
+                        BuildCastle.pantry011.doorUnlocked = true;
+                        BuildCastle.pantry011.descDoors = BuildCastle.pantry011.descDoorsB;
+                        System.out.printf("Du entriegelst die südliche Tür und stößt einen Durchgang zur %s auf.\n", BuildCastle.pantry011.name);
+                        break;
                     default: System.out.println("DEBUG: Keine Case für useID in Room.useRoomObject() hinterlegt."); break;
                 }
                 found = true;

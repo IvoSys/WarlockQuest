@@ -34,7 +34,7 @@ public class Story {
 class Daimon extends Story {
     public static void speak() {
         if (Player.room.daimon != null)
-            System.out.printf("DAIMON: \"%s\"", Player.room.daimon);        // Daimon-Kommentar für diesen Raum
+            System.out.printf("DAIMON: \"%s\"\n", Player.room.daimon);        // Daimon-Kommentar für diesen Raum
 
         // Methoden für bestimmte Räume
         if ((Player.room.id == -1) && (Player.room.reward != null))
@@ -350,6 +350,7 @@ class Dialogue extends Story {
                 case "2":
                     BuildCastle.bath020.south = true;
                     BuildCastle.bath020.daimon = BuildCastle.bath020.daimonSolved;
+                    BuildCastle.bath020.descDoors = BuildCastle.bath020.descDoorsB;
                     Item.consume(BuildItems.sandwich);
                     System.out.println("STIMME HINTER DER TÜR: \"Wurde auch Zeit.\"");
                     System.out.println("Mit einem Klacken wird die Tür entriegelt, öffnet sich einen Spalt, eine Hand kommt hervor, greift sich das Käsebrot und zieht sich hinter die Tür zurück. \nDie Tür schließt sich wieder, doch das Schloss klickt nicht erneut.");

@@ -16,12 +16,12 @@ public class BuildCastle {
         null,
         null,
 
-        "Mit rostigem Knarzen schwingt die Zellentür auf, \nMaleficarius kann nach Osten aus der Zelle heraustreten.",
-        "Die Zellentür nach Osten steht nun offen.",
+        null,
+        null,
 
         "Mit rostigem Knarzen schwingt die Zellentür auf.",
         null,
-        "Der Wärter ratzt einfach weiter …",
+        null,
         BuildItems.key000,
 
         null,
@@ -30,11 +30,11 @@ public class BuildCastle {
     );
 
     static Room dungeon000 = new Room(
-            1,
+            -1,
             "Kerker",
-            "Der Wachraum liefert guten Blick auf die westliche Zelle – wenn man wach bleibt. \nDer Wächter schläft immer noch, während auf dem Tisch eine Stundenkerze abbrennt.",
+            "Der Wachraum liefert guten Blick auf die westliche Zelle – wenn man wach bleibt. \nDer Wächter schläft immer noch, während auf dem Tisch eine Stundenkerze abbrennt. \nDaneben stehen ein Humpen und eine Schale. Spielkarten liegen wild auf der Tischplatte verteilt.",
             "Durch die offene Tür im Osten kriecht ein kalter Zug.",
-            "Sieh mal zu, dass du ein paar deiner Schriftrollen wiederbekommst, ohne Zauber und Beschwörungen wirst du im Handumdrehen wieder eingebuchtet.",
+            "Sieh zu, dass du ein paar Schriftrollen aus deinem Vorrat wiederbekommst, \nohne Zauber und Beschwörungen wirst du im Handumdrehen wieder eingebuchtet.",
 
             null,
             null,
@@ -53,14 +53,68 @@ public class BuildCastle {
             false, true, false, true, false, false
     );
 
-    static Room corridor002 = new Room(
-            2,
+    static Room corridor = new Room(
+            0,
             "Zugiger Kellergang",
             "Aus Westen kommend führt der Gang um die Ecke nach Norden, aus der Ferne hallen Geräusche. \nAus der Ostwand sind einige Steine ausgebrochen, die auf dem Boden verstreut liegen, \ndoch hinter der Mauer tritt nur wurzeldurchzogenes Erdreich zutage.",
             null,
             "Ein langer Gang ohne was drin? Faule Architekten.",
 
             "Aus Westen kommend führt der Gang um die Ecke nach Norden. \nAus der Ostwand sind einige Steine ausgebrochen, die auf dem Boden verstreut liegen, \ndoch hinter der Mauer tritt nur wurzeldurchzogenes Erdreich zutage.",
+            null,
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            true, false, false, true, false, false
+    );
+
+    static Room ante001 = new Room(
+            1,
+            "Vorraum",
+            """
+                    Der Vorraum des Untergeschosses. Im Norden sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
+                    Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
+                    Im Westen liegt der Kerker. Im Osten geht es zur !!!!!Kantine, aus der das Grölen einiger Wachen hallt!!!!!.""",
+            null,
+            "Schau dir meine Arme an – dünn wie Zahnstocher! Ganz zu schweigen von den welken Lauchstangen, die dir aus den Schultern wuchern. \nWenn du den Wachen ohne Argumentationsverstärker vor den Knüppel kommst, machen sie Ketzerkompott aus dir.",
+
+            """
+                    Der Vorraum des Untergeschosses. Im Norden sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
+                    Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
+                    Im Westen liegt der Kerker. Im Osten geht es zur !!!!!Wachkantine!!!!!.""",
+            "Jetzt hast du endlich SO einen Dämon. Also Mal, was hält dich noch – grau ist alle Theorie!",
+            null,
+
+            null,
+            null,
+
+            null,
+            null,
+            null,
+            null,
+
+            null,
+
+            true, true, false, true, false, false
+    );
+
+    static Room room002 = new Room(
+            2,
+            "name",
+            "desc",
+            "descDoors",
+            "daimon",
+
+            null,
             null,
             null,
 
@@ -108,7 +162,7 @@ public class BuildCastle {
                     Eine Vielzahl von Gerüchen umgibt dich: Von der Decke hängen verschiedene Würste und Schinken,
                     ein angeschnittener Laib Käse liegt auf einem Tisch, daneben einige in Leinen geschlagene Brote.
                     An der Wand sind Fässer mit Bier und Wein aufgestapelt, ein weiteres Fass ist mit Essiggurken gefüllt.""",
-            "Die Tür im Osten führt zurück in den Vorraum.",
+            "Eine Tür im Norden ist anscheinend von der anderen Seite verriegelt. Die Tür im Süden führt zurück in den Vorraum.",
             "Eine Vorratskammer! Nimm alles mit, was nicht niet- und nagelfest ist!",
 
             null,
@@ -116,7 +170,7 @@ public class BuildCastle {
             null,
 
             null,
-            null,
+            "Die nördliche Tür zur Küche wurde entriegelt. Die Tür im Süden führt in den Vorraum.",
 
             null,
             null,
@@ -125,24 +179,18 @@ public class BuildCastle {
 
             null,
 
-            false, true, false, false, false, false
+            false, false, true, false, false, false
     );
 
-    static Room antechamber012 = new Room(
+    static Room dorm012 = new Room(
             12,
-            "Vorraum",
-            """
-                    Der Vorraum des Untergeschosses. Im Westen sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
-                    Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
-                    Im Süden liegt der Kerker. Im Norden geht es zur Kantine, aus der das Grölen einiger Wachen hallt.""",
-            null,
-            "Schau dir meine Arme an – dünn wie Zahnstocher! Ganz zu schweigen von den welken Lauchstangen, die dir aus den Schultern wuchern. \nWenn du den Wachen ohne Argumentationsverstärker vor den Knüppel kommst, machen sie Ketzerkompott aus dir.",
+            "Schlafsaal",
+            "Es ist spät am Abend und einige Betten sind von Wachen aus der Frühschicht belegt. Du schleichst auf Zehenspitzen.",
+            "Nach Norden geht es in die Wachkantine, nach Süden in !!!!XXXX.",
+            "Schau mal, da hat einer Mitternachtskraut auf dem Nachttisch liegen. \nDer hätte dem Gefängniswärter besser was davon abgegeben. Also besser für den Wärter, nicht für dich.",
 
-            """
-                    Der Vorraum des Untergeschosses. Im Westen sitzt eine mit "Vorratskammer" beschriftete Tür in der Wand.
-                    Hinter einer Gittertür – gesichert mit schwerem Vorhängeschloss – führt eine breite Steintreppe hinauf ins Erdgeschoss.
-                    Im Süden liegt der Kerker. Im Norden geht es zur Wachkantine.""",
-            "Jetzt hast du endlich SO einen Dämon. Also Mal, was hält dich noch – grau ist alle Theorie!",
+            null,
+            null,
             null,
 
             null,
@@ -155,7 +203,7 @@ public class BuildCastle {
 
             null,
 
-            true, false, true, true, false, false
+            true, false, true, false, false, false
     );
 
     static Room bath020 = new Room(
@@ -164,21 +212,19 @@ public class BuildCastle {
             """
                     Am Westende ist ein Kessel aufgestellt, aus dem, wenn angeheizt, warmes Wasser geschöpft werden kann. Daneben ein großer Kübel mit kaltem Wasser.
                     Einige Badezuber stehen im Raum verteilt. Hier und da liegen Haarbüschel am Boden.
-                    Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch. Östlich geht es zum Schlafsaal.
-                    Im Süden eine Tür, darüber steht deutlich geschrieben: "Offiziersstube, Waffenausgabe". Sie ist abgeschlossen, aber ein Murmeln ist dahinter zu hören.""",
-            null,
+                    Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch.""",
+            "Östlich geht es zur Küche. Im Süden eine Tür, darüber steht deutlich geschrieben: \"Offiziersstube, Waffenausgabe\". Sie ist abgeschlossen, aber ein Murmeln ist dahinter zu hören.",
             "Da drüben, die Offiziersstube, da murmelt wer. Vielleicht sollten wir einfach mal reinrufen, ob wer mit uns spricht?",
 
             """
                     Am Westende ist ein Kessel aufgestellt, aus dem, wenn angeheizt, warmes Wasser geschöpft werden kann. Daneben ein großer Kübel mit kaltem Wasser.
                     Einige Badezuber stehen im Raum verteilt. Hier und da liegen Haarbüschel am Boden.
-                    Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch. Östlich geht es zum Schlafsaal.
-                    Im Süden eine Tür, darüber steht deutlich geschrieben: "Offiziersstube, Waffenausgabe".""",
+                    Im Norden steht eine schwere, fleckige Holzbank – anscheinend ein Operationstisch.""",
             null,
             null,
 
             null,
-            null,
+            "Östlich geht es zur Küche. Im Süden eine Tür, darüber steht deutlich geschrieben: \"Offiziersstube, Waffenausgabe\".",
 
             null,
             null,
@@ -190,12 +236,12 @@ public class BuildCastle {
             false, true, false, false, false, false
     );
 
-    static Room dorm021 = new Room(
+    static Room kitchen021 = new Room(
             21,
-            "Schlafsaal",
-            "Es ist spät am Abend und einige Betten sind von Wachen aus der Frühschicht belegt. Du schleichst auf Zehenspitzen. \nAn der Nordwand steht eine große Tafel mit der Überschrift \"Mitarbeitende des Monats\". \nNach Westen geht es in die Badestube, nach Osten in die Wachkantine.",
+            "name",
+            "desc",
             "descDoors",
-            "Schau mal, da hat einer Mitternachtskraut auf dem Nachttisch liegen. \nDer hätte dem Gefängniswärter besser was davon abgegeben. Also besser für den Wärter, nicht für dich.",
+            "daimon",
 
             null,
             null,
@@ -218,7 +264,7 @@ public class BuildCastle {
             22,
             "Wachkantine",
             "Der Speise- und Aufenthaltsraum der Wachbelegschaft. Die langen Tische sind spartanisch gedeckt, \nnur auf einem lässt ein Blümchen in einem halbvollen Wassergals den Kopf hängen. \nÜber dem glimmenden Kaminfeuer hängt ein großer Topf.",
-            "Die Tür im Süden führt in den Vorraum, nach Westen geht es in den Schlafsaal.",
+            "Die Tür im Süden führt !!!!XXXX, nach Westen geht es in die Küche.",
             "Du solltest zusehen, deinen Dämon zu heilen, bevor es weitergeht. \nAlso nicht mich – den mit der großen Axt.",
 
             null,
@@ -235,7 +281,7 @@ public class BuildCastle {
 
             BuildEncounters.enc022,
 
-            false, true, true, false, false, false
+            false, false, true, true, false, false
     );
     // endregion
     // region Räume EG
@@ -643,7 +689,7 @@ public class BuildCastle {
             null,
             null,
 
-            BuildEncounters.enc012,
+            BuildEncounters.enc001,
 
             false, false, false, false, false, false
     );
@@ -674,8 +720,8 @@ public class BuildCastle {
     // endregion
     //endregion
 
-    // region Raumobjekte
-                            // name 1-4, descFull, descEmpty, tryLoot, Item loot           static RoomObject o = new RoomObject();
+    // region Raumobjekt-Konstruktion;      Zuweisung unten in addRoomObjects()
+                            // name 1-4, descFull, descEmpty, tryLoot, Item loot, useID           static RoomObject o = new RoomObject();
     //000 Zelle
     static RoomObject dummyKey = new RoomObject("Schlüssel", "Zellenschlüssel", "Schlüsselring", "", "Ein rostiger Klumpen von Schlüssel, der dem Wärter am Gürtel hängt.", "Du kommst nicht dran.", null, 0);
     static RoomObject guard = new RoomObject("Wärter", "Wächter", "Gefängniswärter", "", "Ein leicht untersetzter Mann mit Schlagstock, Schlüsselring und schlechtem Schlafmanagement. \nAm Ring an seinem Gürtel baumelt gut sichtbar ein schwerer Schlüssel und erzittert bei jedem Schnarcher. ", "… nein.", null, 0);
@@ -687,14 +733,21 @@ public class BuildCastle {
     static RoomObject table = new RoomObject("Tisch", "", "Auf dem Tisch, an dem der Wärter schläft, stehen ein Humpen und eine geschnitzte Schale, \neinige Spielkarten sind verteilt, und eine Kerze brennt langsam herunter.", "Der ganze Tisch ist zu sperrig zum Mitnehmen.", null, 0);
     static RoomObject playingCards = new RoomObject("Karten", "Spielkarten", "Kartenspiel", null, "Die Karten sind wild auf dem Tisch verteilt. Nicht feststellbar, ob das Deck vollständig ist.", "Keine Zeit.", null, 0);
     static RoomObject tankardAndBowl = new RoomObject("Humpen", "Krug", "Schale", "Schüssel", "", "In den Humpen kannst du von hier nicht hineinsehen, in der Schale ist irgend etwas Rotes.", "Du kommst nicht dran.", null, 0);
-
-    //001 Kerker
-    static RoomObject stuff = new RoomObject("Zeug", "Sachen", "Ausrüstung", "Eigentum", "", "Dein Eigentum ist nicht zu finden.", "Deine Besitztümer müssen sich woanders befinden.", null, 0);
     static RoomObject candleClock = new RoomObject("Kerze", "Stundenkerze", "", "Eine Kerze zur Zeitmessung. Es muss später Abend sein.", "Die will ich nicht mit mir rumtragen", null, 0);
 
-    //002 Kellergang
+    //000 Kerker
+    static RoomObject tankardAndBowl2 = new RoomObject("Humpen", "Krug", "Schale", "Schüssel", "Der Humpen ist leer, in der Schale liegt ein einzelnes übriges Radieschen.", "Leer.", "Mich interessiert nur das Radieschen.", BuildItems.alche108, 0);
+    static RoomObject guard2 = new RoomObject("Wärter", "Wächter", "Gefängniswärter", "", "Ein leicht untersetzter Mann mit Schlagstock, Schlüsselring und schlechtem Schlafmanagement. ", "… nein.", null, 0);
+
+    //Kellergang (legacy)
     static RoomObject earth = new RoomObject("Erdreich", "Erde", "Kalte, wurzeldurchzogene, sich windende Erde. \nHalt – was sich dort windet, ist ein Wurm! Er sieht seltsam aus.", "Kalte, wurzeldurchzogene Erde.", "Weder kann, noch werde ich mich da durchwühlen wie Getier.", BuildItems.alche107, 0);
     static RoomObject rocks = new RoomObject("Stein", "Es sind Steine.", "Es sind Steine.", "Es sind Steine.", BuildItems.rock, 0);  //Objekt gleicher Name wie enthaltener Loot? -> Object.loot wird zuerst ausgegeben, dann object.tryLoot nur wenn kein Treffer -> sollte so gehen
+
+    //001 Vorraum
+    static RoomObject gate = new RoomObject("Gitter", "Gittertür", "Treppe", "", "Die Gittertür vor der Treppe ins Erdgeschoss ist fest verschlossen. \nEinen Schlüssel könntest du von einem Aufseher erhalten.", "Fest verankert.", null, 0);
+    static RoomObject padlock = new RoomObject("Vorhängeschloss", "Schloss", "", "Verschließt die Gittertür vor der Treppe ins Erdgeschoss. \nEinen Schlüssel könntest du von einem Aufseher erhalten.", "Hängt fest.", null, 0);
+
+    //002
 
     //010 Offiziersstube
     static RoomObject sword = new RoomObject("Schwert", "Schwerter", "Waffe", "Waffen", "", "Eine Reihe geschliffener Schwerter schimmert in den Halterungen.", "Stichwaffen sind etwas für Straßenräuber.", null, 0);
@@ -711,16 +764,15 @@ public class BuildCastle {
     static RoomObject bread = new RoomObject("Brot", "Ein Laib fluffiges Brot mit knuspernder Kruste.", "Ein Laib fluffiges Brot mit knuspernder Kruste. Eine Scheibe hast du abgeschnitten.", "Mehr ist nicht nötig.", BuildItems.bread, 0);
     static RoomObject pickles = new RoomObject("Essiggurke", "Essiggurken", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt.", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt. Eine hast du dir rausgeholt.", "Mehr ist nicht nötig.", BuildItems.pickle, 0);
 
-    //012 Vorraum
-    static RoomObject gate = new RoomObject("Gitter", "Gittertür", "Treppe", "", "Die Gittertür vor der Treppe ins Erdgeschoss ist fest verschlossen. \nEinen Schlüssel könntest du von einem Aufseher erhalten.", "Fest verankert.", null, 0);
-    static RoomObject padlock = new RoomObject("Vorhängeschloss", "Schloss", "", "Verschließt die Gittertür vor der Treppe ins Erdgeschoss. \nEinen Schlüssel könntest du von einem Aufseher erhalten.", "Hängt fest.", null, 0);
+    //012 Schlafsaal
 
     //020 Badestube
     static RoomObject tub = new RoomObject("Badezuber", "Zuber", "Mit lauwarmem Seifenwasser angefüllt. Da schwimmt etwas … sind das Blüten?", "Mit lauwarmem Seifenwasser angefüllt.", "Viel zu schwer.", BuildItems.alche106, 0);
     static RoomObject water = new RoomObject("Wasser", "", "Klares Wasser", "Gerade nicht.", null, 0);
     static RoomObject hair = new RoomObject("Haar", "Haare", "Haarbüschel", "", "Der Barbier muss da gewesen sein.", "Ich mache mir Sorgen wegen der Hygiene.", null, 0);
 
-    //021 Schlafsaal
+    //021 Küche
+    static RoomObject latch = new RoomObject("Riegel", "", "Der Riegel verschließt die Tür nach Süden.", "Der Riegel kann verwendet werden, das Mitnehmen gestaltet sich schwieriger.", null, 21);
 
     //022 Wachkantine
     static RoomObject pot = new RoomObject("Topf", "Kessel", "", "Braun und eintönig köchelt ein Eintopf da drin schon ewig vor sich hin.", "Zu schwer. Zu schmutzig.", null, 0);
@@ -728,55 +780,49 @@ public class BuildCastle {
 
     //SCHLOSS BAUEN: Loot und Raumobjekte hinzufügen, Räume in 3D-Array anordnen
     public static void addLoot(){
-        dungeon000.loot.add(BuildItems.alche108);
         office010.loot.add(BuildItems.alche501); office010.loot.add(BuildItems.scrollDoom);
         pantry011.loot.add(BuildItems.bag011); pantry011.loot.add(BuildItems.alche101); pantry011.loot.add(BuildItems.alche201);
-        dorm021.loot.add(BuildItems.alche202);
+        dorm012.loot.add(BuildItems.alche202);
         mess022.loot.add(BuildItems.alche102);
     }
     public static void addRoomObjects(){
-        jail000.objects.add(guard); jail000.objects.add(dummyKey); jail000.objects.add(bars); jail000.objects.add(cell); jail000.objects.add(cot); jail000.objects.add(bucket); jail000.objects.add(door); jail000.objects.add(table); jail000.objects.add(candleClock); jail000.objects.add(playingCards); jail000.objects.add(tankardAndBowl);
-        dungeon000.objects.add(guard); dungeon000.objects.add(candleClock); dungeon000.objects.add(stuff); dungeon000.objects.add(cell); dungeon000.objects.add(cot); dungeon000.objects.add(playingCards);
-        corridor002.objects.add(earth); corridor002.objects.add(rocks);
+        jail000.objects.add(guard); jail000.objects.add(dummyKey); jail000.objects.add(bars); jail000.objects.add(cell);
+        jail000.objects.add(cot); jail000.objects.add(bucket); jail000.objects.add(door); jail000.objects.add(table);
+        jail000.objects.add(candleClock); jail000.objects.add(playingCards); jail000.objects.add(tankardAndBowl);
+
+        dungeon000.objects.add(guard2); dungeon000.objects.add(candleClock); dungeon000.objects.add(cell);
+        dungeon000.objects.add(bars); dungeon000.objects.add(cot); dungeon000.objects.add(playingCards);
+        dungeon000.objects.add(bucket); dungeon000.objects.add(door); dungeon000.objects.add(table);
+        dungeon000.objects.add(tankardAndBowl2);
+
+        corridor.objects.add(earth); corridor.objects.add(rocks);
+
         office010.objects.add(sword); office010.objects.add(bat); office010.objects.add(shield); office010.objects.add(armor);
-        pantry011.objects.add(sausage); pantry011.objects.add(ham); pantry011.objects.add(beer); pantry011.objects.add(wine); pantry011.objects.add(bread); pantry011.objects.add(cheese); pantry011.objects.add(pickles);
-        antechamber012.objects.add(gate); antechamber012.objects.add(padlock);
+
+        pantry011.objects.add(sausage); pantry011.objects.add(ham); pantry011.objects.add(beer); pantry011.objects.add(wine);
+        pantry011.objects.add(bread); pantry011.objects.add(cheese); pantry011.objects.add(pickles);
+
+        ante001.objects.add(gate); ante001.objects.add(padlock);
+
         bath020.objects.add(tub); bath020.objects.add(water); bath020.objects.add(hair);
+
         mess022.objects.add(pot);
     }
     public static void buildCastle() {
 
         // UG [z][y][x]
-        castle[0][0][0] = jail000;
-        castle[0][0][1] = dungeon000;
-        castle[0][0][2] = corridor002;
-        castle[0][1][0] = office010;
-        castle[0][1][1] = pantry011;
-        castle[0][1][2] = antechamber012;
-        castle[0][2][0] = bath020;
-        castle[0][2][1] = dorm021;
-        castle[0][2][2] = mess022;
+        castle[0][2][0] = bath020;      castle[0][2][1] = kitchen021;   castle[0][2][2] = mess022;
+        castle[0][1][0] = office010;    castle[0][1][1] = pantry011;    castle[0][1][2] = dorm012;
+        castle[0][0][0] = jail000;      castle[0][0][1] = ante001;      castle[0][0][2] = room002;
 
         // EG [z][y][x]
-        castle[1][0][0] = room100;
-        castle[1][0][1] = room101;
-        castle[1][0][2] = room102;
-        castle[1][1][0] = room110;
-        castle[1][1][1] = room111;
-        castle[1][1][2] = room112;
-        castle[1][2][0] = room120;
-        castle[1][2][1] = room121;
-        castle[1][2][2] = room122;
+        castle[1][2][0] = room120;      castle[1][2][1] = room121;      castle[1][2][2] = room122;
+        castle[1][1][0] = room110;      castle[1][1][1] = room111;      castle[1][1][2] = room112;
+        castle[1][0][0] = room100;      castle[1][0][1] = room101;      castle[1][0][2] = room102;
 
         // OG [z][y][x]
-        castle[2][0][0] = room200;
-        castle[2][0][1] = room201;
-        castle[2][0][2] = room202;
-        castle[2][1][0] = room210;
-        castle[2][1][1] = room211;
-        castle[2][1][2] = room212;
-        castle[2][2][0] = room220;
-        castle[2][2][1] = room221;
-        castle[2][2][2] = room222;
+        castle[2][2][0] = room220;      castle[2][2][1] = room221;      castle[2][2][2] = room222;
+        castle[2][1][0] = room210;      castle[2][1][1] = room211;      castle[2][1][2] = room212;
+        castle[2][0][0] = room200;      castle[2][0][1] = room201;      castle[2][0][2] = room202;
     }
 }

@@ -106,7 +106,7 @@ public class BuildEncounters {
 
 
     // ENCOUNTER
-    static Encounter encStandard = new Encounter(
+    static Encounter encTest = new Encounter(
             "Testwachen", true,
             guard02, guard03, guard04,
             BuildItems.gold, null,
@@ -122,7 +122,7 @@ public class BuildEncounters {
             "Röchelnd gehen die Wachen zu Boden. Im nächsten Leben wird ihnen das eine Lehre sein. \nDu sammelst die Schriftrolle auf."
     );
 
-    static Encounter encXXX = new Encounter(
+    static Encounter enc020 = new Encounter(
             "Saubere Wachen", true,
             guard05, guard06, novice02,
             BuildItems.alche201, null,
@@ -138,7 +138,7 @@ public class BuildEncounters {
             "Du holst dir den Kerkerschlüssel von Ottos Kette. Dein Blick fällt auf deine Besitztümer auf dem Schreibtisch, \nals laute Rufe durch das Kerkergewölbe hallen. Wer im Schlafsaal noch geschlafen hat, ist jetzt wohl wach."
     );
 
-    static Encounter enc012 = new Encounter(
+    static Encounter enc001 = new Encounter(
             "Dame Beatrix", false,
             guard01, boss01, novice01,
             BuildItems.evoc02, BuildItems.alche502,
@@ -148,7 +148,7 @@ public class BuildEncounters {
             Der Anblick dieses Paladins in silberner Rüstung soll weinende Kinder verstummen lassen. Ihr folgen eine Heilerin
             und der – jetzt nicht mehr schlafende – Wächter aus dem Kerker, mit einer auffälligen Schramme am Kinn.
             Beatrix zieht ihr Flambergschwert Ignis, die gewellte Klinge taucht den Vorraum in ein magisches Licht.
-            "Hier und jetzt ziehe ich Euch zur Rechenschaft." """,
+            "Hier und jetzt ziehe ich Euch zur Rechenschaft.\"""",
             "[Dame Beatrix Outro]"
     );
 
