@@ -2,12 +2,14 @@ import java.util.Scanner;
 
 public class WarlockQuest {
 
-    static String version = "v0.5.8";
+    static String version = "v0.5.9";
 
     static Scanner sc = new Scanner(System.in);
     static String input;
     static String[] inputSplit;
 
+    static int fullWidth = 100;
+    static int halfWidth = fullWidth / 2;
 
     static void main(String[] args){
 
@@ -87,7 +89,6 @@ public class WarlockQuest {
         System.out.print("\n+++ Zeit zu handeln! +++ \n> ");
         input = sc.nextLine().toLowerCase().trim();
     }
-
     public static void whereAmI(){
         Player.room = BuildCastle.castle[Player.curZ][Player.curY][Player.curX];
         //if (Player.curZ >= 1)
@@ -99,6 +100,49 @@ public class WarlockQuest {
             }
             Player.moved = false;
         }
+    }
+
+    public static void printHeader(String header){
+        System.out.print("=".repeat(((halfWidth - header.length()) / 2) - 1));
+        System.out.print(" ");
+        System.out.print(header.toUpperCase());
+        System.out.print(" ");
+        System.out.print("=".repeat(((halfWidth - header.length()) / 2) - 1));
+        if (header.length() % 2 != 0)
+            System.out.print("=");
+        System.out.println();
+    }
+    public static void printFullHeader(String header){
+        System.out.print("=".repeat(((fullWidth - header.length()) / 2) - 1));
+        System.out.print(" ");
+        System.out.print(header.toUpperCase());
+        System.out.print(" ");
+        System.out.print("=".repeat(((fullWidth - header.length()) / 2) - 1));
+        if (header.length() % 2 != 0)
+            System.out.print("=");
+        System.out.println();
+    }
+    public static void printSubHeader(String subHeader){
+        System.out.print("-".repeat(((halfWidth - subHeader.length()) / 2) - 1));
+        System.out.print(" ");
+        System.out.print(subHeader.toUpperCase());
+        System.out.print(" ");
+        System.out.print("-".repeat(((halfWidth - subHeader.length()) / 2) - 1));
+        if (subHeader.length() % 2 != 0)
+            System.out.print("-");
+        System.out.println();
+    }
+    public static void printDivider(){
+        System.out.println("-".repeat(halfWidth));
+    }
+    public static void printFullDivider(){
+        System.out.println("-".repeat(fullWidth));
+    }
+    public static void printFooter(){
+        System.out.println("=".repeat(halfWidth));
+    }
+    public static void printFullFooter(){
+        System.out.println("=".repeat(fullWidth));
     }
 
     public static void use(String[] inputSplit){

@@ -547,57 +547,57 @@ class Riddles extends Story {
 }
 
 class Tutorials extends Story {
+
+    public static void printRow(String cell1, String cell2, String cell3) {
+        System.out.printf("%-19s| %-17s| %-80s\n", cell1, cell2, cell3);
+    }
+
     // region Tutorial-Methoden
     public static void help() {
-        System.out.println(
-                """
-                        
-                        =================================================== BEFEHLE ================================================================ 
-                        Immer, wenn "+++ Zeit zu handeln! +++" angezeigt wird, können folgende Befehle genutzt werden:
-                        
-                        Handlung\t\t\t| Eingabe\t\t\t| Effekt
-                        ----------------------------------------------------------------------------------------------------------------------------
-                        Daimon fragen\t\t| (D)aimon \t\t\t| Bittet das Teufelchen auf deiner Schulter um Hilfe. Tue dies regelmäßig!   
-                        \t\t\t\t\t|\t\t\t\t\t|               
-                        Person ansprechen\t| (A)nsprechen \t\t| Beginnt ein Gespräch, wenn eine interessierte Person anwesend ist. 
-                        \t\t\t\t\t|\t\t\t\t\t|
-                        Status anzeigen\t\t| (S)tatus\t\t\t| Zeigt den Stand von Lebenspunkten (HP) und Mana (MP) an.
-                        Zauberbuch\t\t\t| (Z)auber\t\t\t| Listet die von dir gelernten Zauber auf, nutze sie im Kampf.
-                        Codex infernalis\t| (C)odex\t\t\t| Öffnet das Nachschlagewerk zu den dir dienenden Dämonen.
-                        Inventar zeigen\t\t| (I)tems\t\t\t| Zeigt an, welche Gegenstände du besitzt.
-                        \t\t\t\t\t|\t\t\t\t\t|                        
-                        Nimm Item\t\t\t| N.[Item]\t\t\t| Legt einen erreichbaren Gegenstand ins Inventar, z. B. "n.Zellenschlüssel".
-                        \t\t\t\t\t|\t\t\t\t\t|
-                        Betrachte Item\t\t| B.[Item]\t\t\t| Zeigt eine genauere (B)eschreibung zu Gegenständen im Inventar 
-                        \t\t\t\t\t|\t\t\t\t\t| \toder Objekten im aktuellen Raum an.
-                        \t\t\t\t\t|\t\t\t\t\t|
-                        Verwende Item \t\t| V.[Item]\t\t\t| Verwendet einen Gegenstand im Inventar oder im aktuellen Raum:                         
-                        \t\t\t\t\t|\t\t\t\t\t| \t· Verwende Schriftrollen und Formeln, um die darin verborgenen Künste zu erlernen.
-                        \t\t\t\t\t|\t\t\t\t\t| \t· Verwende Taschen und Behälter, um die Inhalte auszupacken und ins Inventar zu legen.
-                        \t\t\t\t\t|\t\t\t\t\t| \t· Verwende Schlüssel und sonstige Items, um sie im aktuellen Raum anzuwenden.
-                        \t\t\t\t\t|\t\t\t\t\t| \tz. B. "v.Zellenschlüssel", "v.Schriftrollenbehälter"
-                        \t\t\t\t\t|\t\t\t\t\t|
-                        Kombiniere Items\t| K.[Item].[Item]\t| Kombiniert zwei Items aus dem Inventar miteinander,
-                        (und braue Tränke)\t| \t\t\t\t\t| \tz. B. "k.Papier.Stift" -> Maleficarius erhält eine Zeichnung.
-                        \t\t\t\t\t| \t\t\t\t\t| \tBraue außerdem Tränke, indem du Alchemiezutaten gleicher Farbe kombinierst.                        
-                        \t\t\t\t\t|\t\t\t\t\t|
-                        Gehe in Richtung\t| G.[Richtung]\t\t| Versucht, den aktuellen Ort in gewählter Richtung zu verlassen.
-                        (Raum wechseln)\t\t| \t\t\t\t\t| \tRichtungen: Nord (N), Ost (O), Süd (S), West (W), hoch (h), runter (r),
-                          \t\t\t\t\t| \t\t\t\t\t| \tz. B. "G.Norden" oder einfach "g.n".                        
-                        \t\t\t\t\t|\t\t\t\t\t|
-                        Raum ansehen\t\t| (R)aum \t\t\t| Zeigt erneut Namen und Beschreibung des aktuellen Raums an.
-                        \t\t\t\t\t|\t\t\t\t\t|\s
-                        Spielanleitung\t\t| (H)ilfe \t\t\t| Ruft diese Anleitung auf.
-                        Kampftutorial\t\t| Kampf \t\t\t| Ruft die Anleitung zum Kampfsystem auf.
-                        Rätselhilfe\t\t\t| Tipp \t\t\t\t| Erhalte einen Hinweis, wenn du beim Binden von Dämonen nicht weiterkommst.
-                        \t\t\t\t\t|\t\t\t\t\t|
-                        Mitwirkende\t\t\t| Credits \t\t\t| Zeigt die Mitwirkenden.
-                        Beenden\t\t\t\t| Ende \t\t\t\t| Beendet das Spiel.
-                        
-                        Groß-/Kleinschreibung wird ignoriert. Copy-paste ist hilfreich.                        
-                        ============================================================================================================================
-                        """
-        );
+        WarlockQuest.printFullHeader("Befehle");
+        System.out.println("Immer, wenn \"+++ Zeit zu handeln! +++\" angezeigt wird, können folgende Befehle genutzt werden:\n");
+        printRow("Handlung", "Eingabe", "Effekt");
+        WarlockQuest.printFullDivider();
+        printRow("Daimon fragen", "(D)aimon", "Bittet das Teufelchen auf deiner Schulter um Hilfe.");
+        printRow("", "", "");
+        printRow("Person ansprechen", "(A)nsprechen", "Beginnt ein Gespräch, wenn jemand anwesend ist.");
+        printRow("", "", "");
+        printRow("Status anzeigen", "(S)tatus", "Zeigt den Stand von Lebenspunkten (HP) und Mana (MP) an.");
+        printRow("Zauberbuch", "(Z)auber", "Listet die von dir gelernten Zauber auf, nutze sie im Kampf.");
+        printRow("Codex infernalis", "(C)odex", "Öffnet das Nachschlagewerk zu den dir dienenden Dämonen.");
+        printRow("Inventar zeigen", "(I)tems", "Zeigt an, welche Gegenstände du besitzt.");
+        printRow("", "", "");
+        printRow("Nimm Item", "N.[Item]", "Legt einen erreichbaren Gegenstand ins Inventar,");
+        printRow("", "", "z. B. \"n.Zellenschlüssel\".");
+        printRow("", "", "");
+        printRow("Betrachte Item", "B.[Item]", "Zeigt eine genauere (B)eschreibung zu Gegenständen im Inventar");
+        printRow("", "", "oder Objekten im aktuellen Raum an.");
+        printRow("", "", "");
+        printRow("Verwende Item", "V.[Item]", "Verwendet einen Gegenstand im Inventar oder im aktuellen Raum:");
+        printRow("", "", "· Schriftrollen und Formeln, um sie zu lesen.");
+        printRow("", "", "· Taschen und Behälter, um die Inhalte hervorzuholen.");
+        printRow("", "", "· Schlüssel und sonstige Items, um sie im Raum anzuwenden.");
+        printRow("", "", "z. B. \"v.Zellenschlüssel\", \"v.Schriftrollenbehälter\"");
+        printRow("", "", "");
+        printRow("Kombiniere Items", "K.[Item].[Item]", "Kombiniert zwei Items aus dem Inventar miteinander,");
+        printRow("(und braue Tränke)", "", "z. B. \"k.Papier.Stift\" -> Maleficarius erhält eine Zeichnung.");
+        printRow("", "", "Braue Tränke, indem du Zutaten gleicher Farbe kombinierst. ");
+        printRow("", "", "");
+        printRow("Gehe in Richtung", "G.[Richtung]", "Versucht, den aktuellen Ort in gewählter Richtung zu verlassen;");
+        printRow("(Raum wechseln)", "", "Nord (N), Ost (O), Süd (S), West (W), hoch (h), runter (r),");
+        printRow("", "", "z. B. \"G.Norden\" oder einfach \"g.n\".");
+        printRow("", "", "");
+        printRow("Raum ansehen", "(R)aum", "Zeigt erneut Namen und Beschreibung des aktuellen Raums an.");
+        printRow("", "", "");
+        printRow("Spielanleitung", "(H)ilfe", "Ruft diese Anleitung auf.");
+        printRow("Kampftutorial", "Kampf", "Ruft die Anleitung zum Kampfsystem auf.");
+        printRow("Rätselhilfe", "Tipp", "Erhalte einen Hinweis zu Beschwörungsformeln.");
+        printRow("", "", "");
+        printRow("Mitwirkende", "Credits", "Zeigt die Mitwirkenden.");
+        printRow("Beenden", "Ende", "Beendet das Spiel.");
+        System.out.println();
+        System.out.println("Groß-/Kleinschreibung wird ignoriert. Copy-paste ist hilfreich.");
+        WarlockQuest.printFullFooter();
     }
     public static void helpBattle() {
         System.out.println(

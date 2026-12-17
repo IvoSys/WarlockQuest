@@ -189,7 +189,7 @@ public class Player {
     }
 
     public static void showInv() {
-        System.out.println("================== INVENTAR ==================");
+        WarlockQuest.printHeader("Inventar");
         boolean empty = true;
         for (Item i : inv) {
             if ((i instanceof Ingredience) || (i instanceof Potion) || (i instanceof CoreItem))
@@ -206,8 +206,8 @@ public class Player {
         }
         System.out.println();
 
-        System.out.println("------------------- TRÄNKE -------------------");
-        System.out.println("Verwende diese Tränke AUSSERHALB von Kämpfen:");
+        WarlockQuest.printSubHeader("Tränke");
+        //System.out.println("Verwende diese Tränke AUSSERHALB von Kämpfen:");
         boolean noPotion = true;
         for (Item i : inv) {
             if (i instanceof Potion) {
@@ -221,8 +221,8 @@ public class Player {
         }
         System.out.println();
 
-        System.out.println("--------------- ALCHEMIEZUTATEN --------------");
-        System.out.println("Braue Tränke aus diesen Zutaten:");
+        WarlockQuest.printSubHeader("Alchemiezutaten");
+        //System.out.println("Braue Tränke aus diesen Zutaten:");
         boolean noIngred = true;
         for (Item i : inv) {
             if (i instanceof Ingredience) {
@@ -235,17 +235,17 @@ public class Player {
         }
         System.out.println();
 
-        System.out.println("----------- WICHTIGE HABSELIGKEITEN ----------");
+        WarlockQuest.printSubHeader("Wichtige Habseligkeiten");
         for (Item i : inv) {
             if (i instanceof CoreItem) {
                 System.out.printf("· %s \n", i.name);
             }
         }
-        System.out.println("==============================================");
+        WarlockQuest.printFooter();
     }
     public static void showIngredients() {
         boolean noIngred = true;
-        System.out.println("=============== ALCHEMIEZUTATEN ==============");
+        WarlockQuest.printHeader("Alchemiezutaten");
         System.out.println("Braue Tränke aus diesen Zutaten:");
         for (Item i : inv) {
             if (i instanceof Ingredience) {
@@ -256,12 +256,11 @@ public class Player {
         if (noIngred) {
             System.out.println("[Keine einzige Zutat]");
         }
-        System.out.println("==============================================");
+        WarlockQuest.printFooter();
     }
     public static void showDemons() {
-        System.out.println("==================== CODEX INFERNALIS ====================");
+        WarlockQuest.printHeader(BuildItems.bookCodex.name);
         System.out.println("Das Nachschlagewerk zu den dir dienenden Dämonen.\n");
-        boolean first = true;
         for (Demon d : Player.team) {
             System.out.print(d.name.toUpperCase());
             System.out.println(", " + d.altName);
@@ -274,17 +273,17 @@ public class Player {
             System.out.println(d.aoeAttackDesc);
             System.out.println("3. " + d.selfBuffName);
             System.out.println(d.selfBuffDesc);
-            System.out.println("------------------------------------------------------\n");
-            first = false;
+            WarlockQuest.printDivider();
+            System.out.println();
         }
         System.out.println("DAIMON, der Vertraute");
         System.out.println("Das Teufelchen auf deiner Schulter.");
-        System.out.println("==========================================================");
+        WarlockQuest.printFooter();
     }
     public static void showSpells() {
         boolean empty = true;
         int count = 0;
-        System.out.println("======================= ZAUBERBUCH =======================");
+        WarlockQuest.printHeader("Zauberbuch");
         System.out.println("Wirke diese Zauber IM KAMPF gegen MP: \n");
         for (Spell i : spellbook) {
             count++;
@@ -298,13 +297,13 @@ public class Player {
             empty = false;
         }
         if (empty) {
-            System.out.println("Alle beschrifteten Seiten wurden herausgerissen. \nFinde Schriftrollen mit neuen Zaubern und trage sie ein!");
+            System.out.println("Alle beschrifteten Seiten wurden herausgerissen. \nFinde Schriftrollen und trage neue Zauber ein!");
         }
-        System.out.println("==========================================================");
+        WarlockQuest.printFooter();
     }
     public static void showPotions() {
         boolean noPotion = true;
-        System.out.println("=================== TRÄNKE ===================");
+        WarlockQuest.printHeader("Tränke");
         System.out.println("Verwende diese Tränke AUSSERHALB von Kämpfen:");
         for (Item i : inv) {
             if (i instanceof Potion) {
@@ -316,14 +315,14 @@ public class Player {
         if (noPotion) {
             System.out.println("[Kein einziger Trank]");
         }
-        System.out.println("==============================================");
+        WarlockQuest.printFooter();
     }
     public static void showStatus() {
-        System.out.println("=============== STATUS ===============");
+        WarlockQuest.printHeader("Status");
         System.out.printf("Maleficarius: \t%d/%d MP \n", mp, mpMax);
         System.out.printf("Hexenmeister der Stufe %d \n", level);
         System.out.printf("Zaubermacht: %d \n", spellpower);
-        System.out.println("--------------------------------------");
+        WarlockQuest.printDivider();
         boolean noDemon = true;
         for (Demon i : team) {
             System.out.printf("%s: \t%d/%d HP \n", i.name, i.hp, i.hpMax);
@@ -332,7 +331,7 @@ public class Player {
         if (noDemon) {
             System.out.println("Keine Dämonen gebunden");
         }
-        System.out.println("--------------------------------------");
+        WarlockQuest.printDivider();
         boolean noPotion = true;
         for (Item i : inv) {
             if (i instanceof Potion) {
@@ -343,7 +342,7 @@ public class Player {
         if (noPotion) {
             System.out.println("Keine Tränke in Besitz");
         }
-        System.out.println("======================================");
+        WarlockQuest.printFooter();
     }
 
     public static boolean levelUp() {
