@@ -64,7 +64,7 @@ public class Battle {
                     if (demon.ko && !encounter.beaten)              // Falls Dämon durch eigene Aktion KO und Kampf nicht gleichzeitig gewonnen, auf Niederlage prüfen
                         checkDefeat();
                 }                                                   // Ende Spielerzug
-                endRoundEffectsDemon();                            // Effekte für diese Runde auflösen
+                endRoundEffectsDemon();                             // Effekte für diese Runde auflösen
 
                 //GEGNERZUG
                 while (!isPlayerTurn && !encounter.beaten) {
@@ -130,8 +130,10 @@ public class Battle {
             System.out.println(encounter.teamName + " greifen an:");
         else
             System.out.println(encounter.teamName + " greift an:");
-        for (Enemy e : enemyTeam)
-            System.out.printf("%s \t (%d/%d HP) \n", e.name, e.hp, e.hpMax);
+        for (Enemy e : enemyTeam) {
+            printEntity(e.name, e.hp, e.hpMax);
+            System.out.println();
+        }
         System.out.println();
         enterToContinue();
     }
@@ -151,7 +153,7 @@ public class Battle {
 
         System.out.println("Wähle einen Dämon zum Beschwören:");
         for (Demon d : Player.team) {
-            System.out.printf("[%d] %s \t", counter, d.nameList);
+            System.out.printf("[%d] %-16s", counter, d.name);
             if (d.ko) {
                 System.out.println(">> BESIEGT <<");
             }
@@ -205,9 +207,9 @@ public class Battle {
         System.out.println(encounter.teamName.toUpperCase());
         for (Enemy e : enemyTeam) {
             if (!e.ko) {
-                System.out.printf("%s\t (%d/%d HP)", e.name, e.hp, e.hpMax);
+                printEntity(e.name, e.hp, e.hpMax);
             } else {
-                System.out.printf("%s\t>> BESIEGT <<", e.name);
+                System.out.printf("%-20s >> BESIEGT <<", e.name);
             }
             if (e.lifelined)
                 System.out.printf(" – Lebenslinie (%d)", e.counterlifeline);
@@ -219,8 +221,9 @@ public class Battle {
                 System.out.println(" – Seelendieb (1)");
             System.out.println();
         }
-        System.out.println("^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^");
-        System.out.printf("%s \t\t\t(%d/%d HP)\n", demon.name.toUpperCase(), demon.hp, demon.hpMax);
+        WarlockQuest.printDivider("^");
+        printEntity(demon.name.toUpperCase(), demon.hp, demon.hpMax);
+        System.out.println();
         if (demon.savage)
             System.out.println("(wütend)");
         System.out.print("[1] " + demon.attackName);
@@ -234,8 +237,8 @@ public class Battle {
             System.out.println("[2] " + demon.aoeAttackName);
         System.out.println("[3] " + demon.selfBuffName);
         if (!malActed) {
-            System.out.println("-----------------------------------");
-            System.out.printf("[4] Zauber \t\t\t(%d/%d MP)\n", Player.mp, Player.mpMax);
+            WarlockQuest.printDivider("-");
+            System.out.printf("[4] Zauber           (%d/%d MP)\n", Player.mp, Player.mpMax);
             System.out.println("[5] Beschwören");
 
         }
@@ -244,12 +247,12 @@ public class Battle {
     public static void printEnemies(){
         counter = 1;
         for (Enemy e : enemyTeam) {
-            System.out.printf("[%d] %s \t", counter, e.name);
+            System.out.printf("[%d] %-16s", counter, e.name);
             counter++;
             if (!e.ko)
                 System.out.printf(" (%d/%d HP)", e.hp, e.hpMax);
             else
-                System.out.print(">> BESIEGT <<");
+                System.out.print(" >> BESIEGT <<");
             if (e.lifelined)
                 System.out.printf(" – Lebenslinie (%d)", e.counterlifeline);
             if (e.carriesVSeed)
@@ -261,12 +264,15 @@ public class Battle {
             System.out.println();
         }
     }
+    static void printEntity(String name, int hp, int hpMax) {
+        System.out.printf("%-20s (%d/%d HP)", name, hp, hpMax);
+    }
     public static void printSpellbook() {
         boolean empty = true;
         counter = 1;
-        System.out.println("=============ZAUBERBUCH============");
+        WarlockQuest.printHeader("Zauberbuch");
         for (Spell s : Player.spellbook) {
-            System.out.printf("[%d] %s \t(%d Mana", counter, s.name, s.mpCost);
+            System.out.printf("[%d] %-16s (%d Mana", counter, s.name, s.mpCost);
             if (s.aoe)
                 System.out.print(", Flächenwirkung");
             if (s.dur != 0)
@@ -282,9 +288,9 @@ public class Battle {
     }
     public static void printDemons() {
         counter = 1;
-        System.out.println("=============Dämonen============");
+        WarlockQuest.printHeader("Dämonen");
         for (Demon d : Player.team) {
-            System.out.printf("[%d] %s \t", counter, d.nameList);
+            System.out.printf("[%d] %-16s", counter, d.name);
             if (d.ko) {
                 System.out.println(">> BESIEGT <<");
             } else {
@@ -524,12 +530,20 @@ public class Battle {
             }
         }
 
-        if (encounter == BuildEncounters.enc022) {                                 // Sieg in diesem Encounter löst weitere Ereignisse aus
-            BuildCastle.castle[0][0][2].desc = BuildCastle.castle[0][0][2].descB;
-            BuildCastle.castle[0][1][2].desc = BuildCastle.castle[0][1][2].descB;
-        } else if (encounter == BuildEncounters.enc010) {
-            BuildCastle.castle[0][1][2].encounter = BuildEncounters.enc001;
-            BuildCastle.castle[0][2][0].desc = BuildCastle.castle[0][2][0].descB;
+        if (encounter == BuildEncounters.encMess022) {                                 // Sieg in diesem Encounter löst weitere Ereignisse aus
+            BuildCastle.dorm002.desc = BuildCastle.dorm002.descB;
+            BuildCastle.dorm012.desc = BuildCastle.dorm012.descB;
+        } else if (encounter == BuildEncounters.encOffice010) {
+            BuildCastle.bath020.desc = BuildCastle.bath020.descB;
+            BuildCastle.ante001.encounter = BuildEncounters.encAnte001;
+            BuildCastle.pantry011.encounter = BuildEncounters.encPantry011;
+            BuildCastle.dorm012.encounter = BuildEncounters.encDorm012;
+            BuildCastle.dungeon000.desc = BuildCastle.dungeon000.descB;
+            BuildCastle.dungeon000.daimon = BuildCastle.dungeon000.daimonB;
+        } else if (encounter == BuildEncounters.encPantry011) {                         // Seelendieb in zwei Encountern erhältlich,
+            BuildEncounters.encDorm012.rewardItem2 = BuildItems.alche201;               // wenn in einem davon erhalten, in anderem austauschen.
+        } else if (encounter == BuildEncounters.encDorm012) {
+            BuildEncounters.encPantry011.rewardItem2 = BuildItems.alche201;
         }
 
         WarlockQuest.gameLoop();

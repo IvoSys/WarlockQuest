@@ -110,10 +110,6 @@ public class Room {
         if (room.descDoorsB != null)                // Türbeschreibungen aktualisieren
             room.descDoors = room.descDoorsB;
         switch (room.id){                           //Individuelle Ereignisse für entriegelte Räume
-            case -1:                                            //Legacy
-                BuildCastle.castle[0][0][0].east = true;
-                Daimon.solved000Comment();
-                break;
             case 12:                                            //
                 BuildCastle.castle[0][1][2].up = true;
                 break;

@@ -2,7 +2,9 @@ import java.util.Scanner;
 
 public class WarlockQuest {
 
-    static String version = "v0.5.9";
+    static String version = "v0.5.10";
+
+    static boolean loopMainMenu = true;
 
     static Scanner sc = new Scanner(System.in);
     static String input;
@@ -21,7 +23,9 @@ public class WarlockQuest {
         ASCII.title();
 
         //battleTest();             // Aktivieren, um Kampfsystem zu testen. Einmal "g.w" für Encounter.
-        //startInRoom(0, 0, 0);     // Aktivieren, um direkt in Raum ZYX zu beginnen
+        //startInRoom(0, 2, 1);     // Aktivieren, um direkt in Raum ZYX zu beginnen
+
+        //mainMenu();               // Zuschalten, sobald Speicherfunktion bereit
 
         Intro.intro();
         Daimon.intro();
@@ -85,6 +89,37 @@ public class WarlockQuest {
         }
     }
 
+    public static void mainMenu(){
+        System.out.println();
+        printCentered("=====================");
+        printCentered("[1] Neues Spiel");
+        printCentered("[2] Spiel laden");
+        printCentered("[3] Mitwirkende");
+        printCentered("[0]     Beenden");
+        printCentered("=====================");
+        while (loopMainMenu){
+            System.out.println();
+            System.out.print(" ".repeat(41));
+            System.out.println("Menüpunkt wählen:");
+            System.out.print(" ".repeat(41));
+            System.out.print("> ");
+            input = sc.nextLine().toLowerCase().trim();
+            System.out.println();
+            switch (input) {
+                case "1": loopMainMenu = false; break;
+                case "2":
+                    System.out.println("Funktion noch in Entwicklung. Neues Spiel wird gestartet.");
+                    loopMainMenu = false;
+                    Story.enterToContinue();
+                    break;
+                case "3": credits(); break;
+                case "0": quit(); break;
+                default: printCentered("Ungültige Eingabe."); break;
+            }
+        }
+
+    }
+
     public static void callToAction(){
         System.out.print("\n+++ Zeit zu handeln! +++ \n> ");
         input = sc.nextLine().toLowerCase().trim();
@@ -132,17 +167,22 @@ public class WarlockQuest {
             System.out.print("-");
         System.out.println();
     }
-    public static void printDivider(){
-        System.out.println("-".repeat(halfWidth));
+    public static void printDivider(String character){
+        System.out.println(character.repeat(halfWidth));
     }
-    public static void printFullDivider(){
-        System.out.println("-".repeat(fullWidth));
+    public static void printFullDivider(String character){
+        System.out.println(character.repeat(fullWidth));
     }
     public static void printFooter(){
         System.out.println("=".repeat(halfWidth));
     }
     public static void printFullFooter(){
         System.out.println("=".repeat(fullWidth));
+    }
+    public static void printCentered(String text){
+        System.out.print(" ".repeat((fullWidth - text.length()) / 2));
+        System.out.print(text);
+        System.out.println();
     }
 
     public static void use(String[] inputSplit){
@@ -155,7 +195,7 @@ public class WarlockQuest {
                 inputSplit[1].contains(BuildItems.evoc03.name.toLowerCase())) {
             Player.examine(inputSplit[1]);
             Evocation.bind();
-        } else if (inputSplit[1].equals(BuildItems.bag011.name)) {
+        } else if (inputSplit[1].contains("behälter")) {
             Item.unpack(inputSplit[1]);
         } else {
             Player.room.useItem(inputSplit[1]);
@@ -163,14 +203,14 @@ public class WarlockQuest {
     }
 
     public static void credits(){
+        printFullFooter();
         System.out.println("WARLOCK QUEST " + version);
-        System.out.println("Erdacht und umgesetzt von Ivo Haarmann");
-        System.out.println("Handgetippt am Ammersee, 2026");
-        System.out.println();
-        // System.out.println("Mit besonderem Dank an meine Trainer \n");
-        // System.out.println();
-        System.out.println("Herzlichen Dank an die Betatester \nfür die wertvollen Rückmeldungen:");
+        System.out.println("\nErdacht und umgesetzt von Ivo Haarmann, handgetippt am Ammersee, 2026/27.\n");
+        //System.out.println("Mit besonderem Dank an meine Trainer.\n");
+        System.out.println("Herzlichen Dank an die Betatester für die wertvollen Rückmeldungen:");
         System.out.println("- Sebastian Bathiany");
+        System.out.println();
+        printFullFooter();
     }
 
     public static void quit(){

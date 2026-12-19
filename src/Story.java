@@ -58,11 +58,11 @@ class Daimon extends Story {
             System.out.println(
                     """
                             Wähle eine Antwort:
-                            [1]\t Ich kann diesen Spitznamen nicht leiden.
-                            [2]\t Diese Zelle ist furchtbar.
-                            [3]\t Ich kann dich nicht ausstehen.
-                            [4]\t Ich hasse den König.
-                            [0]\t (Schweigen)"""
+                            [1] Ich kann diesen Spitznamen nicht leiden.
+                            [2] Diese Zelle ist furchtbar.
+                            [3] Ich kann dich nicht ausstehen.
+                            [4] Ich hasse den König.
+                            [0] (Schweigen)"""
             );
             inputLine();
             switch (input) {
@@ -103,11 +103,11 @@ class Daimon extends Story {
             System.out.println(
                     """
                             Wähle eine Antwort:
-                            [1]\t Sie haben die Seiten aus dem Zauberbuch gerissen.
-                            [2]\t Sie haben meine Trankzutaten gestohlen.
-                            [3]\t Sie haben den Codex infernalis verunstaltet!
-                            [4]\t Ich muss ganz von vorne anfangen.
-                            [0]\t (Schweigen)"""
+                            [1] Sie haben die Seiten aus dem Zauberbuch gerissen.
+                            [2] Sie haben meine Trankzutaten gestohlen.
+                            [3] Sie haben den Codex infernalis verunstaltet!
+                            [4] Ich muss ganz von vorne anfangen.
+                            [0] (Schweigen)"""
             );
             inputLine();
             switch (input) {
@@ -151,11 +151,11 @@ class Daimon extends Story {
         System.out.println(
                 """
                         Maleficarius liegt etwas auf der Zunge:
-                        [1]\t Sei einfach still.
-                        [2]\t Was … bist du eigentlich?
-                        [3]\t Kannst du dich durch die Gitterstäbe zwängen?
-                        [4]\t Kannst du den Wärter mit Dämonenmagie in Brand stecken?
-                        [0]\t (Lieber schweigen)"""
+                        [1] Sei einfach still.
+                        [2] Was … bist du eigentlich?
+                        [3] Kannst du dich durch die Gitterstäbe zwängen?
+                        [4] Kannst du den Wärter mit Dämonenmagie in Brand stecken?
+                        [0] (Lieber schweigen)"""
         );
         inputLine();
         switch (input) {
@@ -184,8 +184,8 @@ class Daimon extends Story {
         System.out.println("DAIMON: \"Und jetzt lächle und sag brav danke.\"");
         System.out.println(
                 "Wähle eine Antwort: \n" +
-                        "[1]\t … \n" +
-                        "[2]\t … danke. "
+                        "[1] … \n" +
+                        "[2] … danke. "
         );
         inputLine();
         switch (input) {
@@ -303,9 +303,9 @@ class Dialogue extends Story {
             System.out.println(
                     """
                             Wähle eine Antwort:
-                            [1]\t Nein.
-                            [2]\t … ja?
-                            [0]\t (Lieber schweigen)"""
+                            [1] Nein.
+                            [2] … ja?
+                            [0] (Lieber schweigen)"""
             );
             inputLine();
             switch (input) {
@@ -320,9 +320,9 @@ class Dialogue extends Story {
             System.out.println(
                     """
                             Wähle eine Antwort:
-                            [1]\t Nein.
-                            [2]\t Einmal Käsebrot. Mit Käse. Und Brot. Was könnte man da falsch machen?
-                            [0]\t (Lieber schweigen)"""
+                            [1] Nein.
+                            [2] Einmal Käsebrot. Mit Käse. Und Brot. Was könnte man da falsch machen?
+                            [0] (Lieber schweigen)"""
             );
             inputLine();
             switch (input) {
@@ -338,9 +338,9 @@ class Dialogue extends Story {
             System.out.println(
                     """
                             Wähle eine Antwort:
-                            [1]\t Nein.
-                            [2]\t Einmal Käsebrot mit Essiggurke für den Chef.
-                            [0]\t (Lieber schweigen)"""
+                            [1] Nein.
+                            [2] Einmal Käsebrot mit Essiggurke für den Chef.
+                            [0] (Lieber schweigen)"""
             );
             inputLine();
             switch (input) {
@@ -419,7 +419,7 @@ class Riddles extends Story {
     static String riddleDem02 = """
             Du blickst auf die Schriftrolle, das wellige Papier
             ist an den Rändern angesengt, und immer wieder wird
-            der Text von verbrannte Stellen unterbrochen:
+            der Text durch verbrannte Stellen unterbrochen:
             
             Gebor⬤n aus Feuer und Wüstenwind
             Deinem Willen ⬤eindlich gesinnt
@@ -555,9 +555,9 @@ class Tutorials extends Story {
     // region Tutorial-Methoden
     public static void help() {
         WarlockQuest.printFullHeader("Befehle");
-        System.out.println("Immer, wenn \"+++ Zeit zu handeln! +++\" angezeigt wird, können folgende Befehle genutzt werden:\n");
+        System.out.println("Immer, wenn \"\033[1m+++ Zeit zu handeln! +++\033[0m\" angezeigt wird, können folgende Befehle genutzt werden:\n");
         printRow("Handlung", "Eingabe", "Effekt");
-        WarlockQuest.printFullDivider();
+        WarlockQuest.printFullDivider("-");
         printRow("Daimon fragen", "(D)aimon", "Bittet das Teufelchen auf deiner Schulter um Hilfe.");
         printRow("", "", "");
         printRow("Person ansprechen", "(A)nsprechen", "Beginnt ein Gespräch, wenn jemand anwesend ist.");
@@ -574,9 +574,9 @@ class Tutorials extends Story {
         printRow("", "", "oder Objekten im aktuellen Raum an.");
         printRow("", "", "");
         printRow("Verwende Item", "V.[Item]", "Verwendet einen Gegenstand im Inventar oder im aktuellen Raum:");
-        printRow("", "", "· Schriftrollen und Formeln, um sie zu lesen.");
-        printRow("", "", "· Taschen und Behälter, um die Inhalte hervorzuholen.");
-        printRow("", "", "· Schlüssel und sonstige Items, um sie im Raum anzuwenden.");
+        printRow("", "", "· Schriftrollen und Formeln, um sie zu lesen");
+        printRow("", "", "· Taschen und Behälter, um die Inhalte hervorzuholen");
+        printRow("", "", "· Schlüssel und sonstige Items, um sie im Raum anzuwenden");
         printRow("", "", "z. B. \"v.Zellenschlüssel\", \"v.Schriftrollenbehälter\"");
         printRow("", "", "");
         printRow("Kombiniere Items", "K.[Item].[Item]", "Kombiniert zwei Items aus dem Inventar miteinander,");
@@ -596,13 +596,13 @@ class Tutorials extends Story {
         printRow("Mitwirkende", "Credits", "Zeigt die Mitwirkenden.");
         printRow("Beenden", "Ende", "Beendet das Spiel.");
         System.out.println();
-        System.out.println("Groß-/Kleinschreibung wird ignoriert. Copy-paste ist hilfreich.");
+        System.out.println("\033[1mGroß-/Kleinschreibung wird ignoriert. Copy-paste ist hilfreich.\033[0m");
         WarlockQuest.printFullFooter();
     }
     public static void helpBattle() {
+        WarlockQuest.printFullHeader("Kampftutorial");
         System.out.println(
                 """
-                        ================================================= KAMPFTUTORIAL =================================================
                         Maleficarius lässt einen Dämonen für sich kämpfen und unterstützt ihn mit Hexerei.
                         
                         Zu Beginn des Kampfes beschwörst du einen Dämon. Wenn du am Zug bist, wird eine Liste mit Optionen angezeigt.
@@ -616,22 +616,20 @@ class Tutorials extends Story {
                         Beispiel für eine Kampfsituation:
                         
                         [NAME GEGNERTEAM]
-                        Wache Alfred\t(23/50 HP) \t\t\t\t\t<--- Name und Lebenspunkte der Gegner
-                        Wache Helga\t(45/50 HP) – Üble Saat (2)\t<--- Auf Gegner wirkende Zauber und verbleibende Dauer
-                        Wache Wenzel\t(50/50 HP)\t\s
+                        Wache Alfred        (23/50 HP)                    <--- Name und Lebenspunkte der Gegner
+                        Wache Helga         (45/50 HP) – Üble Saat (2)    <--- Auf Gegner wirkende Zauber und verbleibende Dauer
+                        Wache Wenzel        (50/50 HP)
                         
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         
-                        [NAME DÄMON] \t(87/120 HP)\t\t<--- Name und Lebenspunkte des aktiven Dämons
-                        [1] [Einzelangriff]\t\t\t\t<--- Dämon-Angriff gegen einzelnen Gegner
-                        [2] [Flächenangriff]\t\t\t<--- Dämon-Angriff gegen alle Gegner
-                        [3] [Selfbuff]\t\t\t\t\t<--- Dämon wirkt eine Fähigkeit auf sich selbst
-                        ------------------------------------------------------------------------
-                        [4] Hexerei\t\t\t\t\t\t<--- Maleficarius wirkt einen Zauber
-                        [5] Beschwören\t\t\t\t\t<--- Maleficarius beschwört einen anderen Dämon
-                        >\s
-                        
-                        Neben ">" gibst du die Zahl der gewünschten Aktion ein.
+                        [NAME DÄMON]        (87/120 HP)                   <--- Name und Lebenspunkte des aktiven Dämons
+                        [1] [Einzelangriff]                               <--- Dämon-Angriff gegen einzelnen Gegner
+                        [2] [Flächenangriff]                              <--- Dämon-Angriff gegen alle Gegner
+                        [3] [Selfbuff]                                    <--- Dämon wirkt eine Fähigkeit auf sich selbst
+                        --------------------------------------------------
+                        [4] Hexerei                                       <--- Maleficarius wirkt einen Zauber
+                        [5] Beschwören                                    <--- Maleficarius beschwört einen anderen Dämon
+                        >                                                 <--- Eingabeprompt für Spieler
                         
                         Den meisten konventionellen Angriffen kann mit gewisser Chance ausgewichen werden.
                         Die Flüche eines Hexenmeisters binden sich an die Seele eines Wesens und verfehlen niemals.
@@ -641,10 +639,9 @@ class Tutorials extends Story {
                         
                         Fallen die HP eines Dämons auf 0, kannst du einen neuen beschwören.
                         Nach dem Kampf erhalten besiegte Dämonen 1 HP zurück.
-                        Wurden alle deine Dämonen besiegt, ist Maleficarius' Ende gekommen.
-                        =======================================================================================================
-                        """
+                        Wurden alle deine Dämonen besiegt, ist Maleficarius' Ende gekommen."""
         );
+        WarlockQuest.printFullFooter();
     }
     // endregion
 }

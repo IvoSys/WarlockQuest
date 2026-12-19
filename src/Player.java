@@ -135,6 +135,10 @@ public class Player {
                             System.out.println(i.onPickup);
                     }
                     room.loot.remove(i);
+                    switch (room.id) {                           // Individuelle Ereignisse
+                        case 2:
+                            room.daimon = room.daimonB;          // Neuer Daimon-Hinweis
+                    }
                     received = true;
                     break;
                 }
@@ -259,12 +263,12 @@ public class Player {
         WarlockQuest.printFooter();
     }
     public static void showDemons() {
-        WarlockQuest.printHeader(BuildItems.bookCodex.name);
+        WarlockQuest.printFullHeader(BuildItems.bookCodex.name);
         System.out.println("Das Nachschlagewerk zu den dir dienenden Dämonen.\n");
         for (Demon d : Player.team) {
             System.out.print(d.name.toUpperCase());
             System.out.println(", " + d.altName);
-            System.out.printf("Leben: %d/%d \t\tMacht: %d \t\tGewandheit: %d\n", d.hp, d.hpMax, d.power, d.dex);
+            System.out.printf("Leben: %3d/%-3d HP      Macht: %d      Gewandheit: %d\n", d.hp, d.hpMax, d.power, d.dex);
             System.out.println(d.desc);
             System.out.println();
             System.out.println("1. " + d.attackName);
@@ -273,17 +277,17 @@ public class Player {
             System.out.println(d.aoeAttackDesc);
             System.out.println("3. " + d.selfBuffName);
             System.out.println(d.selfBuffDesc);
-            WarlockQuest.printDivider();
+            WarlockQuest.printFullDivider("-");
             System.out.println();
         }
         System.out.println("DAIMON, der Vertraute");
         System.out.println("Das Teufelchen auf deiner Schulter.");
-        WarlockQuest.printFooter();
+        WarlockQuest.printFullFooter();
     }
     public static void showSpells() {
         boolean empty = true;
         int count = 0;
-        WarlockQuest.printHeader("Zauberbuch");
+        WarlockQuest.printFullHeader("Zauberbuch");
         System.out.println("Wirke diese Zauber IM KAMPF gegen MP: \n");
         for (Spell i : spellbook) {
             count++;
@@ -299,7 +303,7 @@ public class Player {
         if (empty) {
             System.out.println("Alle beschrifteten Seiten wurden herausgerissen. \nFinde Schriftrollen und trage neue Zauber ein!");
         }
-        WarlockQuest.printFooter();
+        WarlockQuest.printFullFooter();
     }
     public static void showPotions() {
         boolean noPotion = true;
@@ -322,7 +326,7 @@ public class Player {
         System.out.printf("Maleficarius: \t%d/%d MP \n", mp, mpMax);
         System.out.printf("Hexenmeister der Stufe %d \n", level);
         System.out.printf("Zaubermacht: %d \n", spellpower);
-        WarlockQuest.printDivider();
+        WarlockQuest.printDivider("-");
         boolean noDemon = true;
         for (Demon i : team) {
             System.out.printf("%s: \t%d/%d HP \n", i.name, i.hp, i.hpMax);
@@ -331,7 +335,7 @@ public class Player {
         if (noDemon) {
             System.out.println("Keine Dämonen gebunden");
         }
-        WarlockQuest.printDivider();
+        WarlockQuest.printDivider("-");
         boolean noPotion = true;
         for (Item i : inv) {
             if (i instanceof Potion) {

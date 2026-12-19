@@ -114,7 +114,7 @@ public class BuildEncounters {
             "Achtung, Testüberfall beendet!"
     );
 
-    static Encounter enc022 = new Encounter(
+    static Encounter encMess022 = new Encounter(
             "Angeheiterte Wachen", true,
             guard02, guard03, guard04,
             BuildItems.scrollLifeline, null,
@@ -122,7 +122,7 @@ public class BuildEncounters {
             "Röchelnd gehen die Wachen zu Boden. Im nächsten Leben wird ihnen das eine Lehre sein. \nDu sammelst die Schriftrolle auf."
     );
 
-    static Encounter enc020 = new Encounter(
+    static Encounter encBath020 = new Encounter(
             "Saubere Wachen", true,
             guard05, guard06, novice02,
             BuildItems.alche201, null,
@@ -130,7 +130,7 @@ public class BuildEncounters {
             ""
     );
 
-    static Encounter enc010 = new Encounter(
+    static Encounter encOffice010 = new Encounter(
             "Aufseher Otto", false,
             dog01, soldier01, dog02,
             BuildItems.key012, null,
@@ -138,7 +138,23 @@ public class BuildEncounters {
             "Du holst dir den Kerkerschlüssel von Ottos Kette. Dein Blick fällt auf deine Besitztümer auf dem Schreibtisch, \nals laute Rufe durch das Kerkergewölbe hallen. Wer im Schlafsaal noch geschlafen hat, ist jetzt wohl wach."
     );
 
-    static Encounter enc001 = new Encounter(
+    static Encounter encPantry011 = new Encounter(
+            "Hungrige Wachen", true,
+            guard02, guard03, guard04,
+            BuildItems.alche109, BuildItems.scrollSoulreaper,
+            "",
+            ""
+    );
+
+    static Encounter encDorm012 = new Encounter(
+            "Erwachte Wachen", true,
+            guard02, guard03, guard04,
+            BuildItems.alche109, BuildItems.scrollSoulreaper,
+            "",
+            ""
+    );
+
+    static Encounter encAnte001 = new Encounter(
             "Dame Beatrix", false,
             guard01, boss01, novice01,
             BuildItems.evoc02, BuildItems.alche502,

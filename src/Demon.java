@@ -3,7 +3,6 @@ import java.util.Random;
 public abstract class Demon {
 
     String name;
-    String nameList;
     String altName;
     String desc;
     String textWhenSummoned;
@@ -129,10 +128,9 @@ class Minotauros extends Demon{
 
     public Minotauros() {
         name = Riddles.trueNameDem01;
-        nameList = Riddles.trueNameDem01;
         altName = "der Gehörnte";
         desc = "Ein aufrecht gehender Stier, bewaffnet mit einer mächtigen Streitaxt. ";
-        textWhenSummoned = "Aus Fleisch, Knochen und kochendem Blut formt sich der Körper eines gehörnten Untiers. Wut lodert in seinen Augen.";
+        textWhenSummoned = "Aus Fleisch, Knochen und kochendem Blut formt sich der Körper eines gehörnten Untiers. \nWut lodert in seinen Augen.";
         textWhenBound = "Du sprichst den wahren Namen des gehörnten Königs aus. \nDie Beschwörungsformel zerreißt unter deinen Fingern, als sich der Kontrakt \nin blutroten Linien in den Codex infernalis einprägt. \nAus den Tiefen der Unterwelt hebt sich ein Gebrüll der reinen Wut.\n\n(Im [C]odex infernalis erfährst du mehr über deine Dämonen.) \n";
         hpBase = 120;
         hpMax = hpBase;
@@ -247,7 +245,6 @@ class Efreet extends Demon{
 
     public Efreet() {
         name = Riddles.trueNameDem02;
-        nameList = (Riddles.trueNameDem02 + "\t");
         altName = "die Entflammte";
         desc = "Ein Geistwesen, geschaffen aus rauchlosem Feuer.";
         textWhenSummoned = "Flammen ziehen sich in einem Strudel zusammen und bilden eine Frau in roten Seidengewändern. Ihre goldenen Armreife glühen heiß.";
@@ -308,7 +305,6 @@ class Abaddon extends Demon{
 
     public Abaddon() {
         name = Riddles.trueNameDem03;
-        nameList = Riddles.trueNameDem03;
         altName = "der Abgründige";
         desc = "Der gefallene Engel, der zurückblickt, wenn du tief in den Schlund schaust.";
         textWhenSummoned = "Aus den Schatten tritt eine verhüllte Gestalt. Eine schwarze Pfütze \nwandert an ihren Füßen mit ihr, dünne Tentakel züngeln daraus hevor.";

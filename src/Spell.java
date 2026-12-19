@@ -258,7 +258,7 @@ class Lifeline extends Spell {
 
         System.out.printf("Über die Lebenslinie fließen %d HP von %s zu %s. \n", hpRestored, e.name, Battle.demon.name);
         if (e.ko)
-            System.out.println(e.name + " verwelkt unter der Blutmagie, das Leben wurde vollstänig entzogen.");
+            System.out.println(e.name + " verwelkt unter der Blutmagie, das Leben wurde vollständig entzogen.");
         if (!e.ko && !e.lifelined) {
             System.out.println("Die Lebenslinie erlischt.");
         }

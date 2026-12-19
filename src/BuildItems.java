@@ -22,13 +22,14 @@ public class BuildItems {
     //static Ingredience alche02 = new Ingredience("", "", "", "", 10);
     //Rot, ergibt Heiltränke
     static Ingredience alche101 = new Ingredience("Molchauge", "Kugel", "Feine Blutgefäße ziehen sich in unruhigen Fäden durch den Augapfel.", "In einem Einmachglas schwimmt eine einzelne glitschige Kugel. ", "DAIMON: \"Die Würste lässt er hängen, aber das Molchauge hat er schneller in den dürren Fingern, als der Lurch blinzelt.\"", 1);
-    static Ingredience alche102 = new Ingredience("Glutorchidee", "Blümchen", "Rein dem Aussehen nach wird diese empfindliche Blüte ihrem Namen gerecht.", null, null, 1);
+    static Ingredience alche102 = new Ingredience("Glutorchidee", "Blümchen", "Rein dem Aussehen nach wird diese empfindliche Blüte ihrem Namen gerecht.", "Die langen Tische sind spartanisch gedeckt, nur auf einem lässt ein Blümchen in einem halbvollen Wassergals den Kopf hängen.", null, 1);
     static Ingredience alche103 = new Ingredience("Fliegenpilz", "Pilz", "Dieses gefährliche Gewächs zu entgiften und gar zu einem Trank zu verbrauen, \nsollte einem Meisteralchemisten vorbehalten sein. Wie dir.", null, null, 1);
     static Ingredience alche104 = new Ingredience("Marienkäferflügel", "", "Zart durchscheinende Häutchen, noch verbunden mit einer gepunkteten Chitinschicht.", null, null, 1);
     static Ingredience alche105 = new Ingredience("Sperlingszunge", "", "", null, null, 1);
     static Ingredience alche106 = new Ingredience("Rosenblüten", "Blüten", "Für sinnliches Badevergnügen.", null, null, 1);
     static Ingredience alche107 = new Ingredience("Tollwurm", "Wurm", "Furia infernalis! Ein rostrotes und, in falschen Händen, hochgiftiges Insekt.", null, null, 1);
     static Ingredience alche108 = new Ingredience("Radieschen", "Rotes", "Raphanus sativus. Diese kleinen Wurzelknollen entfalten mitunter einen scharfen Geschmack. \nBreit verfügbar und günstig, dennoch für einfache Tränke geeignet.", null, null, 1);
+    static Ingredience alche109 = new Ingredience("Apfel", "Frucht", "Malus domestica, die leuchtend rote Frucht der Erkenntnis.", null, null, 1);
     //Blau, ergibt Manatränke
     static Ingredience alche201 = new Ingredience("Mondbeeren", "Beeren", "Eisblaue Früchte, die den Geist erfrischen.", "In einer Schale ist eine Handvoll hellblaue Beeren übrig. ", null, 2);
     static Ingredience alche202 = new Ingredience("Mitternachtskraut", "Kraut", "Fahlblaue Blätter, die sich lieber dem Mondlicht als der Sonne zuwenden. \nGeschätzt von denjenigen, die Nachts wach bleiben müssen.", null, null, 2);
