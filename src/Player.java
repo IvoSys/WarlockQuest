@@ -24,30 +24,31 @@ public class Player {
         if ((input.contains("nord") || input.equals("n")) && room.north) {
             curY++;
             moved = true;
-            System.out.println("Du gehst nach Norden.");
+            Format.printText("Du gehst nach Norden.");
         } else if ((input.contains("ost") || input.equals("o")) && room.east) {
             curX++;
             moved = true;
-            System.out.println("Du gehst nach Osten.");
+            Format.printText("Du gehst nach Osten.");
         } else if ((input.contains("süd") || input.equals("s")) && room.south) {
             curY--;
             moved = true;
-            System.out.println("Du gehst nach Süden.");
+            Format.printText("Du gehst nach Süden.");
         } else if ((input.contains("west") || input.equals("w")) && room.west) {
             curX--;
             moved = true;
-            System.out.println("Du gehst nach Westen.");
+            Format.printText("Du gehst nach Westen.");
         } else if ((input.contains("hoch") || input.equals("h") || input.contains("oben")) && room.up) {
             curZ++;
             moved = true;
-            System.out.println("Du gehst nach oben.");
+            Format.printText("Du gehst nach oben.");
         } else if ((input.contains("runter") || input.equals("r") || input.contains("unten")) && room.down) {
             curZ--;
             moved = true;
-            System.out.println("Du gehst nach unten.");
+            Format.printText("Du gehst nach unten.");
         } else {
-            System.out.println("Hier geht es nicht weiter.");
+            Format.printText("Hier geht es nicht weiter.");
         }
+        System.out.println();
     }
     public static void examine(String input) {
         boolean inInv = false;
@@ -57,15 +58,23 @@ public class Player {
 
         for (Item i : inv) {                                // Inventar durchsuchen,
             if (input.contains(i.name.toLowerCase())) {     // bei Treffer Beschreibung ausgeben
-                System.out.println(i.desc);
-                if (i == BuildItems.bagAlche)               // Bei bestimmten Items außerdem Methode starten
+                Format.printText(i.desc);
+                if (i == BuildItems.bagAlche) {             // Bei bestimmten Items außerdem Methode starten
+                    System.out.println();
                     showIngredients();
-                else if (i == BuildItems.bagPotions)
+                }
+                else if (i == BuildItems.bagPotions) {
+                    System.out.println();
                     showPotions();
-                else if (i == BuildItems.bookCodex)
+                }
+                else if (i == BuildItems.bookCodex) {
+                    System.out.println();
                     showDemons();
-                else if (i == BuildItems.bookSpells)
+                }
+                else if (i == BuildItems.bookSpells) {
+                    System.out.println();
                     showSpells();
+                }
                 inInv = true;
                 break;
             }
@@ -74,7 +83,7 @@ public class Player {
         if (!inInv) {                                       // Wenn nichts in Inventar, Raum-Loot durchsuchen,
             for (Item i : Player.room.loot) {
                 if (input.contains(i.nameVague.toLowerCase()) || input.contains(i.name.toLowerCase())) {
-                    System.out.println(i.desc);
+                    Format.printText(i.desc);
                     inRoomLoot = true;
                     break;
                 }
@@ -82,7 +91,7 @@ public class Player {
             if (!inRoomLoot) {                              // Wenn kein Treffer, in Loot von Raum-Objekten nachsehen
                 for (RoomObject o : room.objects) {
                     if (o.loot != null && (input.equals(o.loot.name.toLowerCase()) || input.equals(o.loot.nameVague.toLowerCase()))) {
-                        System.out.println(o.loot.desc);
+                        Format.printText(o.loot.desc);
                         inRoomLoot = true;
                         break;
                     }
@@ -94,9 +103,9 @@ public class Player {
             for (RoomObject o : room.objects) {
                 if (input.equals(o.name.toLowerCase()) || input.equals(o.name2.toLowerCase()) || input.equals(o.name3.toLowerCase()) || input.equals(o.name4.toLowerCase())) {
                     if (o.loot != null)
-                        System.out.println(o.descFull);
+                        Format.printText(o.descFull);
                     else
-                        System.out.println(o.descEmpty);
+                        Format.printText(o.descEmpty);
 
                     inRoomObjects = true;
                     break;
@@ -106,17 +115,19 @@ public class Player {
 
         if (!inInv && !inRoomLoot && !inRoomObjects) {      // Will Spieler vll mehr über Mal oder Daimon wissen?
             if (input.equals("maleficarius") || input.equals("mal")) {
-                System.out.println(Descriptions.malDesc);
+                Format.printText(Descriptions.malDesc);
                 isPerson = true;
             } else if (input.equals("daimon")) {
-                System.out.println(Descriptions.daimonDesc);
+                Format.printText(Descriptions.daimonDesc);
                 isPerson = true;
             }
         }
 
 
-        if (!inInv && !inRoomLoot && !inRoomObjects && !isPerson)        // Zonk
-            System.out.println("Nicht zu finden.");
+        if (!inInv && !inRoomLoot && !inRoomObjects && !isPerson) {       // Zonk
+            Format.printText("Nicht zu finden.");
+        }
+
     }
     public static void loot(String input) {
         boolean received = false;
@@ -126,13 +137,13 @@ public class Player {
             for (Item i : room.loot) {
                 if (input.contains(i.name.toLowerCase()) || input.contains(i.nameVague.toLowerCase())) {
                     if (i instanceof Spellscroll) {
-                        System.out.println("Du erhältst die " + i.name + ".");
+                        Format.printText("Du erhältst die " + i.name + ".");
                         Spell.learnOnTake(((Spellscroll) i).nameSpell);
                     } else {
                         inv.add(i);
-                        System.out.printf("Du nimmst an dich: %s \n", i.name);
+                        System.out.printf(Format.INDENT + "Du nimmst an dich: %s \n", i.name);
                         if (i.onPickup != null)
-                            System.out.println(i.onPickup);
+                            Format.printText(i.onPickup);
                     }
                     room.loot.remove(i);
                     switch (room.id) {                           // Individuelle Ereignisse
@@ -149,10 +160,11 @@ public class Player {
             for (RoomObject o : room.objects) {
                 if (o.loot != null && (o.loot.name.toLowerCase().equals(input) || o.loot.nameVague.toLowerCase().equals(input))) {
                     if (o.loot instanceof Spellscroll) {
-                        System.out.println("Du erhältst die " + o.loot.name + ".");
+                        Format.printText("Du erhältst die " + o.loot.name + ".");
                         Spell.learnOnTake(((Spellscroll) o.loot).nameSpell);
                     } else {
                         inv.add(o.loot);
+                        System.out.print(Format.INDENT);
                         System.out.printf("Du nimmst an dich: %s \n", o.loot.name);
                     }
                     o.loot = null;
@@ -165,7 +177,7 @@ public class Player {
         if (!received) {       // Wenn nichts erhalten, Raumobjekte prüfen und tryLoot ausgeben
             for (RoomObject o : room.objects) {
                 if (input.equals(o.name.toLowerCase()) || input.equals(o.name2.toLowerCase()) || input.equals(o.name3.toLowerCase()) || input.equals(o.name4.toLowerCase())) {
-                    System.out.println(o.tryLoot);
+                    Format.printText(o.tryLoot);
                     received = true;
                     break;
                 }
@@ -185,168 +197,166 @@ public class Player {
             }
         }
 
-        if (!received && !lootExists)                     // Wenn gar kein Loot vorhanden, Hinweis ausgeben.
-            System.out.println("Hier gibt es nichts zu holen.");
-        else if (!received)                               // Wenn Loot vorhanden, aber nichts erhalten wurde
-            System.out.println("Leider nicht.");
+        if (!received && !lootExists) {                     // Wenn gar kein Loot vorhanden, Hinweis ausgeben.
+            Format.printText("Hier gibt es nichts zu holen.");
+        }
+        else if (!received) {                               // Wenn Loot vorhanden, aber nichts erhalten wurde
+            Format.printText("Leider nicht.");
+        }
 
     }
 
     public static void showInv() {
-        WarlockQuest.printHeader("Inventar");
+        Format.printMenuHeader("Inventar");
         boolean empty = true;
         for (Item i : inv) {
             if ((i instanceof Ingredience) || (i instanceof Potion) || (i instanceof CoreItem))
                 continue;
-            System.out.printf("· %s ", i.name);
+            System.out.printf(Format.INDENT + "· %s ", i.name);
             if (i.num > 1)
                 System.out.printf("[%d] \n", i.num);
             else
-                System.out.print("\n");
+                System.out.println();
             empty = false;
         }
         if (empty) {
-            System.out.println("[Kein einziger Gegenstand]");
+            Format.printText("[Kein einziger Gegenstand]");
         }
         System.out.println();
 
-        WarlockQuest.printSubHeader("Tränke");
+        Format.printMenuSubHeader("Tränke");
         //System.out.println("Verwende diese Tränke AUSSERHALB von Kämpfen:");
         boolean noPotion = true;
         for (Item i : inv) {
             if (i instanceof Potion) {
-                System.out.printf("· %s [%d]\n", i.name, i.num);
-                System.out.printf("  %s \n", i.desc);
+                System.out.printf(Format.INDENT + "· %s [%d]\n", i.name, i.num);
+                Format.printText("  " + i.desc);
                 noPotion = false;
             }
         }
         if (noPotion) {
-            System.out.println("[Kein einziger Trank]");
+            Format.printText("[Kein einziger Trank]");
         }
         System.out.println();
 
-        WarlockQuest.printSubHeader("Alchemiezutaten");
+        Format.printMenuSubHeader("Alchemiezutaten");
         //System.out.println("Braue Tränke aus diesen Zutaten:");
         boolean noIngred = true;
         for (Item i : inv) {
             if (i instanceof Ingredience) {
-                System.out.printf("· %s [%d] \n", i.name, i.num);
+                System.out.printf(Format.INDENT + "· %s [%d] \n", i.name, i.num);
                 noIngred = false;
             }
         }
         if (noIngred) {
-            System.out.println("[Keine einzige Zutat]");
+            Format.printText("[Keine einzige Zutat]");
         }
         System.out.println();
 
-        WarlockQuest.printSubHeader("Wichtige Habseligkeiten");
+        Format.printMenuSubHeader("Wichtige Habseligkeiten");
         for (Item i : inv) {
             if (i instanceof CoreItem) {
-                System.out.printf("· %s \n", i.name);
+                System.out.printf(Format.INDENT + "· %s \n", i.name);
             }
         }
-        WarlockQuest.printFooter();
+        Format.printMenuFooter();
     }
     public static void showIngredients() {
         boolean noIngred = true;
-        WarlockQuest.printHeader("Alchemiezutaten");
-        System.out.println("Braue Tränke aus diesen Zutaten:");
+        Format.printMenuHeader("Alchemiezutaten");
         for (Item i : inv) {
             if (i instanceof Ingredience) {
-                System.out.printf("· %s [%d] \n", i.name, i.num);
+                System.out.printf(Format.INDENT + "· %s [%d] \n", i.name, i.num);
                 noIngred = false;
             }
         }
         if (noIngred) {
-            System.out.println("[Keine einzige Zutat]");
+            Format.printText("[Keine einzige Zutat]");
         }
-        WarlockQuest.printFooter();
+        Format.printMenuFooter();
     }
     public static void showDemons() {
-        WarlockQuest.printFullHeader(BuildItems.bookCodex.name);
-        System.out.println("Das Nachschlagewerk zu den dir dienenden Dämonen.\n");
+        Format.printLineHeader(BuildItems.bookCodex.name);
         for (Demon d : Player.team) {
-            System.out.print(d.name.toUpperCase());
+            System.out.print(Format.INDENT + d.name.toUpperCase());
             System.out.println(", " + d.altName);
-            System.out.printf("Leben: %3d/%-3d HP      Macht: %d      Gewandheit: %d\n", d.hp, d.hpMax, d.power, d.dex);
-            System.out.println(d.desc);
+            System.out.printf(Format.INDENT + "Leben: %3d/%-3d HP      Macht: %d      Gewandheit: %d\n", d.hp, d.hpMax, d.power, d.dex);
+            Format.printText(d.desc);
             System.out.println();
-            System.out.println("1. " + d.attackName);
-            System.out.println(d.attackDesc);
-            System.out.println("2. " + d.aoeAttackName);
-            System.out.println(d.aoeAttackDesc);
-            System.out.println("3. " + d.selfBuffName);
-            System.out.println(d.selfBuffDesc);
-            WarlockQuest.printFullDivider("-");
+            Format.printText("1. " + d.attackName);
+            Format.printText(d.attackDesc);
+            Format.printText("2. " + d.aoeAttackName);
+            Format.printText(d.aoeAttackDesc);
+            Format.printText("3. " + d.selfBuffName);
+            Format.printText(d.selfBuffDesc);
+            Format.printLineDivider("-");
             System.out.println();
         }
-        System.out.println("DAIMON, der Vertraute");
-        System.out.println("Das Teufelchen auf deiner Schulter.");
-        WarlockQuest.printFullFooter();
+        Format.printText("DAIMON, der Vertraute");
+        Format.printText("Das Teufelchen auf deiner Schulter.");
+        Format.printLineFooter();
     }
     public static void showSpells() {
         boolean empty = true;
         int count = 0;
-        WarlockQuest.printFullHeader("Zauberbuch");
-        System.out.println("Wirke diese Zauber IM KAMPF gegen MP: \n");
+        Format.printLineHeader("Zauberbuch");
         for (Spell i : spellbook) {
             count++;
-            System.out.printf("%d) %s \n", count, i.name.toUpperCase());
-            System.out.printf("Manakosten: %d ", i.mpCost);
+            System.out.printf(Format.INDENT + "%d) %s \n", count, i.name.toUpperCase());
+            System.out.printf(Format.INDENT + "Manakosten: %d ", i.mpCost);
             if (i.dur != 0)
                 System.out.printf("\t\tDauer: %d Runden\n", i.dur);
             else
                 System.out.println();
-            System.out.printf("%s \n\n", i.desc);
+            System.out.printf(Format.INDENT + "%s \n\n", i.desc);
             empty = false;
         }
         if (empty) {
-            System.out.println("Alle beschrifteten Seiten wurden herausgerissen. \nFinde Schriftrollen und trage neue Zauber ein!");
+            Format.printText("Alle beschrifteten Seiten wurden herausgerissen. \nFinde Schriftrollen und trage neue Zauber ein!");
         }
-        WarlockQuest.printFullFooter();
+        Format.printLineFooter();
     }
     public static void showPotions() {
         boolean noPotion = true;
-        WarlockQuest.printHeader("Tränke");
-        System.out.println("Verwende diese Tränke AUSSERHALB von Kämpfen:");
+        Format.printMenuHeader("Tränke");
         for (Item i : inv) {
             if (i instanceof Potion) {
-                System.out.printf("· %s [%d]\n", i.name, i.num);
-                System.out.printf("  %s \n", i.desc);
+                System.out.printf(Format.INDENT + "· %s [%d]\n", i.name, i.num);
+                System.out.printf(Format.INDENT + "  %s \n", i.desc);
                 noPotion = false;
             }
         }
         if (noPotion) {
-            System.out.println("[Kein einziger Trank]");
+            Format.printText("[Kein einziger Trank]");
         }
-        WarlockQuest.printFooter();
+        Format.printMenuFooter();
     }
     public static void showStatus() {
-        WarlockQuest.printHeader("Status");
-        System.out.printf("Maleficarius: \t%d/%d MP \n", mp, mpMax);
-        System.out.printf("Hexenmeister der Stufe %d \n", level);
-        System.out.printf("Zaubermacht: %d \n", spellpower);
-        WarlockQuest.printDivider("-");
+        Format.printMenuHeader("Status");
+        System.out.printf(Format.INDENT + "Maleficarius: \t%d/%d MP \n", mp, mpMax);
+        System.out.printf(Format.INDENT + "Hexenmeister der Stufe %d \n", level);
+        System.out.printf(Format.INDENT + "Zaubermacht: %d \n", spellpower);
+        Format.printMenuDivider("-");
         boolean noDemon = true;
         for (Demon i : team) {
-            System.out.printf("%s: \t%d/%d HP \n", i.name, i.hp, i.hpMax);
+            System.out.printf(Format.INDENT + "%s: \t%d/%d HP \n", i.name, i.hp, i.hpMax);
             noDemon = false;
         }
         if (noDemon) {
-            System.out.println("Keine Dämonen gebunden");
+            Format.printText("Keine Dämonen gebunden");
         }
-        WarlockQuest.printDivider("-");
+        Format.printMenuDivider("-");
         boolean noPotion = true;
         for (Item i : inv) {
             if (i instanceof Potion) {
-                System.out.printf("· %s [%d]\n", i.name, i.num);
+                System.out.printf(Format.INDENT + "· %s [%d]\n", i.name, i.num);
                 noPotion = false;
             }
         }
         if (noPotion) {
-            System.out.println("Keine Tränke in Besitz");
+            Format.printText("Keine Tränke in Besitz");
         }
-        WarlockQuest.printFooter();
+        Format.printMenuFooter();
     }
 
     public static boolean levelUp() {
@@ -354,36 +364,12 @@ public class Player {
         boolean alreadyMax = false;
 
         switch (level) {
-            case 1:
-                mpMax = 50;
-                spellpower = 10;
-                break;
-            case 2:
-                mpMax = 65;
-                mp = mpMax;
-                spellpower = 13;
-                break;
-            case 3:
-                mpMax = 80;
-                mp = mpMax;
-                spellpower = 16;
-                break;
-            case 4:
-                mpMax = 100;
-                mp = mpMax;
-                spellpower = 20;
-                break;
-            case 5:
-                mpMax = 125;
-                mp = mpMax;
-                spellpower = 25;
-                break;
-            default:
-                level = 5;
-                mpMax = 125;
-                spellpower = 25;
-                alreadyMax = true;
-                break;
+            case 1: mpMax = 50; spellpower = 10; break;
+            case 2: mpMax = 65; mp = mpMax; spellpower = 13; break;
+            case 3: mpMax = 80; mp = mpMax; spellpower = 16; break;
+            case 4: mpMax = 100; mp = mpMax; spellpower = 20; break;
+            case 5: mpMax = 125; mp = mpMax; spellpower = 25; break;
+            default: level = 5; mpMax = 125; spellpower = 25; alreadyMax = true; break;
         }
 
         for (Demon d : team) {
@@ -391,13 +377,11 @@ public class Player {
         }
 
         if (alreadyMax) {
-            System.out.println("Maleficarius kann nicht mehr stärker werden.");
+            Format.printText("Maleficarius kann nicht mehr stärker werden.");
         } else {
-            System.out.println("Maleficarius und seine Dämonen steigen auf Stufe " + level + " auf.");
+            Format.printText("Maleficarius und seine Dämonen steigen auf Stufe " + level + " auf.");
         }
-
         return !alreadyMax;
-
     }
 
     public static boolean applyMpCost(int mpCost) {
@@ -416,7 +400,8 @@ public class Player {
         for (Spell s : BuildItems.freeSpells)
             if (!spellbook.contains(s))
                 spellbook.add(s);
-        System.out.println("Und das mit Recht; denn alles was entsteht, \nIst wert, dass es zugrunde geht.");
+        Format.printText("Und das mit Recht; denn alles was entsteht,");
+        Format.printText("Ist wert, dass es zugrunde geht.");
     }
 
 }

@@ -29,10 +29,7 @@ public abstract class Spell {
             System.out.println("DEBUG: Zauber nicht gefunden.");
         } else {
             Player.spellbook.add(toLearn);
-            System.out.println("Du brichst das Siegel, rollst das Pergament auseinander und beginnst zu lesen.");
-            System.out.println("Du prägst dir die erforderlichen Gesten ein und übst sie, bis sie sitzen.");
-            System.out.println("Dann überträgst du die Formel auf eine neue Seite deines Zauberbuchs.");
-            System.out.println("Die Schriftrolle verbrennt unter deinen Fingern und du lernst den Zauber \"" + toLearn.name + "\".");
+            Format.printText("Du brichst das Siegel, rollst das Pergament auseinander und beginnst zu lesen. Du prägst dir die erforderlichen Gesten ein und übst sie, bis sie sitzen. Dann überträgst du die Formel auf eine neue Seite deines Zauberbuchs. Die Schriftrolle verbrennt unter deinen Fingern und du lernst den Zauber \"" + toLearn.name + "\".");
         }
         sortSpells();
     }
@@ -60,10 +57,7 @@ public abstract class Spell {
             } else {
                 Player.spellbook.add(toLearn);
                 Player.inv.remove(toUse);
-                System.out.println("Du brichst das Siegel, rollst das Pergament auseinander und beginnst zu lesen.");
-                System.out.println("Du prägst dir die erforderlichen Gesten ein und übst sie, bis sie sitzen.");
-                System.out.println("Dann überträgst du die Formel auf eine neue Seite deines Zauberbuchs.");
-                System.out.println("Die Schriftrolle verbrennt unter deinen Fingern und du lernst den Zauber \"" + toLearn.name + "\".");
+                Format.printText("Du brichst das Siegel, rollst das Pergament auseinander und beginnst zu lesen. Du prägst dir die erforderlichen Gesten ein und übst sie, bis sie sitzen. Dann überträgst du die Formel auf eine neue Seite deines Zauberbuchs. Die Schriftrolle verbrennt unter deinen Fingern und du lernst den Zauber \"" + toLearn.name + "\".");
             }
         }
         sortSpells();
@@ -125,11 +119,11 @@ class Bloodletting extends Spell{
         if (Player.mp > Player.mpMax) {
             Player.mp = Player.mpMax;
         }
-        System.out.println("Maleficarius opfert " + mpRestored + " HP seines Dämons und erzeugt daraus " + mpRestored + " MP.");
+        Format.printText("Maleficarius opfert " + mpRestored + " HP seines Dämons und erzeugt daraus " + mpRestored + " MP.");
         if (Battle.demon.ko) {
-            System.out.println(Battle.demon.name + " überlebt den Lebensentzug nicht.");
+            Format.printText(Battle.demon.name + " überlebt den Lebensentzug nicht.");
         } else {
-            System.out.println(Battle.demon.name + " ist wütend.");
+            Format.printText(Battle.demon.name + " ist wütend.");
         }
     }
 }
@@ -154,10 +148,10 @@ class Doom extends Spell {
         if (Player.applyMpCost(mpCost)) {
             target.doomed = true;
             target.counterDoom = dur;
-            System.out.printf("Maleficarius belegt %s mit dem Fluch \"%s\". \n", target.name, name);
+            System.out.printf(Format.INDENT + "Maleficarius belegt %s mit dem Fluch \"%s\". \n", target.name, name);
 
         } else {
-            System.out.println(noMana);
+            Format.printText(noMana);
         }
     }
 
@@ -165,15 +159,15 @@ class Doom extends Spell {
     public void tick(Enemy e) {
         if (e.counterDoom == dur) {
             e.counterDoom--;
-            System.out.printf("Der Fluch \"%s\" baut sich auf. \n", name);
+            System.out.printf(Format.INDENT + "Der Fluch \"%s\" baut sich auf. \n", name);
         } else {
-            System.out.printf("Der Fluch \"%s\" wirkt: ", name);
+            System.out.printf(Format.INDENT + "Der Fluch \"%s\" wirkt:\n", name);
             e.applyDmg(str * (dur - e.counterDoom));        // Tick 1: 0; Tick 2: 10; Tick 3: 20; Tick 4: 30
             e.counterDoom--;
             if (e.counterDoom <= 0) {
                 e.doomed = false;
                 if (!e.ko)
-                    System.out.printf("%s hat den Fluch \"%s\" überlebt. \n", e.name, name);
+                    System.out.printf(Format.INDENT + "%s hat den Fluch \"%s\" überlebt. \n", e.name, name);
             }
         }
     }
@@ -197,10 +191,10 @@ class IronMaiden extends Spell {
         if (Player.applyMpCost(mpCost)) {
             target.inIronMaiden = true;
             target.counterIronMaiden = dur;
-            System.out.printf("Maleficarius belegt %s mit dem Fluch \"%s\". \n", target.name, name);
+            System.out.printf(Format.INDENT + "Maleficarius belegt %s mit dem Fluch \"%s\". \n", target.name, name);
 
         } else {
-            System.out.println(noMana);
+            Format.printText(noMana);
         }
     }
 
@@ -210,7 +204,7 @@ class IronMaiden extends Spell {
         if (e.counterIronMaiden <= 0) {
             e.inIronMaiden = false;
             if (!e.ko)
-                System.out.printf("Der Fluch \"%s\" auf %s klingt ab. \n", name, e.name);
+                System.out.printf(Format.INDENT + "Der Fluch \"%s\" auf %s klingt ab. \n", name, e.name);
         }
     }
 }
@@ -236,9 +230,9 @@ class Lifeline extends Spell {
             target.lifelined = true;
             target.counterlifeline = dur;
 
-            System.out.printf("Maleficarius knüpft ein magisches Band zwischen %s und %s. \n", target.name, Battle.demon.name);
+            System.out.printf(Format.INDENT + "Maleficarius knüpft ein magisches Band zwischen %s und %s. \n", target.name, Battle.demon.name);
         } else {
-            System.out.println(noMana);
+            Format.printText(noMana);
         }
     }
 
@@ -256,11 +250,11 @@ class Lifeline extends Spell {
         }
         Battle.demon.applyHeal(hpRestored);
 
-        System.out.printf("Über die Lebenslinie fließen %d HP von %s zu %s. \n", hpRestored, e.name, Battle.demon.name);
+        System.out.printf(Format.INDENT + "Über die Lebenslinie fließen %d HP von %s zu %s. \n", hpRestored, e.name, Battle.demon.name);
         if (e.ko)
-            System.out.println(e.name + " verwelkt unter der Blutmagie, das Leben wurde vollständig entzogen.");
+            Format.printText(e.name + " verwelkt unter der Blutmagie, das Leben wurde vollständig entzogen.");
         if (!e.ko && !e.lifelined) {
-            System.out.println("Die Lebenslinie erlischt.");
+            Format.printText("Die Lebenslinie erlischt.");
         }
 
     }
@@ -288,9 +282,9 @@ class Soulreaper extends Spell {
 
         if (Player.applyMpCost(mpCost)) {
             target.soulGrabbed = true;
-            System.out.println("Ein ätherisches Band spannt sich zwischen Maleficarius' ausgestreckter Hand und " + target.name + ".");
+            Format.printText("Ein ätherisches Band spannt sich zwischen Maleficarius' ausgestreckter Hand und " + target.name + ".");
         } else {
-            System.out.println(noMana);
+            Format.printText(noMana);
         }
     }
 
@@ -300,7 +294,7 @@ class Soulreaper extends Spell {
         Player.mp += str;
         if (Player.mp > Player.mpMax)
             Player.mp = Player.mpMax;
-        System.out.printf("Maleficarius stiehlt die Seele von %s und fühlt sich um %d MP erfrischt.\n", e.name, str);
+        System.out.printf(Format.INDENT + "Maleficarius stiehlt die Seele von %s und fühlt sich um %d MP erfrischt.\n", e.name, str);
     }
 
 }
@@ -325,9 +319,9 @@ class ViciousSeed extends Spell {
         if (Player.applyMpCost(mpCost)) {
             target.carriesVSeed = true;
             target.counterVSeed = dur;
-            System.out.printf("Maleficarius pflanzt einen Keim des Übels in %s, der in %d Runden aufspringen wird. \n", target.name, dur);
+            System.out.printf(Format.INDENT + "Maleficarius pflanzt einen Keim des Übels in %s, der in %d Runden aufspringen wird. \n", target.name, dur);
         } else {
-            System.out.println(noMana);
+            Format.printText(noMana);
         }
     }
 
@@ -337,16 +331,16 @@ class ViciousSeed extends Spell {
         if (e.counterVSeed <= 0) {
             explode(e);
         } else
-            System.out.println("Die üble Saat in " + e.name + " keimt …");
+            Format.printText("Die üble Saat in " + e.name + " keimt …");
     }
 
     @Override
     public void explode(Enemy e) {
         e.carriesVSeed = false;
-        System.out.println("Der Keim des Übels in " + e.name + " platzt auf:");
+        Format.printText(Format.INDENT + "Der Keim des Übels in " + e.name + " platzt auf:");
         for (Enemy f : Player.room.encounter.enemyTeam) {
             if (!f.ko) {
-                System.out.print("\t");
+                System.out.print(Format.INDENT.repeat(2));
                 f.applyDmg(rnd.nextInt(Player.spellpower + 1) + str);
             }
         }

@@ -2,39 +2,25 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Story {
-
     static Scanner sc = new Scanner(System.in);
     static String input = "0";
 
     static Random rnd = new Random();
 
     static int refuseViolence = 0;
-    static String daimonDidNotUnderstand = "DAIMON: \"Was nuschelst du da in deinen Ziegenbart?\" \n";
+    static String daimonDidNotUnderstand = "Was nuschelst du da in deinen Ziegenbart?";
 
     public static void inputLine() {
+        System.out.print(Format.INDENT);
         System.out.print("> ");
         input = sc.nextLine().toLowerCase().trim();
-    }
-    public static void enterToContinue() {
-        System.out.println("(Weiter mit Eingabetaste …)");
-        System.out.print("> ");
-        try {
-            do {
-                System.in.read();
-                System.out.println();
-            } while(System.in.available() > 0);
-
-        }
-        catch(Exception e){
-            System.out.println("ERROR: " + e.getMessage());
-        }
     }
 }
 
 class Daimon extends Story {
     public static void speak() {
         if (Player.room.daimon != null)
-            System.out.printf("DAIMON: \"%s\"\n", Player.room.daimon);        // Daimon-Kommentar für diesen Raum
+            Format.printDaimon(Player.room.daimon);        // Daimon-Kommentar für diesen Raum
 
         // Methoden für bestimmte Räume
         if ((Player.room.id == -1) && (Player.room.reward != null))
@@ -46,210 +32,199 @@ class Daimon extends Story {
     }
     // region Daimon-Dialoge
     public static void intro() {
-        System.out.println(
-                """
-                        DAIMON: "Malefiz, alter Halunke, da hast du dir aber was eingebrockt!
-                        Kein Wunder, dass ein Griesgram wie du irgendwann im Kerker endet."
-                        
-                        Daimon, dein persönliches Teufelchen, erscheint in einer aufbrausenden Flamme,
-                        hockt sich betont lässig auf deine Schulter und spielt schelmisch mit seiner Schwanzspitze.
-                        """);
+        Format.printText("DAIMON: \"Malefiz, alter Halunke, da hast du dir aber was eingebrockt!");
+        Format.printText("Kein Wunder, dass ein Griesgram wie du irgendwann im Kerker endet.\"");
+        System.out.println();
+        Format.printText("Daimon, dein persönliches Teufelchen, erscheint in einer aufbrausenden Flamme, hockt sich betont lässig auf deine Schulter und spielt schelmisch mit seiner Schwanzspitze.");
+        System.out.println();
         do {
-            System.out.println(
-                    """
-                            Wähle eine Antwort:
-                            [1] Ich kann diesen Spitznamen nicht leiden.
-                            [2] Diese Zelle ist furchtbar.
-                            [3] Ich kann dich nicht ausstehen.
-                            [4] Ich hasse den König.
-                            [0] (Schweigen)"""
-            );
+            Format.printText("Wähle eine Antwort:");
+            Format.printText("[1] Ich kann diesen Spitznamen nicht leiden.");
+            Format.printText("[2] Diese Zelle ist furchtbar.");
+            Format.printText("[3] Ich kann dich nicht ausstehen.");
+            Format.printText("[4] Ich hasse den König.");
+            Format.printText("[0] (Schweigen)");
             inputLine();
             switch (input) {
                 case "1":
-                    System.out.println("DAIMON: \"Und ich kann meinen richtigen Namen nicht leiden. Hat dich aber auch nicht interessiert. \nIm Gegenteil, der Herr Liebwerk muss natürlich ein Riesending darum aufziehen, mit Beschwörungsformel und allem. \nTja.\"");
-                    enterToContinue();
+                    Format.printText("DAIMON: \"Und ich kann meinen richtigen Namen nicht leiden. Hat dich aber auch nicht interessiert. Im Gegenteil, der Herr Liebwerk muss natürlich ein Riesending darum aufziehen, mit Beschwörungsformel und allem.");
+                    Format.printText("Tja.\"");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "2":
-                    System.out.println("DAIMON: \"Dabei siehst du so aus, als hättest du lange bei deiner Mutter im Keller gewohnt.\"");
-                    enterToContinue();
+                    Format.printDaimon("Dabei siehst du so aus, als hättest du lange bei deiner Mutter im Keller gewohnt.");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "3":
-                    System.out.println("DAIMON: \"Du kannst ja nicht mal dich selbst ausstehen.\"");
-                    enterToContinue();
+                    Format.printDaimon("Ach, du kannst ja nicht mal dich selbst ausstehen.");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "4":
-                    System.out.println("DAIMON: \"Ach, er dich auch. Aber mich mag er bestimmt – schau, die Gitterstäbe \nstehen gerade so weit auseinander, dass du nicht durchpasst, ich aber schon.\"");
-                    enterToContinue();
+                    Format.printDaimon("Ach, er dich auch. Aber mich mag er bestimmt – schau, die Gitterstäbe stehen gerade so weit auseinander, dass du nicht durchpasst, ich aber schon.");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "0":
-                    System.out.println("Eine Weile sitzt ihr schweigend da.");
-                    enterToContinue();
-                    System.out.println("Irgendwann wird Daimon auf deine Umhängetasche aufmerksam.");
+                    Format.printText("Eine Weile sitzt ihr schweigend da.");
+                    WarlockQuest.enterToContinue();
+                    Format.printText("Irgendwann wird Daimon auf deine Umhängetasche aufmerksam.");
                     break;
                 default:
-                    System.out.println(daimonDidNotUnderstand);
+                    Format.printDaimon(daimonDidNotUnderstand); System.out.println();break;
             }
         } while (!input.equals("0"));
     }
     public static void intro2() {
-        System.out.println(
-                """
-                        DAIMON: "Ach schau, du hast ja noch deinen ganzen Kram dabei. Zauberbuch, Alchemiebeutel …
-                        Nimmt man dem bösen Hexenmeister sowas nicht weg, bevor man ihn in den Kerker wirft?
-                        """
-        );
+        Format.printText("DAIMON: \"Ach schau, du hast ja noch deinen ganzen Kram dabei. Zauberbuch, Alchemiebeutel …");
+        Format.printText("Nimmt man dem bösen Hexenmeister sowas nicht weg, bevor man ihn in den Kerker wirft?");
+        System.out.println();
         do {
-            System.out.println(
-                    """
-                            Wähle eine Antwort:
-                            [1] Sie haben die Seiten aus dem Zauberbuch gerissen.
-                            [2] Sie haben meine Trankzutaten gestohlen.
-                            [3] Sie haben den Codex infernalis verunstaltet!
-                            [4] Ich muss ganz von vorne anfangen.
-                            [0] (Schweigen)"""
-            );
+            Format.printText("Wähle eine Antwort:");
+            Format.printText("[1] Sie haben die Seiten aus dem Zauberbuch gerissen.");
+            Format.printText("[2] Sie haben meine Trankzutaten gestohlen.");
+            Format.printText("[3] Sie haben den Codex infernalis verunstaltet!");
+            Format.printText("[4] Ich muss ganz von vorne anfangen.");
+            Format.printText("[0] (Schweigen)");
             inputLine();
             switch (input) {
                 case "1":
-                    System.out.println("In gespielter Bestürzung wirft sich Daimon einen Handrücken vor die Stirn.");
-                    System.out.println("DAIMON: \"Oh nein! Dabei dienen die Runen in den Formeln doch als Fokus, um die Magick zu kanalisieren. \nSelbst wenn du die Arcana aus dem Gedächtnis wüsstest, ließen sie sich ohne das Zauberbuch nicht adäquat katalysieren!\"");
-                    enterToContinue();
-                    System.out.println("DAIMON: \"… so klingst du, Malibub. So klingst du.\"");
-                    enterToContinue();
+                    Format.printText("In gespielter Bestürzung wirft sich Daimon einen Handrücken vor die Stirn.");
+                    Format.printDaimon("Oh nein! Dabei dienen die Runen in den Formeln doch als Fokus, um die Magick zu kanalisieren. Selbst wenn du die Arcana aus dem Gedächtnis wüsstest, ließen sie sich ohne das Zauberbuch nicht adäquat katalysieren!");
+                    WarlockQuest.enterToContinue();
+                    Format.printDaimon("… so klingst du, Malibub. So klingst du.");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "2":
-                    System.out.println("DAIMON: \"Ugh, wer klaut denn Molchaugen und Spinnenbeine?! Wer, Mal, wer?");
-                    System.out.println("Also abgesehen von Leuten, die sich Getränke daraus mixen. Wie du.\"");
-                    enterToContinue();
+                    Format.printText("DAIMON: \"Ugh, wer klaut denn Molchaugen und Spinnenbeine?! Wer, Mal, wer?");
+                    Format.printText("Also abgesehen von Leuten, die sich Getränke daraus mixen. Wie du.\"");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "3":
-                    System.out.println("DAIMON: \"Und ausgerechnet meine Seite haben sie übersehen, so ein … Glück!");
-                    System.out.println("Du kannst also keine gefährlichen Dämonen herbeirufen und bist wehrlos wie ein Säugling.\"");
-                    enterToContinue();
-                    System.out.println("DAIMON: \"Sieh mich nicht so an, ich bin nicht SO ein Dämon!");
-                    System.out.println("Wenn du hier rauskommst und die Wachen dich erwischen, verarbeiten sie dich zu Hexerhack.\"");
-                    enterToContinue();
+                    Format.printText("DAIMON: \"Und ausgerechnet meine Seite haben sie übersehen, so ein … Glück!");
+                    Format.printText("Du kannst also keine gefährlichen Dämonen herbeirufen und bist wehrlos wie ein Säugling.\"");
+                    WarlockQuest.enterToContinue();
+                    Format.printText("DAIMON: \"Sieh mich nicht so an, ich bin nicht SO ein Dämon!");
+                    Format.printText("Wenn du hier rauskommst und die Wachen dich erwischen, verarbeiten sie dich zu Hexerhack.\"");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "4":
-                    System.out.println("DAIMON: \"Nicht gaaaanz von vorne, du hast doch mich, Maleficus! \nLass uns ein paar Flüche lernen, Tinkturen brauen und Dämonen versklaven! \nUnd dann stürzen wir den König und unterwerfen das Reich!\"");
-                    enterToContinue();
-                    System.out.println("DAIMON: \"Also … gleich sobald du hier raus bist.\"");
-                    enterToContinue();
+                    Format.printDaimon("Nicht gaaaanz von vorne, du hast doch mich, Maleficus! Lass uns ein paar Flüche lernen, Tinkturen brauen und Dämonen versklaven! Und dann stürzen wir den König und unterwerfen das Reich!");
+                    WarlockQuest.enterToContinue();
+                    Format.printDaimon("Also … gleich sobald du hier raus bist.");
+                    WarlockQuest.enterToContinue();
                     break;
                 case "0":
-                    System.out.println("Wieder sitzt ihr schweigend da. Wie kommst du nun aus dieser Zelle heraus? \n");
+                    Format.printText("Wieder sitzt ihr schweigend da. Wie kommst du nun aus dieser Zelle heraus?");
+                    System.out.println();
                     break;
                 default:
-                    System.out.println(daimonDidNotUnderstand);
+                    Format.printDaimon(daimonDidNotUnderstand); System.out.println();break;
             }
         } while (!input.equals("0"));
 
     }
     public static void getKey000() {
         System.out.println();
-        System.out.println(
-                """
-                        Maleficarius liegt etwas auf der Zunge:
-                        [1] Sei einfach still.
-                        [2] Was … bist du eigentlich?
-                        [3] Kannst du dich durch die Gitterstäbe zwängen?
-                        [4] Kannst du den Wärter mit Dämonenmagie in Brand stecken?
-                        [0] (Lieber schweigen)"""
-        );
+        Format.printText("Maleficarius liegt etwas auf der Zunge:");
+        Format.printText("[1] Sei einfach still.");
+        Format.printText("[2] Was … bist du eigentlich?");
+        Format.printText("[3] Kannst du dich durch die Gitterstäbe zwängen?");
+        Format.printText("[4] Kannst du den Wärter mit Dämonenmagie in Brand stecken?");
+        Format.printText("[0] (Lieber schweigen)");
         inputLine();
         switch (input) {
-            case "1": System.out.println("DAIMON: \"Na klar, Chef!\""); break;
-            case "2": System.out.println("DAIMON: \"Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.\""); break;
+            case "1": Format.printText("DAIMON: \"Na klar, Chef!\""); break;
+            case "2": Format.printText("DAIMON: \"Ein Teil von jener Kraft, die stets das Böse will und stets das Gute schafft.\""); break;
             case "3":
-                System.out.println("DAIMON: \"Ach, auf einmal hast du's eilig und willst meine Hilfe, was? \nNa gut, bin ja nicht so ein Sauertopf wie du …\" \n\nDaimon schlüpft durch die Gitterstäbe und fingert den Schlüssel aus dem Gürtelring \ndes Wärters, der dies mit verschlafenem Grunzen quittiert. Dann kehrt das Teufelchen \nzu dir zurück, dreht noch einmal um, verknotet dem Wärter die Schnürsenkel, \nhuscht zurück in die Zelle und hält dir den Zellenschlüssel unter die Nase. \nDAIMON: \"Da, nimm!\"");
+                Format.printText("DAIMON: \"Ach, auf einmal hast du's eilig und willst meine Hilfe, was?");
+                Format.printText("Na gut, bin ja nicht so ein Sauertopf wie du …\"");
+                System.out.println();
+                Format.printText("Daimon schlüpft durch die Gitterstäbe und fingert den Schlüssel aus dem Gürtelring des Wärters, der dies mit verschlafenem Grunzen quittiert. Dann kehrt das Teufelchen \nzu dir zurück, dreht noch einmal um, verknotet dem Wärter die Schnürsenkel, huscht zurück in die Zelle und hält dir den Zellenschlüssel unter die Nase.");
+                System.out.println();
+                Format.printText("DAIMON: \"Da, nimm!\"");
                 BuildCastle.jail000.loot.add(BuildCastle.jail000.reward);
                 Player.room.reward = null;
                 break;
             case "4": refuseViolence(); break;
             case "0": break;
-            default: System.out.println(daimonDidNotUnderstand);
+            default: Format.printDaimon(daimonDidNotUnderstand); System.out.println(); break;
         }
     }
     public static void refuseViolence() {
         if (refuseViolence == 0) {
             refuseViolence++;
-            System.out.println("DAIMON: \"Ich bin nicht SO ein Dämon!\"");
+            Format.printDaimon("Ich bin nicht SO ein Dämon!");
         } else {
             refuseViolence++;
+            System.out.print(Format.INDENT);
             System.out.printf("DAIMON: \"Ich sag's dir jetzt zum %d. Mal: Ich bin nicht SO ein Dämon!\" \n", refuseViolence);
         }
     }
     public static void solved000Comment() {
-        System.out.println("DAIMON: \"Und jetzt lächle und sag brav danke.\"");
-        System.out.println(
-                "Wähle eine Antwort: \n" +
-                        "[1] … \n" +
-                        "[2] … danke. "
-        );
+        Format.printText("DAIMON: \"Und jetzt lächle und sag brav danke.\"");
+        System.out.println();
+        Format.printText("Wähle eine Antwort:");
+        Format.printText("[1] …");
+        Format.printText("[2] … danke.");
         inputLine();
         switch (input) {
-            case "1": System.out.println("DAIMON: \"Meh, was hab ich erwartet.\""); break;
-            case "2": System.out.println("DAIMON: \"Na, das hat doch gar nicht weh getan!\""); break;
-            default:
-                System.out.println(daimonDidNotUnderstand);
+            case "1": Format.printText("DAIMON: \"Meh, was hab ich erwartet.\""); break;
+            case "2": Format.printText("DAIMON: \"Na, das hat doch gar nicht weh getan!\""); break;
+            default: Format.printDaimon(daimonDidNotUnderstand); System.out.println(); break;
         }
         System.out.println();
-        System.out.println("Maleficarius kann aus der Zelle heraustreten und sich im Kerker frei bewegen. \nDer Hexer sieht sich noch einmal um:");
-        enterToContinue();
+        Format.printText("Maleficarius kann aus der Zelle heraustreten und sich im Kerker frei bewegen.");
+        Format.printText("Der Hexer sieht sich noch einmal um:");
+        WarlockQuest.enterToContinue();
     }
     public static void brainstorm012() {
         System.out.println();
-        System.out.println(
-                """
-                        Maleficarius liegt etwas auf der Zunge:
-                        [1]\t Sei einfach still.
-                        [2]\t Was … bist du eigentlich?
-                        [3]\t Kannst du die Wachen mit deinen Dämonenklauen ist Stücke reißen?
-                        [0]\t (Lieber schweigen)""");
+        Format.printText("Maleficarius liegt etwas auf der Zunge:");
+        Format.printText("[1] Sei einfach still.");
+        Format.printText("[2] Was … bist du eigentlich?");
+        Format.printText("[3] Kannst du die Wachen mit deinen Dämonenklauen ist Stücke reißen?");
+        Format.printText("[0] (Lieber schweigen)");
         inputLine();
         switch (input) {
             case "1":
-                System.out.println("DAIMON: \"Na klar, Chef!\"");
+                Format.printText("DAIMON: \"Na klar, Chef!\"");
                 break;
             case "2":
-                System.out.println("DAIMON: \"Ach Malefex, frag ich dich etwa, warum sie dich in den Kerker geworfen haben?\"");
+                Format.printText("DAIMON: \"Ach Malefex, frag ich dich etwa, warum sie dich in den Kerker geworfen haben?\"");
                 break;
             case "3":
                 refuseViolence();
                 break;
             case "0":
                 break;
-            default:
-                System.out.println(daimonDidNotUnderstand);
+            default: Format.printDaimon(daimonDidNotUnderstand); System.out.println(); break;
         }
     }
     public static void forAlfred010() {
-        System.out.println("Daimon spuckt auf Aufseher Ottos Leiche.\nDAIMON: \"Das war für Alfred!");
-        System.out.println("""
-            Wähle eine Antwort:
-            [1] … Alfred haben wir vorhin vermutlich selbst umgebracht.
-            [2] Der Mann hatte recht, Essiggurken und Käsebrot gehören zusammen.
-            [0] (Schweigen)
-            """);
+        Format.printText("Daimon spuckt auf Aufseher Ottos Leiche.");
+        Format.printText("DAIMON: \"Das war für Alfred!\"");
+        System.out.println();
+        Format.printText("Wähle eine Antwort:");
+        Format.printText("[1] … Alfred haben wir vorhin vermutlich selbst umgebracht.");
+        Format.printText("[2] Der Mann hatte recht, Essiggurken und Käsebrot gehören zusammen.");
+        Format.printText("[0] (Schweigen)");
         inputLine();
         switch (input) {
-            case "1": System.out.println("DAIMON: \"Er hätte es sicher so gewollt, dass wir den Aufseher auch umlegen!\""); break;
+            case "1": Format.printText("DAIMON: \"Er hätte es sicher so gewollt, dass wir den Aufseher auch umlegen!\""); break;
             case "2":
-                System.out.println("DAIMON: \"Ja ja, wie Leberwurst und Butter.\"\n");
-                System.out.println("""
-                Wähle eine Antwort:
-                [1] Du bist wahrhaftig eine Kreatur aus der Hölle.
-                [2] Genau.""");
+                Format.printText("DAIMON: \"Ja ja, wie Leberwurst und Butter.\"");
+                System.out.println();
+                Format.printText("Wähle eine Antwort:");
+                Format.printText("[1] Du bist wahrhaftig eine Kreatur aus der Hölle.");
+                Format.printText("[2] Genau.");
                 inputLine();
                 switch (input) {
-                    case "1": System.out.println("DAIMON: \"Und doch ist Leberwurst mit Butter eine irdische Erfindung. Die Teufel sind schon hier.\""); break;
-                    case "2": System.out.println("DAIMON: \"Das war Sarkasmus, du Monstrum.\""); break;
-                    default: System.out.println(daimonDidNotUnderstand); break;
+                    case "1": Format.printText("DAIMON: \"Und doch ist Leberwurst mit Butter eine irdische Erfindung. Die Teufel sind schon hier.\""); break;
+                    case "2": Format.printText("DAIMON: \"Das war Sarkasmus, du Monstrum.\""); break;
+                    default: Format.printDaimon(daimonDidNotUnderstand); System.out.println(); break;
                 }
                 break;
-            case "0": System.out.println("DAIMON: \"Aber nett von dir, dass du ihm das Käsebrot WIRKLICH gemacht hast, obwohl das Ganze eh nur ein Trick war.\""); break;
-            default: System.out.println(daimonDidNotUnderstand); break;
+            case "0": Format.printText("DAIMON: \"Aber nett von dir, dass du ihm das Käsebrot WIRKLICH gemacht hast, obwohl das Ganze eh nur ein Trick war.\""); break;
+            default: Format.printDaimon(daimonDidNotUnderstand); System.out.println(); break;
         }
     }
     // endregion
@@ -258,9 +233,10 @@ class Daimon extends Story {
 class Descriptions extends Story {
     //region Items mit langen Beschreibungen
     static String daimonDesc = """
-            Dieses Teufelchen hat Maleficarius vor einer Weile an sich gebunden, nun
-            nimmt es vornehmlich auf seiner Schulter Platz und erteilt unerbetene Ratschläge.
-            Der Pakt zwingt Daimon, den Hexer zu unterstützen. Nichts zwingt ihn, angenehm zu sein.
+            Dieses Teufelchen hat Maleficarius vor einer Weile an sich gebunden,
+            nun nimmt es vornehmlich auf seiner Schulter Platz und erteilt unerbetene Ratschläge.
+            Der Pakt zwingt Daimon, den Hexer zu unterstützen. 
+            Nichts zwingt Daimon, angenehm zu sein.
             … Ob es so eine gute Idee war, diesen Plagegeist zu beschwören?""";
 
     static String malDesc = """
@@ -269,8 +245,7 @@ class Descriptions extends Story {
             Büchern und Utensilien. Seine schmalen Lippen werden von einem Ziegenbart eingerahmt.
             Maleficarius hält sich überwiegend in Kellern auf; nicht einmal dort lacht er.""";
 
-    static String bookBlackArtsDesc =
-            """
+    static String bookBlackArtsDesc = """
             Das Standardwerk über Hexerei, Alchemie und Dämonologie, verfasst von Meister Maleficarius Liebwerk:
             […] Zauber werden mittels Schriftrollen im Zauberbuch festgehalten und können dann bis zur geistigen Erschöpfung gewirkt werden.
             […] Tränke werden aus gleichfarbigen Ingredienzien gebraut und entfalten unvergleichliche Wirkungen, selbst bei Dämonen.
@@ -282,85 +257,75 @@ class Dialogue extends Story {
     public static void speak() {
         switch (Player.room.id) {
             case -1: dialogue000(); break;
-            case 1: dialogue001(); break;
             case 20: dialogue020(); break;
-            default: System.out.println("Niemand da."); break;
+            default: Format.printText("Niemand da."); break;
             }
     }
     // region NPC-Dialoge
 
     public static void dialogue000() {
-        System.out.println("DAIMON: \"Den solltest du lieber schlafen lassen.\"");
-    }
-
-    public static void dialogue001() {
-        System.out.println("DAIMON: \"Den solltest du lieber schlafen lassen.\"");
+        Format.printText("DAIMON: \"Den solltest du lieber schlafen lassen.\"");
     }
 
     public static void dialogue020() {
         if (!Player.inv.contains(BuildItems.cheeseBread) && !Player.inv.contains(BuildItems.sandwich)) {
-            System.out.println("STIMME HINTER DER TÜR: \"Alfred? ALFRED! Schleichst du da draußen herum?");
-            System.out.println(
-                    """
-                            Wähle eine Antwort:
-                            [1] Nein.
-                            [2] … ja?
-                            [0] (Lieber schweigen)"""
-            );
+            Format.printText("STIMME HINTER DER TÜR: \"Alfred? ALFRED! Schleichst du da draußen herum?");
+            System.out.println();
+            Format.printText("Wähle eine Antwort:");
+            Format.printText("[1] Nein.");
+            Format.printText("[2] … ja?");
+            Format.printText("[0] (Lieber schweigen)");
             inputLine();
             switch (input) {
-                case "1": System.out.println("STIMME HINTER DER TÜR: \"Alfred, du Witzbold. Bring mir lieber mein abendliches Käsebrot. \nUnd zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
-                case "2": System.out.println("STIMME HINTER DER TÜR: \"Was Alfred, bist du dir nicht mal deiner eigenen Identität sicher? \nSei nicht so ein Waschlappen und bring mir mein abendliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
-                case "0": System.out.println("STIMME HINTER DER TÜR: \"Alfred? Aaaaalfred!\""); System.out.println("Du entfernst dich."); break;
-                default: System.out.println("STIMME HINTER DER TÜR: \"Alfred, mit dem Herumgedruckse wird das noch länger nichts mit der Beförderung. \nSei nicht so ein Waschlappen und bring mir mein abendliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
+                case "1": Format.printText("STIMME HINTER DER TÜR: \"Alfred, du Witzbold. Bring mir lieber mein abendliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
+                case "2": Format.printText("STIMME HINTER DER TÜR: \"Was Alfred, bist du dir nicht mal deiner eigenen Identität sicher? Sei nicht so ein Waschlappen und bring mir mein abendliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
+                case "0": Format.printText("STIMME HINTER DER TÜR: \"Alfred? Aaaaalfred!\""); Format.printText("Du entfernst dich."); break;
+                default: Format.printText("STIMME HINTER DER TÜR: \"Alfred, mit dem Herumgedruckse wird das noch länger nichts mit der Beförderung. Sei nicht so ein Waschlappen und bring mir mein abendliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
             }
         }
         else if (Player.inv.contains(BuildItems.cheeseBread)) {
-            System.out.println("STIMME HINTER DER TÜR: \"Alfred? Hast du endlich mein Käsebrot? Hast du's auch richtig gemacht?");
-            System.out.println(
-                    """
-                            Wähle eine Antwort:
-                            [1] Nein.
-                            [2] Einmal Käsebrot. Mit Käse. Und Brot. Was könnte man da falsch machen?
-                            [0] (Lieber schweigen)"""
-            );
+            Format.printText("STIMME HINTER DER TÜR: \"Alfred? Hast du endlich mein Käsebrot? Hast du's auch richtig gemacht?");
+            System.out.println();
+            Format.printText("Wähle eine Antwort:");
+            Format.printText("[1] Nein.");
+            Format.printText("[2] Einmal Käsebrot. Mit Käse. Und Brot. Was könnte man da falsch machen?");
+            Format.printText("[0] (Lieber schweigen)");
             inputLine();
             switch (input) {
-                case "1": System.out.println("STIMME HINTER DER TÜR: \"Dann mach mal hinne, Alfred!"); break;
-                case "2": System.out.println("STIMME HINTER DER TÜR: \"Man könnte zum Beispiel die Essiggurke vergessen, Alfred. \nMan könnte sie sogar STÄNDIG vergessen, wie du, Alfred. \nDeshalb schiebst du nach sechs Monaten auch immer noch Wachdienst. \nUnd selbst den kriegst du nur, weil die Gefängniszellen von alleine zu bleiben, Alfred. \nUnd jetzt leg verdammt noch mal Essiggurke aufs Käsebrot!\""); System.out.println("\nDAIMON: \"Uff, der ist ja fast so ein schlechter Chef wie du, Mal.\""); break;
-                case "0": System.out.println("STIMME HINTER DER TÜR: \"Alfred? Aaaaalfred!\""); System.out.println("Du entfernst dich."); break;
-                default: System.out.println("STIMME HINTER DER TÜR: \"Alfred, mit dem Herumgedruckse wird das noch länger nichts mit der Beförderung. \nSei nicht so ein Waschlappen und bring mir mein mittägliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
+                case "1": Format.printText("STIMME HINTER DER TÜR: \"Dann mach mal hinne, Alfred!"); break;
+                case "2": Format.printText("STIMME HINTER DER TÜR: \"Man könnte zum Beispiel die Essiggurke vergessen, Alfred. \nMan könnte sie sogar STÄNDIG vergessen, wie du, Alfred. \nDeshalb schiebst du nach sechs Monaten auch immer noch Wachdienst. \nUnd selbst den kriegst du nur, weil die Gefängniszellen von alleine zu bleiben, Alfred. \nUnd jetzt leg verdammt noch mal Essiggurke aufs Käsebrot!\"");
+                    System.out.println(); Format.printDaimon("Uff, der ist ja fast so ein schlechter Chef wie du, Mal."); break;
+                case "0": Format.printText("STIMME HINTER DER TÜR: \"Alfred? Aaaaalfred!\""); Format.printText("Du entfernst dich."); break;
+                default: Format.printText("STIMME HINTER DER TÜR: \"Alfred, mit dem Herumgedruckse wird das noch länger nichts mit der Beförderung. \nSei nicht so ein Waschlappen und bring mir mein mittägliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
             }
         }
 
         else if (Player.inv.contains(BuildItems.sandwich)) {
-            System.out.println("STIMME HINTER DER TÜR: \"Alfred? Hast du endlich mein Käsebrot? Hast du's auch richtig gemacht?");
-            System.out.println(
-                    """
-                            Wähle eine Antwort:
-                            [1] Nein.
-                            [2] Einmal Käsebrot mit Essiggurke für den Chef.
-                            [0] (Lieber schweigen)"""
-            );
+            Format.printText("STIMME HINTER DER TÜR: \"Alfred? Hast du endlich mein Käsebrot? Hast du's auch richtig gemacht?");
+            System.out.println();
+            Format.printText("Wähle eine Antwort:");
+            Format.printText("[1] Nein.");
+            Format.printText("[2] Einmal Käsebrot mit Essiggurke für den Chef.");
+            Format.printText("[0] (Lieber schweigen)");
             inputLine();
             switch (input) {
                 case "1":
-                    System.out.println("STIMME HINTER DER TÜR: \"Dann mach mal hinne, Alfred!");
+                    Format.printText("STIMME HINTER DER TÜR: \"Dann mach mal hinne, Alfred!");
                     break;
                 case "2":
                     BuildCastle.bath020.south = true;
                     BuildCastle.bath020.daimon = BuildCastle.bath020.daimonSolved;
                     BuildCastle.bath020.descDoors = BuildCastle.bath020.descDoorsB;
                     Item.consume(BuildItems.sandwich);
-                    System.out.println("STIMME HINTER DER TÜR: \"Wurde auch Zeit.\"");
-                    System.out.println("Mit einem Klacken wird die Tür entriegelt, öffnet sich einen Spalt, eine Hand kommt hervor, greift sich das Käsebrot und zieht sich hinter die Tür zurück. \nDie Tür schließt sich wieder, doch das Schloss klickt nicht erneut.");
+                    Format.printText("STIMME HINTER DER TÜR: \"Wurde auch Zeit.\"");
+                    Format.printText("Mit einem Klacken wird die Tür entriegelt, öffnet sich einen Spalt, eine Hand kommt hervor, greift sich das Käsebrot und zieht sich hinter die Tür zurück. Die Tür schließt sich wieder, doch das Schloss klickt nicht erneut.");
                     break;
                 case "0":
-                    System.out.println("STIMME HINTER DER TÜR: \"Alfred? Aaaaalfred!\"");
-                    System.out.println("Du entfernst dich.");
+                    Format.printText("STIMME HINTER DER TÜR: \"Alfred? Aaaaalfred!\"");
+                    Format.printText("Du entfernst dich.");
                     break;
                 default:
-                    System.out.println("STIMME HINTER DER TÜR: \"Alfred, mit dem Herumgedruckse wird das noch länger nichts mit der Beförderung. \nSei nicht so ein Waschlappen und bring mir mein mittägliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\"");
+                    Format.printText("STIMME HINTER DER TÜR: \"Alfred, mit dem Herumgedruckse wird das noch länger nichts mit der Beförderung. Sei nicht so ein Waschlappen und bring mir mein mittägliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\"");
                     break;
             }
         }
@@ -373,32 +338,28 @@ class Dialogue extends Story {
 class Intro extends Story {
     // region Intro-Methoden
     public static void intro() {
-        System.out.println(
-                """
-                        Dieses Mal ist der König zu weit gegangen!
-                        Du, Maleficarius Liebwerk, der größte Hexenmeister, Alchemist und Dämonologe im Diesseits,
-                        sollst "ethisch nicht mehr tragbar" sein?! Lächerlich! Wo stünde dieses kümmerliche Reich
-                        schon ohne deine Forschung? "Aber Meister Liebwerk, Ihr lÄsTeRt DeR ScHöPfUnG GoTtEs!". Pahh!
-                        
-                        Und dann haben sie dich in den Kerker geworfen. Bauerntrampel ohne Ambition oder Vorstellungskraft! 
-                        Es wird Zeit, den König über kleiner Flamme zu rösten!
-                        
-                        Dein Kopf brodelt vor Wut. Erst einmal solltest du wieder zu klaren Gedanken kommen.
-                        """
-        );
-        enterToContinue();
+        Format.printText("Dieses Mal ist der König zu weit gegangen!");
+        Format.printText("Du, Maleficarius Liebwerk, der größte Hexenmeister, Alchemist und Dämonologe im Diesseits, sollst \"ethisch nicht mehr tragbar\" sein?! Lächerlich! Wo stünde dieses kümmerliche Reich schon ohne deine Forschung?");
+        Format.printText("\"Aber Meister Liebwerk, Ihr lÄsTeRt DeR ScHöPfUnG GoTtEs!\". Pahh!");
+        System.out.println();
+        Format.printText("Und dann haben sie dich in den Kerker geworfen. Bauerntrampel ohne Ambition oder Vorstellungskraft! Es wird Zeit, den König über kleiner Flamme zu rösten!");
+        System.out.println();
+        Format.printText("Dein Kopf brodelt vor Wut. Erst einmal solltest du wieder zu klaren Gedanken kommen.");
+        WarlockQuest.enterToContinue();
     }
     public static void needHelp() {
-        System.out.println("Du hast dich etwas beruhigt. Also, wie ging das Ganze hier noch gleich?");
-        System.out.println("Anleitung anzeigen? (j/n)");
+        Format.printText("Du hast dich etwas beruhigt. Also, wie ging das Ganze hier noch gleich?");
+        Format.printText("Anleitung anzeigen? (j/n)");
+        System.out.print(Format.INDENT);
         System.out.print("> ");
 
         input = sc.nextLine().toLowerCase().trim();
         if (input.contains("j")){
             Tutorials.help();
-            enterToContinue();
+            WarlockQuest.enterToContinue();
         }
-        System.out.println("Du siehst dich noch einmal um: ");
+        Format.printText("Du siehst dich noch einmal um:");
+        System.out.println();
     }
     // endregion
 }
@@ -448,16 +409,16 @@ class Riddles extends Story {
 
     public static void showName() {
         String answer = "Dieser Dämon heißt: ";
-        System.out.println("Wie nennt man den Dämon, dessen wahren Namen du suchst?");
+        Format.printText("Wie nennt man den Dämon, dessen wahren Namen du suchst?");
         inputLine();
         if (input.contains("gehörnt"))
-            System.out.println(answer + trueNameDem01);
+            Format.printText(answer + trueNameDem01);
         else if (input.contains("entflammt"))
-            System.out.println(answer + trueNameDem02);
+            Format.printText(answer + trueNameDem02);
         else if (input.contains("abgründig"))
-            System.out.println(answer + trueNameDem03);
+            Format.printText(answer + trueNameDem03);
         else
-            System.out.println("Ein solcher Dämon wandelt nicht auf Erden.");
+            Format.printText("Ein solcher Dämon wandelt nicht auf Erden.");
     }
 
     // endregion
@@ -497,31 +458,31 @@ class Riddles extends Story {
 
     public static boolean riddle(int num){
         boolean solved = false;
-        System.out.println(riddleTexts[num-1]);
+        Format.printText(riddleTexts[num-1]);
         inputLine();
         if (input.toLowerCase().contains(riddleSolvs[num-1].toLowerCase())) {
-            System.out.println(riddleConfs[num-1]);
+            Format.printText(riddleConfs[num-1]);
             solved = true;
         } else {
             int numWrong = rnd.nextInt(riddleWrongs.length);
-            System.out.println(riddleWrongs[numWrong]);
+            Format.printText(riddleWrongs[numWrong]);
         }
         return solved;
     }
 
     public static void nextRiddle(){
         if (riddleCounter < riddleTexts.length) {
-            System.out.println(riddleTexts[riddleCounter]);
+            Format.printText(riddleTexts[riddleCounter]);
             inputLine();
             if (input.toLowerCase().contains(riddleSolvs[riddleCounter].toLowerCase())) {
-                System.out.println(riddleConfs[riddleCounter]);
+                Format.printText(riddleConfs[riddleCounter]);
                 riddleCounter++;
             } else {
                 int numWrong = rnd.nextInt(riddleWrongs.length);
-                System.out.println(riddleWrongs[numWrong]);
+                Format.printText(riddleWrongs[numWrong]);
             }
         }  else {
-            System.out.println("Du hast schon alle Rätsel gelöst!");
+            Format.printText("Du hast schon alle Rätsel gelöst!");
         }
     }
 
@@ -530,17 +491,17 @@ class Riddles extends Story {
         System.out.println("Wie lautet das Rätsel?");
         inputLine();
         if (input.contains(riddleText01.toLowerCase()))
-            System.out.println(answer + riddleSolv01);
+            Format.printText(answer + riddleSolv01);
         else if (input.contains(riddleText02.toLowerCase()))
-            System.out.println(answer + riddleSolv02);
+            Format.printText(answer + riddleSolv02);
         else if (input.contains(riddleText03.toLowerCase()))
-            System.out.println(answer + riddleSolv03);
+            Format.printText(answer + riddleSolv03);
         else if (input.contains(riddleText04.toLowerCase()))
-            System.out.println(answer + riddleSolv04);
+            Format.printText(answer + riddleSolv04);
         else if (input.contains(riddleText05.toLowerCase()))
-            System.out.println(answer + riddleSolv05);
+            Format.printText(answer + riddleSolv05);
         else
-            System.out.println("Keine Ahnung!");
+            Format.printText("Keine Ahnung!");
     }
 
     // endregion
@@ -549,99 +510,98 @@ class Riddles extends Story {
 class Tutorials extends Story {
 
     public static void printRow(String cell1, String cell2, String cell3) {
-        System.out.printf("%-19s| %-17s| %-80s\n", cell1, cell2, cell3);
+        System.out.print(Format.INDENT);
+        System.out.printf("%-19s| %-17s| %-47s\n", cell1, cell2, cell3);
     }
 
     // region Tutorial-Methoden
     public static void help() {
-        WarlockQuest.printFullHeader("Befehle");
-        System.out.println("Immer, wenn \"\033[1m+++ Zeit zu handeln! +++\033[0m\" angezeigt wird, können folgende Befehle genutzt werden:\n");
-        printRow("Handlung", "Eingabe", "Effekt");
-        WarlockQuest.printFullDivider("-");
-        printRow("Daimon fragen", "(D)aimon", "Bittet das Teufelchen auf deiner Schulter um Hilfe.");
+        System.out.println();
+        Format.printLineHeader("Befehle");
+        Format.printText("Wenn \"\033[1m+++ Zeit zu handeln! +++\033[0m\" angezeigt wird, nutze diese Befehle:");
+        System.out.println();
+        printRow("HANDLUNG", "EINGABE", "EFFEKT");
+        Format.printLineDivider("-");
+        printRow("Daimon fragen", "(D)aimon", "Fragt das Teufelchen auf deiner Schulter um Rat.");
         printRow("", "", "");
         printRow("Person ansprechen", "(A)nsprechen", "Beginnt ein Gespräch, wenn jemand anwesend ist.");
         printRow("", "", "");
-        printRow("Status anzeigen", "(S)tatus", "Zeigt den Stand von Lebenspunkten (HP) und Mana (MP) an.");
-        printRow("Zauberbuch", "(Z)auber", "Listet die von dir gelernten Zauber auf, nutze sie im Kampf.");
-        printRow("Codex infernalis", "(C)odex", "Öffnet das Nachschlagewerk zu den dir dienenden Dämonen.");
+        printRow("Status anzeigen", "(S)tatus", "Zeigt Stand von Lebenspunkten (HP) und Mana (MP).");
+        printRow("Zauberbuch", "(Z)auber", "Listet die erlernten Zauber auf.");
+        printRow("Codex infernalis", "(C)odex", "Öffnet das Nachschlagewerk zu deinen Dämonen.");
         printRow("Inventar zeigen", "(I)tems", "Zeigt an, welche Gegenstände du besitzt.");
         printRow("", "", "");
         printRow("Nimm Item", "N.[Item]", "Legt einen erreichbaren Gegenstand ins Inventar,");
         printRow("", "", "z. B. \"n.Zellenschlüssel\".");
         printRow("", "", "");
-        printRow("Betrachte Item", "B.[Item]", "Zeigt eine genauere (B)eschreibung zu Gegenständen im Inventar");
-        printRow("", "", "oder Objekten im aktuellen Raum an.");
+        printRow("Betrachte Item", "B.[Item]", "Zeigt eine (B)eschreibung zu Gegenständen im");
+        printRow("", "", "Inventar oder Objekten im aktuellen Raum an.");
         printRow("", "", "");
-        printRow("Verwende Item", "V.[Item]", "Verwendet einen Gegenstand im Inventar oder im aktuellen Raum:");
-        printRow("", "", "· Schriftrollen und Formeln, um sie zu lesen");
-        printRow("", "", "· Taschen und Behälter, um die Inhalte hervorzuholen");
-        printRow("", "", "· Schlüssel und sonstige Items, um sie im Raum anzuwenden");
-        printRow("", "", "z. B. \"v.Zellenschlüssel\", \"v.Schriftrollenbehälter\"");
+        printRow("Verwende Item", "V.[Item]", "Verwendet einen Gegenstand, der sich");
+        printRow("", "", "im Inventar oder im aktuellen Raum befindet:");
+        printRow("", "", "· Schriftrollen/Formeln, um sie zu lesen");
+        printRow("", "", "· Taschen/Behälter, um Inhalt hervorzuholen");
+        printRow("", "", "· Schlüssel/Sonstiges, um es im Raum anzuwenden");
         printRow("", "", "");
-        printRow("Kombiniere Items", "K.[Item].[Item]", "Kombiniert zwei Items aus dem Inventar miteinander,");
-        printRow("(und braue Tränke)", "", "z. B. \"k.Papier.Stift\" -> Maleficarius erhält eine Zeichnung.");
-        printRow("", "", "Braue Tränke, indem du Zutaten gleicher Farbe kombinierst. ");
+        printRow("Kombiniere Items", "K.[Item].[Item]", "Kombiniert zwei Items aus dem Inventar,");
+        printRow("(und braue Tränke)", "", "z. B. \"k.Papier.Stift\" -> erhalte Zeichnung.");
+        printRow("", "", "Braue Tränke aus Zutaten gleicher Farbe. ");
         printRow("", "", "");
-        printRow("Gehe in Richtung", "G.[Richtung]", "Versucht, den aktuellen Ort in gewählter Richtung zu verlassen;");
-        printRow("(Raum wechseln)", "", "Nord (N), Ost (O), Süd (S), West (W), hoch (h), runter (r),");
+        printRow("Gehe in Richtung", "G.[Richtung]", "Verlässt den Raum in gewählter Richtung,");
+        printRow("(Raum wechseln)", "", "(N)ord, (O)st, (S)üd, (W)est, (h)och, (r)unter,");
         printRow("", "", "z. B. \"G.Norden\" oder einfach \"g.n\".");
         printRow("", "", "");
-        printRow("Raum ansehen", "(R)aum", "Zeigt erneut Namen und Beschreibung des aktuellen Raums an.");
+        printRow("Raum ansehen", "(R)aum", "Beschreibt den aktuellen Raum erneut.");
         printRow("", "", "");
         printRow("Spielanleitung", "(H)ilfe", "Ruft diese Anleitung auf.");
         printRow("Kampftutorial", "Kampf", "Ruft die Anleitung zum Kampfsystem auf.");
         printRow("Rätselhilfe", "Tipp", "Erhalte einen Hinweis zu Beschwörungsformeln.");
         printRow("", "", "");
-        printRow("Mitwirkende", "Credits", "Zeigt die Mitwirkenden.");
         printRow("Beenden", "Ende", "Beendet das Spiel.");
         System.out.println();
-        System.out.println("\033[1mGroß-/Kleinschreibung wird ignoriert. Copy-paste ist hilfreich.\033[0m");
-        WarlockQuest.printFullFooter();
+        Format.printText("\033[1mGroß-/Kleinschreibung wird ignoriert. Copy-paste ist hilfreich.\033[0m");
+        Format.printLineFooter();
+        System.out.println();
     }
     public static void helpBattle() {
-        WarlockQuest.printFullHeader("Kampftutorial");
-        System.out.println(
+        System.out.println();
+        Format.printLineHeader("Kampftutorial");
+        Format.printText("Maleficarius lässt einen Dämonen für sich kämpfen und unterstützt ihn mit Hexerei.");
+        System.out.println();
+        Format.printText("Zu Beginn des Kampfes beschwörst du einen Dämon. Wenn du am Zug bist, wird eine Liste mit Optionen angezeigt. Oben stehen die Fähigkeiten des Dämons, unter der gestrichelten Linie die Möglichkeiten von Maleficarius. Nach deinem Dämon sind die Gegner an der Reihe. Soll Maleficarius handeln, kann er dies vor dem Dämon tun, ohne dass dessen Zug verfällt. Einen Zauber zu wirken, kostet Mana (MP).");
+        System.out.println();
+        Format.printText("Jeder Dämon verfügt über drei Fähigkeiten: Einen Angriff gegen einen Gegner, einen Angriff gegen alle Gegner und eine Fähigkeit, die den Dämon selbst verstärkt.");
+        System.out.println();
+        Format.printText("Beispiel für eine Kampfsituation:");
+        System.out.println();
+        Format.printText(
                 """
-                        Maleficarius lässt einen Dämonen für sich kämpfen und unterstützt ihn mit Hexerei.
-                        
-                        Zu Beginn des Kampfes beschwörst du einen Dämon. Wenn du am Zug bist, wird eine Liste mit Optionen angezeigt.
-                        Oben stehen die Fähigkeiten des Dämons, unter der gestrichelten Linie die Möglichkeiten von Maleficarius.
-                        Nach deinem Dämon sind die Gegner an der Reihe. Soll Maleficarius handeln, kann er dies vor dem Dämon tun,
-                        ohne dass dessen Zug verfällt. Einen Zauber zu wirken, kostet Mana (MP).
-                        
-                        Jeder Dämon verfügt über drei Fähigkeiten: Einen Angriff gegen einen Gegner,
-                        einen Angriff gegen alle Gegner und eine Fähigkeit, die den Dämon selbst verstärkt.
-                        
-                        Beispiel für eine Kampfsituation:
-                        
                         [NAME GEGNERTEAM]
-                        Wache Alfred        (23/50 HP)                    <--- Name und Lebenspunkte der Gegner
-                        Wache Helga         (45/50 HP) – Üble Saat (2)    <--- Auf Gegner wirkende Zauber und verbleibende Dauer
-                        Wache Wenzel        (50/50 HP)
+                        Wache Alfred        (23/50 HP)                 <--- Name und Lebenspunkte der Gegner
+                        Wache Helga         (45/50 HP) – Üble Saat (2) <--- Wirkende Zauber und übrige Dauer
+                        Wache Wenzel        (50/50 HP)
                         
                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                         
-                        [NAME DÄMON]        (87/120 HP)                   <--- Name und Lebenspunkte des aktiven Dämons
-                        [1] [Einzelangriff]                               <--- Dämon-Angriff gegen einzelnen Gegner
-                        [2] [Flächenangriff]                              <--- Dämon-Angriff gegen alle Gegner
-                        [3] [Selfbuff]                                    <--- Dämon wirkt eine Fähigkeit auf sich selbst
+                        [NAME DÄMON]        (87/120 HP)      <--- Name und Lebenspunkte des aktiven Dämons
+                        [1] [Einzelangriff]                  <--- Dämon-Angriff gegen einzelnen Gegner
+                        [2] [Flächenangriff]                 <--- Dämon-Angriff gegen alle Gegner
+                        [3] [Selfbuff]                       <--- Dämon wirkt eine Fähigkeit auf sich selbst
                         --------------------------------------------------
-                        [4] Hexerei                                       <--- Maleficarius wirkt einen Zauber
-                        [5] Beschwören                                    <--- Maleficarius beschwört einen anderen Dämon
-                        >                                                 <--- Eingabeprompt für Spieler
-                        
-                        Den meisten konventionellen Angriffen kann mit gewisser Chance ausgewichen werden.
-                        Die Flüche eines Hexenmeisters binden sich an die Seele eines Wesens und verfehlen niemals.
-                        
-                        Du kannst einen neuen Dämon beschwören, anschließend sind aber zuerst die Gegner an der Reihe.
-                        Zu jedem Zeitpunkt kann nur ein Dämon im Kampf sein.
-                        
-                        Fallen die HP eines Dämons auf 0, kannst du einen neuen beschwören.
-                        Nach dem Kampf erhalten besiegte Dämonen 1 HP zurück.
-                        Wurden alle deine Dämonen besiegt, ist Maleficarius' Ende gekommen."""
+                        [4] Hexerei                          <--- Maleficarius wirkt einen Zauber
+                        [5] Beschwören                       <--- Maleficarius beschwört einen anderen Dämon
+                        >                                    <--- Eingabeprompt für Spieler"""
         );
-        WarlockQuest.printFullFooter();
+        System.out.println();
+        Format.printText("Den meisten konventionellen Angriffen kann mit gewisser Chance ausgewichen werden. Die Flüche eines Hexenmeisters binden sich an die Seele eines Wesens und verfehlen niemals.");
+        System.out.println();
+        Format.printText("Du kannst einen neuen Dämon beschwören, anschließend sind aber zuerst die Gegner an der Reihe. Zu jedem Zeitpunkt kann nur ein Dämon im Kampf sein.");
+        System.out.println();
+        Format.printText("Fallen die HP eines Dämons auf 0, kannst du einen neuen beschwören. Nach dem Kampf erhalten besiegte Dämonen 1 HP zurück. Wurden alle deine Dämonen besiegt, ist Maleficarius' Ende gekommen.");
+        System.out.println();
+
+        Format.printLineFooter();
+        System.out.println();
     }
     // endregion
 }

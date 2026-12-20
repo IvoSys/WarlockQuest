@@ -75,14 +75,14 @@ public class BuildItems {
     static ArrayList<Spell> freeSpells = new ArrayList<>(Arrays.asList(allSpells));
 
     //General Items
-    static GeneralItem bag011 = new GeneralItem("Schriftrollenbehälter", "Behälter", "Eine verschließbare Röhre aus Leder, in der Maleficarius seine Schriftrollen transportiert.", "Ein dir wohlbekannter Schriftrollenbehälter wurde achtlos in die Ecke geworfen. \n", null, 0, -1);
+    static GeneralItem bag011 = new GeneralItem("Schriftrollenbehälter", "Behälter", "Eine verschließbare Röhre aus Leder, in der Maleficarius seine Schriftrollen transportiert.", "Ein dir wohlbekannter Schriftrollenbehälter wurde achtlos in die Ecke geworfen.", null, 0, -1);
 
     //Core-Items
     static CoreItem bookBlackArts = new CoreItem("\"Die schwarzen Künste\"", Descriptions.bookBlackArtsDesc);
-    static CoreItem bookSpells = new CoreItem("Zauberbuch", "Ein gelbseitiger Foliant, in dem Maleficarius Flüche und Hexereien verzeichnet: \n");
-    static CoreItem bookCodex = new CoreItem("Codex infernalis", "Ein schwarzes Buch, gebunden in mysteriöses Leder. \n");
-    static CoreItem bagAlche = new CoreItem("Alchemiebeutel", "Ein samtener Beutel, in dem Maleficarius \nall seine alchemistischen Zutaten aufbewahrt: \n");
-    static CoreItem bagPotions = new CoreItem("Trankgurt", "Ein System aus Lederriemen, mit denen Maleficarius \ngefüllte Trankfläschchen am Gürtel befestigt. \n");
+    static CoreItem bookSpells = new CoreItem("Zauberbuch", "Ein gelbseitiger Foliant, in dem Maleficarius erlernte Flüche und Hexereien verzeichnet. Nutze sie IM KAMPF gegen MP:");
+    static CoreItem bookCodex = new CoreItem("Codex infernalis", "Ein schwarzes Nachschlagewerk zu den dir dienenden Dämonen, gebunden in mysteriöses Leder:");
+    static CoreItem bagAlche = new CoreItem("Alchemiebeutel", "Ein samtener Beutel, in dem Maleficarius all seine alchemistischen Substanzen aufbewahrt. Braue Tränke aus diesen Zutaten:");
+    static CoreItem bagPotions = new CoreItem("Trankgurt", "Ein System aus Lederriemen, mit denen Maleficarius gefüllte Trankfläschchen am Gürtel befestigt. Nutze sie AUSSERHALB des Kampfes:");
 
     //Schlüssel
     static PuzzleItem key000 = new PuzzleItem("Zellenschlüssel", "Schlüssel", "Ein rostiger Klumpen von Schlüssel.", null, null, -1, 0);

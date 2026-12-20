@@ -118,7 +118,7 @@ public class BuildEncounters {
             "Angeheiterte Wachen", true,
             guard02, guard03, guard04,
             BuildItems.scrollLifeline, null,
-            "An einem der Tische sitzen drei Wachen mit Bierhumpen.\nEiner hält ein Stück auseinandergerolltes Pergament in der Hand und liest wild gestikulierend daraus vor, \ndie anderen kichern rotnasig. Dramatisch reckt der Vortragende seine Faust gen Zimmerdecke, \nwährend er eine ausgedachte Zauberformel rezitiert und seine Stimme immer höher schraubt, \nals würde sie sich vor Aufregung überschlagen. \nDabei wirkt er irgendwie wie … wie du! \nDie anderen Wachen brechen in haltloses Gelächter aus. \nAngesäuert stößt du die Tür auf, drei Augenpaare wenden sich überrascht zu dir um.",
+            "An einem der Tische sitzen drei Wachen mit Bierhumpen.Einer hält ein Stück auseinandergerolltes Pergament in der Hand und liest wild gestikulierend daraus vor, die anderen kichern rotnasig. Dramatisch reckt der Vortragende seine Faust gen Zimmerdecke, während er eine ausgedachte Zauberformel rezitiert und seine Stimme immer höher schraubt, als würde sie sich vor Aufregung überschlagen. \nDabei wirkt er irgendwie wie … wie du! Die anderen Wachen brechen in haltloses Gelächter aus. Angesäuert stößt du die Tür auf, drei Augenpaare wenden sich überrascht zu dir um.",
             "Röchelnd gehen die Wachen zu Boden. Im nächsten Leben wird ihnen das eine Lehre sein. \nDu sammelst die Schriftrolle auf."
     );
 
@@ -134,8 +134,8 @@ public class BuildEncounters {
             "Aufseher Otto", false,
             dog01, soldier01, dog02,
             BuildItems.key012, null,
-            "Verduzt kauend starrt der Aufseher dich an. Nach angestrengtem Schlucken prustet er empört: \"Du bist nicht Alfred!\", \nein Stück Essiggurke wird aus seinem Mund katapultiert. \nDie beiden vor dem Feuer zusammengerollten Hunde erwachen. Der Aufseher zieht sein Schwert.",
-            "Du holst dir den Kerkerschlüssel von Ottos Kette. Dein Blick fällt auf deine Besitztümer auf dem Schreibtisch, \nals laute Rufe durch das Kerkergewölbe hallen. Wer im Schlafsaal noch geschlafen hat, ist jetzt wohl wach."
+            "Verduzt kauend starrt der Aufseher dich an. Nach angestrengtem Schlucken prustet er empört: \"Du bist nicht Alfred!\", ein Stück Essiggurke wird aus seinem Mund katapultiert. Die beiden vor dem Feuer zusammengerollten Hunde erwachen. Der Aufseher zieht sein Schwert.",
+            "Du holst dir den Kerkerschlüssel von Ottos Kette. Dein Blick fällt auf deine Besitztümer auf dem Schreibtisch, als laute Rufe durch das Kerkergewölbe hallen. Wer im Schlafsaal noch geschlafen hat, ist jetzt wohl wach."
     );
 
     static Encounter encPantry011 = new Encounter(
@@ -161,9 +161,8 @@ public class BuildEncounters {
             """
             "Dies endet nun, Hexer!"
             Dame Beatrix, die sagenumwobene Schwertmeisterin, tritt die Treppe herab.
-            Der Anblick dieses Paladins in silberner Rüstung soll weinende Kinder verstummen lassen. Ihr folgen eine Heilerin
-            und der – jetzt nicht mehr schlafende – Wächter aus dem Kerker, mit einer auffälligen Schramme am Kinn.
-            Beatrix zieht ihr Flambergschwert Ignis, die gewellte Klinge taucht den Vorraum in ein magisches Licht.
+            Der Anblick dieses Paladins in silberner Rüstung soll weinende Kinder verstummen lassen. Ihr folgen eine Heilerin und der – jetzt nicht mehr schlafende – Wächter aus dem Kerker, mit einer auffälligen Schramme am Kinn.
+            Beatrix zieht ihr Flambergschwert Ignis, die gewellte Klinge taucht den Vorraum in ein magisches Licht. 
             "Hier und jetzt ziehe ich Euch zur Rechenschaft.\"""",
             "[Dame Beatrix Outro]"
     );

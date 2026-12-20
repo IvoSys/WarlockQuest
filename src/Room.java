@@ -60,22 +60,20 @@ public class Room {
     }
 
     public static void describe(){
-        boolean first = true;
-        System.out.println();
-        System.out.println(Player.room.name.toUpperCase());             // RAUMNAME
-        System.out.print(Player.room.desc);                             // Raumbeschreibung
-        for (Item i : Player.room.loot){                                // Loot-Beschreibung 1, 2, 3
+        Format.printText(Player.room.name.toUpperCase());               // RAUMNAME ausgeben
+        StringBuilder fullDesc = new StringBuilder(Player.room.desc);   // Beschreibung aus Komponenten zusammenbauen
+        for (Item i : Player.room.loot){                                // Loot-Beschreibung 1, 2, 3 …
             if (i.descInRoom != null) {
-                if (first)
-                    System.out.println();
-                System.out.print(i.descInRoom);
-                first = false;
+                fullDesc.append(" ");
+                fullDesc.append(i.descInRoom);
             }
         }
-        System.out.println();
         if (Player.room.descDoors != null) {
-            System.out.println(Player.room.descDoors);
+            fullDesc.append("\n");
+            fullDesc.append(Player.room.descDoors);
         }
+        String finalDesc = fullDesc.toString();
+        Format.printText(finalDesc);
     }
 
     public void useItem(String input){
@@ -89,7 +87,7 @@ public class Room {
                         solve(i);
                     }
                 } else {
-                    System.out.println("Damit kann ich hier nichts anfangen.");
+                    Format.printText("Damit kann ich hier nichts anfangen.");
                 }
                 found = true;
                 break;
@@ -99,14 +97,14 @@ public class Room {
             found = useRoomObject(input);
         }
         if (!found)
-            System.out.println("Nicht zu finden.");
+            Format.printText("Nicht zu finden.");
     }
 
     public void unlock(Item i){                     // Aktuelle Lösung mit "if != null" für automatische Umsetzung oder doch alles in Switch-Case für Übersicht, was wann passiert?
         Room room = Player.room;
         room.doorUnlocked = true;
         if (room.whenUnlocked != null)              // Text zum Aufschließen des Raums ausgeben
-            System.out.println(room.whenUnlocked);
+            Format.printText(room.whenUnlocked);
         if (room.descDoorsB != null)                // Türbeschreibungen aktualisieren
             room.descDoors = room.descDoorsB;
         switch (room.id){                           //Individuelle Ereignisse für entriegelte Räume
@@ -124,7 +122,7 @@ public class Room {
     public void solve(Item i){
         Room room = Player.room;
         if (room.whenSolved != null) {
-            System.out.println(Player.room.whenSolved); // Text zum gelösten Rätsel ausgeben
+            Format.printText(Player.room.whenSolved); // Text zum gelösten Rätsel ausgeben
             System.out.println();
         }
         if (room.reward != null){
@@ -156,7 +154,8 @@ public class Room {
         for (RoomObject i : Player.room.objects) {
             if (input.equals(i.name.toLowerCase()) || input.equals(i.name2.toLowerCase()) || input.equals(i.name3.toLowerCase()) || input.equals(i.name4.toLowerCase())){
                 switch (i.useID) {
-                    case 0: System.out.println("Nein."); break;
+                    case 0:
+                        Format.printText("Nein."); break;
                     case 21:
                         BuildCastle.kitchen021.south = true;
                         BuildCastle.kitchen021.doorUnlocked = true;
@@ -164,7 +163,8 @@ public class Room {
                         BuildCastle.pantry011.north = true;
                         BuildCastle.pantry011.doorUnlocked = true;
                         BuildCastle.pantry011.descDoors = BuildCastle.pantry011.descDoorsB;
-                        System.out.printf("Du entriegelst die südliche Tür und stößt einen Durchgang zur %s auf.\n", BuildCastle.pantry011.name);
+                        Format.printText("Du entriegelst die südliche Tür und stößt einen Durchgang zur " + BuildCastle.pantry011.name + " auf.");
+                        System.out.println();
                         break;
                     default: System.out.println("DEBUG: Keine Case für useID in Room.useRoomObject() hinterlegt."); break;
                 }
@@ -174,6 +174,4 @@ public class Room {
         }
         return found;
     }
-
-
 }

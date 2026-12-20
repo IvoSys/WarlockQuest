@@ -2,16 +2,13 @@ import java.util.Scanner;
 
 public class WarlockQuest {
 
-    static String version = "v0.5.10";
+    static String version = "v0.5.12";
 
     static boolean loopMainMenu = true;
 
     static Scanner sc = new Scanner(System.in);
     static String input;
     static String[] inputSplit;
-
-    static int fullWidth = 100;
-    static int halfWidth = fullWidth / 2;
 
     static void main(String[] args){
 
@@ -22,10 +19,10 @@ public class WarlockQuest {
 
         ASCII.title();
 
-        //battleTest();             // Aktivieren, um Kampfsystem zu testen. Einmal "g.w" für Encounter.
-        //startInRoom(0, 2, 1);     // Aktivieren, um direkt in Raum ZYX zu beginnen
+        //battleTest();              // Aktivieren, um Kampfsystem zu testen. Einmal "g.w" für Encounter.
+        //startInRoom(0, 0, 1);      // Aktivieren, um direkt in Raum ZYX zu beginnen
 
-        //mainMenu();               // Zuschalten, sobald Speicherfunktion bereit
+        mainMenu();
 
         Intro.intro();
         Daimon.intro();
@@ -59,14 +56,15 @@ public class WarlockQuest {
                     case "hilfe":
                     case "h": Tutorials.help(); break;
                     case "kampf": Tutorials.helpBattle(); break;
-                    case "credits": credits(); break;
+                    case "info":
+                    case "credits": info(); break;
                     case "tipp": Evocation.hint(); break;
                     case "ende": quit(); break;
                     case "nenn mir einen namen": Riddles.showName(); break;
                     case "stell mir ein rätsel": Riddles.nextRiddle(); break;
                     case "löse ein rätsel": Riddles.showAnswer(); break;
                     case "ich bin der geist, der stets verneint!": Player.cheatAllDemsAndSpells(); break;
-                    default: System.out.println("Sprich deutlich!"); break;
+                    default: Format.printText("Sprich deutlich!"); break;
                 }
             } else {
                 inputSplit = input.split("\\.", 3);
@@ -83,7 +81,7 @@ public class WarlockQuest {
                     case "k": Item.combine(inputSplit[1], inputSplit[2]); break;
                     case "verwende":
                     case "v": use(inputSplit); break;
-                    default: System.out.println("Du redest wirr!"); break;
+                    default: Format.printText("Du redest wirr!"); break;
                 }
             }
         }
@@ -91,37 +89,58 @@ public class WarlockQuest {
 
     public static void mainMenu(){
         System.out.println();
-        printCentered("=====================");
-        printCentered("[1] Neues Spiel");
-        printCentered("[2] Spiel laden");
-        printCentered("[3] Mitwirkende");
-        printCentered("[0]     Beenden");
-        printCentered("=====================");
+        Format.printCentered("=====================");
+        Format.printCentered("[1] Neues Spiel");
+        Format.printCentered("[2] Spiel laden");
+        Format.printCentered("[3]    Info    ");
+        Format.printCentered("[0]   Beenden  ");
+        Format.printCentered("=====================");
         while (loopMainMenu){
             System.out.println();
-            System.out.print(" ".repeat(41));
-            System.out.println("Menüpunkt wählen:");
-            System.out.print(" ".repeat(41));
+            Format.printCentered("Menüpunkt eingeben:");
+            System.out.print(" ".repeat(Format.lineWidth/2 - 8));
             System.out.print("> ");
             input = sc.nextLine().toLowerCase().trim();
             System.out.println();
             switch (input) {
                 case "1": loopMainMenu = false; break;
-                case "2":
-                    System.out.println("Funktion noch in Entwicklung. Neues Spiel wird gestartet.");
-                    loopMainMenu = false;
-                    Story.enterToContinue();
-                    break;
-                case "3": credits(); break;
+                case "2": load(); break;
+                case "3": info(); break;
                 case "0": quit(); break;
-                default: printCentered("Ungültige Eingabe."); break;
+                default: Format.printCentered("Ungültige Eingabe."); break;
             }
         }
 
     }
 
+    public static void save(){}
+    public static void load(){
+        Format.printText("Funktion noch in Entwicklung. Neues Spiel wird gestartet.");
+        System.out.println();
+        loopMainMenu = false;
+        WarlockQuest.enterToContinue();
+    }
+
+    public static void enterToContinue() {
+        System.out.println();
+        Format.printText("(Weiter mit Eingabetaste …)");
+        System.out.print(Format.INDENT + "> ");
+        try {
+            do {
+                System.in.read();
+            } while(System.in.available() > 0);
+
+        }
+        catch(Exception e){
+            System.out.println("ERROR: " + e.getMessage());
+        }
+    }
+
     public static void callToAction(){
-        System.out.print("\n+++ Zeit zu handeln! +++ \n> ");
+        System.out.println();
+        Format.printText("+++ Zeit zu handeln! +++");
+        System.out.print(Format.INDENT);
+        System.out.print("> ");
         input = sc.nextLine().toLowerCase().trim();
     }
     public static void whereAmI(){
@@ -137,54 +156,6 @@ public class WarlockQuest {
         }
     }
 
-    public static void printHeader(String header){
-        System.out.print("=".repeat(((halfWidth - header.length()) / 2) - 1));
-        System.out.print(" ");
-        System.out.print(header.toUpperCase());
-        System.out.print(" ");
-        System.out.print("=".repeat(((halfWidth - header.length()) / 2) - 1));
-        if (header.length() % 2 != 0)
-            System.out.print("=");
-        System.out.println();
-    }
-    public static void printFullHeader(String header){
-        System.out.print("=".repeat(((fullWidth - header.length()) / 2) - 1));
-        System.out.print(" ");
-        System.out.print(header.toUpperCase());
-        System.out.print(" ");
-        System.out.print("=".repeat(((fullWidth - header.length()) / 2) - 1));
-        if (header.length() % 2 != 0)
-            System.out.print("=");
-        System.out.println();
-    }
-    public static void printSubHeader(String subHeader){
-        System.out.print("-".repeat(((halfWidth - subHeader.length()) / 2) - 1));
-        System.out.print(" ");
-        System.out.print(subHeader.toUpperCase());
-        System.out.print(" ");
-        System.out.print("-".repeat(((halfWidth - subHeader.length()) / 2) - 1));
-        if (subHeader.length() % 2 != 0)
-            System.out.print("-");
-        System.out.println();
-    }
-    public static void printDivider(String character){
-        System.out.println(character.repeat(halfWidth));
-    }
-    public static void printFullDivider(String character){
-        System.out.println(character.repeat(fullWidth));
-    }
-    public static void printFooter(){
-        System.out.println("=".repeat(halfWidth));
-    }
-    public static void printFullFooter(){
-        System.out.println("=".repeat(fullWidth));
-    }
-    public static void printCentered(String text){
-        System.out.print(" ".repeat((fullWidth - text.length()) / 2));
-        System.out.print(text);
-        System.out.println();
-    }
-
     public static void use(String[] inputSplit){
         if (inputSplit[1].contains("trank") && !inputSplit[1].contains("gurt")) {
             Potion.drink(inputSplit[1]);
@@ -194,6 +165,7 @@ public class WarlockQuest {
                 inputSplit[1].contains(BuildItems.evoc02.name.toLowerCase()) ||
                 inputSplit[1].contains(BuildItems.evoc03.name.toLowerCase())) {
             Player.examine(inputSplit[1]);
+            System.out.println();
             Evocation.bind();
         } else if (inputSplit[1].contains("behälter")) {
             Item.unpack(inputSplit[1]);
@@ -202,19 +174,27 @@ public class WarlockQuest {
         }
     }
 
-    public static void credits(){
-        printFullFooter();
-        System.out.println("WARLOCK QUEST " + version);
-        System.out.println("\nErdacht und umgesetzt von Ivo Haarmann, handgetippt am Ammersee, 2026/27.\n");
-        //System.out.println("Mit besonderem Dank an meine Trainer.\n");
-        System.out.println("Herzlichen Dank an die Betatester für die wertvollen Rückmeldungen:");
-        System.out.println("- Sebastian Bathiany");
+    public static void info(){
+        Format.printLineFooter();
+        Format.printText("WARLOCK QUEST " + version);
         System.out.println();
-        printFullFooter();
+        Format.printText("Hexenmeister Maleficarius will aus dem Kerker ausbrechen und den König stürzen!");
+        Format.printText("Ein Textadventure mit Dialogen, Rätseln, Kampfsystem, Alchemiesystem und mehr.");
+        System.out.println();
+        Format.printText("Erdacht und umgesetzt von Ivo Haarmann, handgetippt am Ammersee (2026/27).");
+        //System.out.println();
+        //System.out.println("Mit besonderem Dank an meine Trainer.");
+        System.out.println();
+        Format.printText("Herzlichen Dank an die Betatester für die wertvollen Rückmeldungen:");
+        Format.printText("- Sebastian Bathiany");
+        System.out.println();
+        Format.printLineFooter();
     }
 
     public static void quit(){
-        System.out.println("\n===================\nAUF WIEDERSEHEN");
+        System.out.println();
+        Format.printLineHeader("Auf Wiedersehen");
+        System.out.println();
         System.exit(0);
     }
 
@@ -229,8 +209,9 @@ public class WarlockQuest {
         Player.curZ = 2;
         Player.curY = 2;
         Player.curX = 2;
-        System.out.println("\nIch bin der Geist, der stets verneint!");
+        Format.printText("Ich bin der Geist, der stets verneint!");
         Player.cheatAllDemsAndSpells();
+        System.out.println();
         gameLoop();
     }
 
@@ -239,6 +220,7 @@ public class WarlockQuest {
         Player.curY = y;
         Player.curX = x;
         System.out.printf("\nENTWICKLER-FEATURE: Du beginnst in Raum %d%d%d.\n", z, y, x);
+        System.out.println();
         gameLoop();
     }
 

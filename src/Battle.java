@@ -50,10 +50,11 @@ public class Battle {
                             case 3: DemonSelfBuff(); break;
                             case 4: castSpell();break;
                             case 5: switchDemon(); break;
-                            default: System.out.println("Ungültige Eingabe. Wähle eine Zahl zwischen 1 und 5. \n"); break;
+                            default: Format.printText("Ungültige Eingabe. Wähle eine Zahl zwischen 1 und 5."); System.out.println(); break;
                         }
                     } catch (InputMismatchException e) {
-                        System.out.println("Ungültige Eingabe. Gib eine Ziffer ein. \n");
+                        Format.printText("Ungültige Eingabe. Gib eine Ziffer ein.");
+                        System.out.println();
                         sc.next();
                     }
                     if (demon.ko) {                                 // Falls Dämon durch eigene Aktion KO, Effekte auflösen
@@ -68,10 +69,14 @@ public class Battle {
 
                 //GEGNERZUG
                 while (!isPlayerTurn && !encounter.beaten) {
-                    if (encounter.nameIsPlural)
-                        System.out.println(encounter.teamName + " sind am Zug:\n");
-                    else
-                        System.out.println(encounter.teamName + " ist am Zug:\n");
+                    if (encounter.nameIsPlural) {
+                        Format.printText(encounter.teamName + " sind am Zug:");
+                        System.out.println();
+                    }
+                    else {
+                        Format.printText(encounter.teamName + " ist am Zug:");
+                        System.out.println();
+                        }
                     for (Enemy e : enemyTeam) {
                         if (e.lifelined)                                        // Vor Aktion Zaubereffekte abhandeln, könnten dmg verursachen
                             BuildItems.lifeline.tick(e);
@@ -105,7 +110,7 @@ public class Battle {
                             endLifelines();
                         }
                         if (!e.ko)                                      // Keine Bestätigung nötig, wenn Aktion eines besiegten Gegners ausgefallen
-                            enterToContinue();
+                            WarlockQuest.enterToContinue();
                     }                                               // Ende Aktion Gegnerteam
                     endRoundEffectsEnemies();
                     checkVictory();                                 // Check Victory nach Gegnerzug, falls letzter Gegner durch DOT besiegt
@@ -124,23 +129,26 @@ public class Battle {
 
     // Start
     public static void encounterIntro(){
-        System.out.println("\n\n" + encounter.intro + "\n");
+        System.out.println();
+        System.out.println();
+        Format.printText(encounter.intro);
+        System.out.println();
 
         if (encounter.nameIsPlural)
-            System.out.println(encounter.teamName + " greifen an:");
+            Format.printText(encounter.teamName + " greifen an:");
         else
-            System.out.println(encounter.teamName + " greift an:");
+            Format.printText(encounter.teamName + " greift an:");
         for (Enemy e : enemyTeam) {
             printEntity(e.name, e.hp, e.hpMax);
             System.out.println();
         }
-        System.out.println();
-        enterToContinue();
+        WarlockQuest.enterToContinue();
     }
     public static void ifNoDemons(){
         if (Player.team.isEmpty()){
-            System.out.println("Maleficarius besitzt keine Dämonen.");
-            System.out.println("Dies ist dein Ende.\n");
+            Format.printText("Maleficarius besitzt keine Dämonen.");
+            Format.printText("Dies ist dein Ende.");
+            System.out.println();
             ASCII.BattleLost();
             System.exit(0);
         }
@@ -151,9 +159,9 @@ public class Battle {
         int pick;
         boolean inputValid = false;
 
-        System.out.println("Wähle einen Dämon zum Beschwören:");
+        Format.printText("Wähle einen Dämon zum Beschwören:");
         for (Demon d : Player.team) {
-            System.out.printf("[%d] %-16s", counter, d.name);
+            System.out.printf(Format.INDENT + "[%d] %-16s", counter, d.name);
             if (d.ko) {
                 System.out.println(">> BESIEGT <<");
             }
@@ -164,18 +172,18 @@ public class Battle {
         }
         while (!inputValid) {
             try {
-                System.out.print("> ");
+                System.out.print(Format.INDENT + "> ");
                 pick = sc.nextInt();
                 if (pick < 1 || pick > Player.team.size()) {
-                    System.out.printf("Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d. \n", Player.team.size());
+                    System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d. \n", Player.team.size());
                 } else if (Player.team.get(pick - 1).ko) {
-                    System.out.printf("%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
+                    System.out.printf(Format.INDENT + "%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
                 } else {
                     Demon.summon(pick - 1);
                     inputValid = true;
                 }
             } catch (InputMismatchException e) {
-                System.out.println("Ungültige Eingabe. Gib eine Ziffer ein.");
+                Format.printText("Ungültige Eingabe. Gib eine Ziffer ein.");
                 sc.next();
             }
         }
@@ -190,26 +198,27 @@ public class Battle {
 
         if (initDemon >= initEnemies) {
             isPlayerTurn = true;
-            System.out.println(demon.name + " beginnt.");
+            Format.printText(demon.name + " beginnt.");
         } else {
             isPlayerTurn = false;
             if (encounter.nameIsPlural)
-                System.out.println(encounter.teamName + " beginnen.");
+                Format.printText(encounter.teamName + " beginnen.");
             else
-                System.out.println(encounter.teamName + " beginnt.");
+                Format.printText(encounter.teamName + " beginnt.");
         }
-        enterToContinue();
+        WarlockQuest.enterToContinue();
     }
 
     // Anzeige
     public static void battleMenu(){
-        System.out.println("Maleficarius ist am Zug: \n");
-        System.out.println(encounter.teamName.toUpperCase());
+        Format.printText("Maleficarius ist am Zug:");
+        System.out.println();
+        Format.printText(encounter.teamName.toUpperCase());
         for (Enemy e : enemyTeam) {
             if (!e.ko) {
                 printEntity(e.name, e.hp, e.hpMax);
             } else {
-                System.out.printf("%-20s >> BESIEGT <<", e.name);
+                System.out.printf(Format.INDENT + "%-20s >> BESIEGT <<", e.name);
             }
             if (e.lifelined)
                 System.out.printf(" – Lebenslinie (%d)", e.counterlifeline);
@@ -221,33 +230,33 @@ public class Battle {
                 System.out.println(" – Seelendieb (1)");
             System.out.println();
         }
-        WarlockQuest.printDivider("^");
+        Format.printMenuDivider("^");
         printEntity(demon.name.toUpperCase(), demon.hp, demon.hpMax);
         System.out.println();
         if (demon.savage)
-            System.out.println("(wütend)");
-        System.out.print("[1] " + demon.attackName);
+            Format.printText("(wütend)");
+        System.out.printf(Format.INDENT + "[1] %-16s ", demon.attackName);
         if (demon == BuildItems.dem01 && BuildItems.dem01.roar > 0)
-            System.out.printf(" (+%d)\n", BuildItems.dem01.roar);
+            System.out.printf("(+%d)\n", BuildItems.dem01.roar);
         else
             System.out.println();
         if (demon == BuildItems.dem02 && BuildItems.dem02.isBlazing)
-            System.out.println("[2] " + BuildItems.dem02.aoeAttackNameBlazing);
+            Format.printText("[2] " + BuildItems.dem02.aoeAttackNameBlazing);
         else
-            System.out.println("[2] " + demon.aoeAttackName);
-        System.out.println("[3] " + demon.selfBuffName);
+            Format.printText("[2] " + demon.aoeAttackName);
+        Format.printText("[3] " + demon.selfBuffName);
         if (!malActed) {
-            WarlockQuest.printDivider("-");
-            System.out.printf("[4] Zauber           (%d/%d MP)\n", Player.mp, Player.mpMax);
-            System.out.println("[5] Beschwören");
+            Format.printMenuDivider("-");
+            System.out.printf(Format.INDENT + "[4] Zauber           (%d/%d MP)\n", Player.mp, Player.mpMax);
+            Format.printText("[5] Beschwören");
 
         }
-        System.out.print("> ");
+        System.out.print(Format.INDENT + "> ");
     }
     public static void printEnemies(){
         counter = 1;
         for (Enemy e : enemyTeam) {
-            System.out.printf("[%d] %-16s", counter, e.name);
+            System.out.printf(Format.INDENT + "[%d] %-20s", counter, e.name);
             counter++;
             if (!e.ko)
                 System.out.printf(" (%d/%d HP)", e.hp, e.hpMax);
@@ -265,14 +274,14 @@ public class Battle {
         }
     }
     static void printEntity(String name, int hp, int hpMax) {
-        System.out.printf("%-20s (%d/%d HP)", name, hp, hpMax);
+        System.out.printf(Format.INDENT + "%-20s (%d/%d HP)", name, hp, hpMax);
     }
     public static void printSpellbook() {
         boolean empty = true;
         counter = 1;
-        WarlockQuest.printHeader("Zauberbuch");
+        Format.printMenuHeader("Zauberbuch");
         for (Spell s : Player.spellbook) {
-            System.out.printf("[%d] %-16s (%d Mana", counter, s.name, s.mpCost);
+            System.out.printf(Format.INDENT + "[%d] %-13s (%d Mana", counter, s.name, s.mpCost);
             if (s.aoe)
                 System.out.print(", Flächenwirkung");
             if (s.dur != 0)
@@ -282,15 +291,15 @@ public class Battle {
             empty = false;
         }
         if (empty) {
-            System.out.println("Du beherrschst noch keinen Zauber.");
+            Format.printText("Du beherrschst noch keinen Zauber.");
         }
-        System.out.println("Wähle einen Zauber. (Zurück: 0)");
+        Format.printText("Wähle einen Zauber. (Zurück: 0)");
     }
     public static void printDemons() {
         counter = 1;
-        WarlockQuest.printHeader("Dämonen");
+        Format.printMenuHeader("Dämonen");
         for (Demon d : Player.team) {
-            System.out.printf("[%d] %-16s", counter, d.name);
+            System.out.printf(Format.INDENT + "[%d] %-16s", counter, d.name);
             if (d.ko) {
                 System.out.println(">> BESIEGT <<");
             } else {
@@ -298,17 +307,7 @@ public class Battle {
             }
             counter++;
         }
-        System.out.println("Wähle einen Dämon. (Zurück: 0)");
-    }
-    public static void enterToContinue() {
-        System.out.println("(Weiter mit Eingabetaste)");
-        System.out.print("> ");
-        try {
-            System.in.read();
-        }
-        catch(Exception e){
-            System.out.println("ERROR: " + e.getMessage());
-        }
+        Format.printText("Wähle einen Dämon. (Zurück: 0)");
     }
 
     // Dämon-Aktionen
@@ -317,16 +316,16 @@ public class Battle {
         printEnemies();
         inputValid = false;
         while (!inputValid) {
-            System.out.println("Wähle ein Ziel. (Zurück: 0)");
+            Format.printText("Wähle ein Ziel. (Zurück: 0)");
             try {
-                System.out.print("> ");
+                System.out.print(Format.INDENT + "> ");
                 pickedTarget = sc.nextInt();
                 if (pickedTarget < 0 || pickedTarget > enemyTeam.size()) {
-                    System.out.printf("Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
+                    System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
                 } else if (pickedTarget == 0) {
                     break;
                 } else if (enemyTeam.get(pickedTarget - 1).ko) {
-                    System.out.printf("%s wurde bereits besiegt, wähle einen anderen Gegner. \n", enemyTeam.get(pickedTarget - 1).name);
+                    System.out.printf(Format.INDENT + "%s wurde bereits besiegt, wähle einen anderen Gegner. \n", enemyTeam.get(pickedTarget - 1).name);
                 } else {
                     enemyTeam.get(pickedTarget - 1).applyDmgEvade(demon.attack());
                     inputValid = true;
@@ -335,17 +334,17 @@ public class Battle {
                         demon.applyDmgEvade(enemyTeam.get(pickedTarget - 1).attack());
                         counterAtk = false;
                     }
-                    enterToContinue();
+                    WarlockQuest.enterToContinue();
                 }
             } catch (InputMismatchException e) {
-                System.out.println("Ungültige Eingabe. Gib eine Ziffer ein.");
+                Format.printText("Ungültige Eingabe. Gib eine Ziffer ein.");
                 sc.next();
             }
         }
     }
     public static void DemonAoeAttack(){
         sc.useDelimiter("\\R");
-        System.out.println(demon.aoeAttackBattleDesc);
+        Format.printText(demon.aoeAttackBattleDesc);
         for (Enemy e : enemyTeam)
             if (!e.ko) {
                 e.applyDmgEvade(demon.aoeAttack());
@@ -355,13 +354,13 @@ public class Battle {
                 }
             }
         isPlayerTurn = false;
-        enterToContinue();
+        WarlockQuest.enterToContinue();
     }
     public static void DemonSelfBuff(){
         sc.useDelimiter("\\R");
         demon.selfBuff();
         isPlayerTurn = false;
-        enterToContinue();
+        WarlockQuest.enterToContinue();
     }
 
     // Mal-Aktionen
@@ -371,13 +370,13 @@ public class Battle {
             inputValid = false;
             while (!inputValid) {
                 try {
-                    System.out.print("> ");
+                    System.out.print(Format.INDENT + "> ");
                     pick = sc.nextInt();
                     if (pick == 0) {
                         break;
                     }
                 } catch (InputMismatchException e) {
-                    System.out.println("Ungültige Eingabe. Gib eine Ziffer ein.");
+                    Format.printText("Ungültige Eingabe. Gib eine Ziffer ein.");
                     sc.next();
                 }
                 Spell pickedSpell = Player.spellbook.get(pick - 1); // Zielauswahl Zauber
@@ -388,33 +387,33 @@ public class Battle {
                     pickedSpell.cast();
                     malActed = true;
                     inputValid = true;
-                    enterToContinue();
+                    WarlockQuest.enterToContinue();
                 }
             }
         } else {
-            System.out.println("Maleficarius hat diese Runde schon gehandelt.");
-            enterToContinue();
+            Format.printText("Maleficarius hat diese Runde schon gehandelt.");
+            WarlockQuest.enterToContinue();
         }
     }
     public static void pickSpellTarget(Spell pickedSpell){
         sc.useDelimiter("\\R");
         inputValid = false;
         while (!inputValid) {
-            System.out.println("Wähle ein Ziel. (Zurück: 0)");
+            Format.printText("Wähle ein Ziel. (Zurück: 0)");
             try {
-                System.out.print("> ");
+                System.out.print(Format.INDENT + "> ");
                 pickedTarget = sc.nextInt();
                 if (pickedTarget < 0 || pickedTarget > enemyTeam.size()) {
-                    System.out.printf("Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
+                    System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
                 } else if (pickedTarget == 0) {
                     break;
                 }
                 pickedSpell.cast(pickedTarget - 1);
                 inputValid = true;
                 malActed = true;
-                enterToContinue();
+                WarlockQuest.enterToContinue();
             } catch (InputMismatchException e) {
-                System.out.println("Ungültige Eingabe. Gib eine Ziffer ein.");
+                Format.printText("Ungültige Eingabe. Gib eine Ziffer ein.");
                 sc.next();
             }
         }
@@ -426,30 +425,30 @@ public class Battle {
             inputValid = false;
             while (!inputValid) {
                 try {
-                    System.out.print("> ");
+                    System.out.print(Format.INDENT + "> ");
                     pick = sc.nextInt();
                     if (pick == 0) {
                         break;
                     } else if (pick < 0 || pick > Player.team.size()) {
-                        System.out.printf("Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", Player.team.size());
+                        System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", Player.team.size());
                     } else if (Player.team.get(pick - 1).ko) {
-                        System.out.printf("%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
+                        System.out.printf(Format.INDENT + "%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
                     } else {
                         endRoundEffectsDemon();
                         endLifelines();
                         Demon.summon(pick - 1);
                         inputValid = true;
                         isPlayerTurn = false;
-                        enterToContinue();
+                        WarlockQuest.enterToContinue();
                     }
                 } catch (InputMismatchException e) {
-                    System.out.println("Ungültige Eingabe. Gib eine Ziffer ein.");
+                    Format.printText("Ungültige Eingabe. Gib eine Ziffer ein.");
                     sc.next();
                 }
             }
         } else {
-            System.out.println("Maleficarius hat diese Runde schon gehandelt.");
-            enterToContinue();
+            Format.printText("Maleficarius hat diese Runde schon gehandelt.");
+            WarlockQuest.enterToContinue();
         }
     }
 
@@ -461,7 +460,7 @@ public class Battle {
         for (Enemy e : enemyTeam) {
             if (e.soulGrabbed) {
                 e.soulGrabbed = false;
-                System.out.printf("Das Band zwischen Maleficarius und %s erlischt. \n", e.name);
+                System.out.printf(Format.INDENT + "Das Band zwischen Maleficarius und %s erlischt. \n", e.name);
             }
         }
     }
@@ -469,7 +468,7 @@ public class Battle {
         for (Enemy e : enemyTeam) {
             if (e.lifelined) {
                 e.lifelined = false;
-                System.out.printf("Die Lebenslinie zwischen %s und %s reißt. \n", e.name, demon.name);
+                System.out.printf(Format.INDENT + "Die Lebenslinie zwischen %s und %s reißt. \n", e.name, demon.name);
             }
         }
     }
@@ -482,8 +481,10 @@ public class Battle {
                 Player.counterKO++;
         }
         if (Player.counterKO >= Player.team.size()) {
-            System.out.println("\nMaleficarius hat keine kampffähigen Dämonen mehr.");
-            System.out.println("Dies ist sein Ende.\n");
+            System.out.println();
+            Format.printText("Maleficarius hat keine kampffähigen Dämonen mehr.");
+            Format.printText("Dies ist sein Ende.");
+            System.out.println();
             ASCII.BattleLost();
             System.exit(0);
         }
@@ -503,14 +504,15 @@ public class Battle {
     }
     public static void battleWon(){
         ASCII.BattleWon();
-        if (encounter.nameIsPlural)
-            System.out.println(encounter.teamName + " wurden besiegt!");
-        else
-            System.out.println(encounter.teamName + " wurde besiegt!");
-        Player.room.encounterBeaten = true;
-        enterToContinue();
         System.out.println();
-        System.out.println(Player.room.encounter.outro);
+        if (encounter.nameIsPlural)
+            Format.printText(encounter.teamName + " wurden besiegt!");
+        else
+            Format.printText(encounter.teamName + " wurde besiegt!");
+        Player.room.encounterBeaten = true;
+        WarlockQuest.enterToContinue();
+        System.out.println();
+        Format.printText(Player.room.encounter.outro);
         System.out.println();
         if (Player.room.encounter.rewardItem1 != null) {
             Item.obtain(Player.room.encounter.rewardItem1);
@@ -520,6 +522,7 @@ public class Battle {
             Item.obtain(Player.room.encounter.rewardItem2);
             Player.room.encounter.rewardItem2 = null;
         }
+        System.out.println();
         if (Player.room.descPostBattle != null) {
             Player.room.desc = Player.room.descPostBattle;
         }
@@ -566,7 +569,7 @@ public class Battle {
                         System.out.println(e.name + " beißt sich fest.");
                     }
                 } else {
-                    System.out.printf("%s hat sich in %s festgebissen und trifft automatisch. \n", e.name, demon.name);
+                    System.out.printf(Format.INDENT + "%s hat sich in %s festgebissen und trifft automatisch. \n", e.name, demon.name);
                     demon.applyDmg(e.attack());
                 }
             }
@@ -630,14 +633,14 @@ public class Battle {
         if (!demon.ko){
             if (e.hp >= e.hpMax/3) {
                 e.battlecry();
-                System.out.printf("%s' Glanz erleuchtet den Raum, als %s angreift – ", e.weapon, e.name);
+                Format.printText("Ingnis' Glanz erleuchtet den Raum, als Beatrix angreift:");
                 demon.applyDmgEvade(e.attack());
             } else {
                 e.battlecryEnraged();
-                System.out.printf("Schatten tanzen an den Wänden, als %s ihr strahlendes Schwert schwingt – ", e.name);
+                Format.printText("Schatten tanzen an den Wänden, als Beatrix ihr strahlendes Schwert schwingt:");
                 demon.applyDmgEvade(e.attack());
-                enterToContinue();
-                System.out.printf("In wütender Verzweiflung greift %s erneut an – ", e.name);
+                WarlockQuest.enterToContinue();
+                Format.printText("In wütender Verzweiflung greift Beatrix erneut an: ");
                 demon.applyDmgEvade(e.attack());
             }
         }
