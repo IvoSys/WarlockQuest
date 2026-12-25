@@ -54,7 +54,7 @@ public abstract class Demon {
         boolean hit = false;
 
         if (Battle.rnd.nextInt(100) < Battle.demon.dex)
-            Format.printText(Format.INDENT + Battle.demon.name + " weicht aus!");
+            Format.printText(Format.indent + Battle.demon.name + " weicht aus!");
         else {
             hit = true;
             hp -= dmg;
@@ -62,7 +62,7 @@ public abstract class Demon {
                 hp = 0;
                 ko = true;
             }
-            System.out.printf(Format.INDENT.repeat(2) + "%s erleidet %d Schaden", Battle.demon.name, dmg);
+            System.out.printf(Format.indent.repeat(2) + "%s erleidet %d Schaden", Battle.demon.name, dmg);
             if (ko)
                 System.out.println(" und ist besiegt.");
             else
@@ -77,7 +77,7 @@ public abstract class Demon {
         if (hp == 0) {
             ko = true;
         }
-        System.out.printf(Format.INDENT.repeat(2) + "%s erleidet %d Schaden", Battle.demon.name, dmg);
+        System.out.printf(Format.indent.repeat(2) + "%s erleidet %d Schaden", Battle.demon.name, dmg);
         if (ko)
             System.out.println(" und ist besiegt.");
         else
@@ -144,7 +144,7 @@ class Minotauros extends Demon{
                 ko = true;
             }
 
-            System.out.printf(Format.INDENT.repeat(2) + "Minotauros erleidet %d Schaden", dmg);
+            System.out.printf(Format.indent.repeat(2) + "Minotauros erleidet %d Schaden", dmg);
             if (ko)
                 System.out.println(" und ist besiegt.");
             else
@@ -167,7 +167,7 @@ class Minotauros extends Demon{
             if (hp == 0)
                 ko = true;
 
-            System.out.printf(Format.INDENT.repeat(2) + "Minotauros erleidet %d Schaden", dmg);
+            System.out.printf(Format.indent.repeat(2) + "Minotauros erleidet %d Schaden", dmg);
             if (ko)
                 System.out.println(" und ist besiegt.");
             else

@@ -684,55 +684,55 @@ public class BuildCastle {
     // region Raumobjekt-Konstruktion;      Zuweisung unten in addRoomObjects()
                             // name 1-4, descFull, descEmpty, tryLoot, Item loot, useID           static RoomObject o = new RoomObject();
     //000 Zelle
-    static RoomObject dummyKey = new RoomObject("Schlüssel", "Zellenschlüssel", "Schlüsselring", "", "Ein rostiger Klumpen von Schlüssel, der dem Wärter am Gürtel hängt.", "Du kommst nicht dran.", null, 0);
-    static RoomObject guard = new RoomObject("Wärter", "Wächter", "Gefängniswärter", "", "Ein leicht untersetzter Mann mit Schlagstock, Schlüsselring und schlechtem Schlafmanagement. Am Ring an seinem Gürtel baumelt gut sichtbar ein schwerer Schlüssel und erzittert bei jedem Schnarcher. ", "… nein.", null, 0);
-    static RoomObject bars = new RoomObject("Eisenstangen", "Stangen", "Gitter", "", "Rostige Gitter. In einigen Jahren zerbröseln sie wahrscheinlich von allein.", "Wohl kaum.", null, 0);
-    static RoomObject cell = new RoomObject("Nische", "Zelle", "Gefängniszelle", "", "Eine Zelle mit nichts als einer nackten Pritsche und einem stinkendem Eimer. Aber DICH nennen sie einen Unmenschen …", "Das ergibt keinen Sinn.", null, 0);
-    static RoomObject cot = new RoomObject("Pritsche", "Bett", "Liege", "", "An erholsamen Schlaf ist auf diesem Gestell nicht zu denken.", "Ich bevorzuge mein eigenes Bett in meinem Quartier.", null, 0);
-    static RoomObject bucket = new RoomObject("Eimer", "Nachttopf", "Toilette", "", "Ein Eimer, um die natürlichen Bedürfnisse aufzufangen.", "Auf gar keinen Fall.", null, 0);
-    static RoomObject door = new RoomObject("Tür", "", "Diese mit Schmiedeeisen verstärkte Holztür führt nach Osten aus dem Kerker. Die Wärter vertrauen den Gitterstäben der Zelle anscheinend, denn die Zimmertür wiederum ist nur angelehnt.", "So funktioniert das nicht", null, 0);
-    static RoomObject table = new RoomObject("Tisch", "", "Auf dem Tisch, an dem der Wärter schläft, stehen ein Humpen und eine geschnitzte Schale, einige Spielkarten sind verteilt, und eine Kerze brennt langsam herunter.", "Der ganze Tisch ist zu sperrig zum Mitnehmen.", null, 0);
-    static RoomObject playingCards = new RoomObject("Karten", "Spielkarten", "Kartenspiel", null, "Die Karten sind wild auf dem Tisch verteilt. Nicht feststellbar, ob das Deck vollständig ist.", "Keine Zeit.", null, 0);
-    static RoomObject tankardAndBowl = new RoomObject("Humpen", "Krug", "Schale", "Schüssel", "", "In den Humpen kannst du von hier nicht hineinsehen, in der Schale ist irgend etwas Rotes.", "Du kommst nicht dran.", null, 0);
-    static RoomObject candleClock = new RoomObject("Kerze", "Stundenkerze", "", "Eine Kerze zur Zeitmessung. Es muss später Abend sein.", "Die will ich nicht mit mir rumtragen", null, 0);
+    static RoomObject dummyKey = new RoomObject("dummyKey", "Schlüssel", "Zellenschlüssel", "Schlüsselring", "", "Ein rostiger Klumpen von Schlüssel, der dem Wärter am Gürtel hängt.", "Du kommst nicht dran.", null, 0);
+    static RoomObject guard = new RoomObject("guard", "Wärter", "Wächter", "Gefängniswärter", "", "Ein leicht untersetzter Mann mit Schlagstock, Schlüsselring und schlechtem Schlafmanagement. Am Ring an seinem Gürtel baumelt gut sichtbar ein schwerer Schlüssel und erzittert bei jedem Schnarcher. ", "… nein.", null, 0);
+    static RoomObject bars = new RoomObject("bars", "Eisenstangen", "Stangen", "Gitter", "", "Rostige Gitter. In einigen Jahren zerbröseln sie wahrscheinlich von allein.", "Wohl kaum.", null, 0);
+    static RoomObject cell = new RoomObject("cell", "Nische", "Zelle", "Gefängniszelle", "", "Eine Zelle mit nichts als einer nackten Pritsche und einem stinkendem Eimer. Aber DICH nennen sie einen Unmenschen …", "Das ergibt keinen Sinn.", null, 0);
+    static RoomObject cot = new RoomObject("cot", "Pritsche", "Bett", "Liege", "", "An erholsamen Schlaf ist auf diesem Gestell nicht zu denken.", "Ich bevorzuge mein eigenes Bett in meinem Quartier.", null, 0);
+    static RoomObject bucket = new RoomObject("bucket", "Eimer", "Nachttopf", "Toilette", "", "Ein Eimer, um die natürlichen Bedürfnisse aufzufangen.", "Auf gar keinen Fall.", null, 0);
+    static RoomObject door = new RoomObject("door", "Tür", "", "Diese mit Schmiedeeisen verstärkte Holztür führt nach Osten aus dem Kerker. Die Wärter vertrauen den Gitterstäben der Zelle anscheinend, denn die Zimmertür wiederum ist nur angelehnt.", "So funktioniert das nicht", null, 0);
+    static RoomObject table = new RoomObject("table", "Tisch", "", "Auf dem Tisch, an dem der Wärter schläft, stehen ein Humpen und eine geschnitzte Schale, einige Spielkarten sind verteilt, und eine Kerze brennt langsam herunter.", "Der ganze Tisch ist zu sperrig zum Mitnehmen.", null, 0);
+    static RoomObject playingCards = new RoomObject("playingCards", "Karten", "Spielkarten", "Kartenspiel", null, "Die Karten sind wild auf dem Tisch verteilt. Nicht feststellbar, ob das Deck vollständig ist.", "Keine Zeit.", null, 0);
+    static RoomObject tankardAndBowl = new RoomObject("tankardAndBowl", "Humpen", "Krug", "Schale", "Schüssel", "", "In den Humpen kannst du von hier nicht hineinsehen, in der Schale ist irgend etwas Rotes.", "Du kommst nicht dran.", null, 0);
+    static RoomObject candleClock = new RoomObject("candleClock", "Kerze", "Stundenkerze", "", "Eine Kerze zur Zeitmessung. Es muss später Abend sein.", "Die will ich nicht mit mir rumtragen", null, 0);
 
     //000 Kerker
-    static RoomObject tankardAndBowl2 = new RoomObject("Humpen", "Krug", "Schale", "Schüssel", "Der Humpen ist leer, in der Schale liegt ein einzelnes übriges Radieschen.", "Leer.", "Mich interessiert nur das Radieschen.", BuildItems.alche108, 0);
-    static RoomObject guard2 = new RoomObject("Wärter", "Wächter", "Gefängniswärter", "", "Ein leicht untersetzter Mann mit Schlagstock, Schlüsselring und schlechtem Schlafmanagement. ", "… nein.", null, 0);
+    static RoomObject tankardAndBowl2 = new RoomObject("tankardAndBowl2", "Humpen", "Krug", "Schale", "Schüssel", "Der Humpen ist leer, in der Schale liegt ein einzelnes übriges Radieschen.", "Leer.", "Mich interessiert nur das Radieschen.", BuildItems.alche108, 0);
+    static RoomObject guard2 = new RoomObject("guard2", "Wärter", "Wächter", "Gefängniswärter", "", "Ein leicht untersetzter Mann mit Schlagstock, Schlüsselring und schlechtem Schlafmanagement. ", "… nein.", null, 0);
 
     //001 Vorraum
-    static RoomObject gate = new RoomObject("Gitter", "Gittertür", "Treppe", "", "Die Gittertür vor der Treppe ins Erdgeschoss ist fest verschlossen. Einen Schlüssel könntest du von einem Aufseher erhalten.", "Fest verankert.", null, 0);
-    static RoomObject padlock = new RoomObject("Vorhängeschloss", "Schloss", "", "Verschließt die Gittertür vor der Treppe ins Erdgeschoss. Einen Schlüssel könntest du von einem Aufseher erhalten.", "Hängt fest.", null, 0);
+    static RoomObject gate = new RoomObject("gate", "Gitter", "Gittertür", "Treppe", "", "Die Gittertür vor der Treppe ins Erdgeschoss ist fest verschlossen. Einen Schlüssel könntest du von einem Aufseher erhalten.", "Fest verankert.", null, 0);
+    static RoomObject padlock = new RoomObject("padlock", "Vorhängeschloss", "Schloss", "", "Verschließt die Gittertür vor der Treppe ins Erdgeschoss. Einen Schlüssel könntest du von einem Aufseher erhalten.", "Hängt fest.", null, 0);
 
     //002 Südlicher Schlafsaal
-    static RoomObject earth = new RoomObject("Erdreich", "Erde", "Kalte, wurzeldurchzogene, sich windende Erde. \nHalt – was sich dort windet, ist ein Wurm! Er sieht seltsam aus.", "Kalte, wurzeldurchzogene Erde.", "Weder kann, noch werde ich mich da durchwühlen wie Getier.", BuildItems.alche107, 0);
-    static RoomObject rocks = new RoomObject("Stein", "Steine", "Es sind Steine.", "Es sind Steine.", "Nein. Es sind nur Steine.", null, 0);
+    static RoomObject earth = new RoomObject("earth", "Erdreich", "Erde", "Kalte, wurzeldurchzogene, sich windende Erde. \nHalt – was sich dort windet, ist ein Wurm! Er sieht seltsam aus.", "Kalte, wurzeldurchzogene Erde.", "Weder kann, noch werde ich mich da durchwühlen wie Getier.", BuildItems.alche107, 0);
+    static RoomObject rocks = new RoomObject("rocks", "Stein", "Steine", "Es sind Steine.", "Es sind Steine.", "Nein. Es sind nur Steine.", null, 0);
 
     //010 Offiziersstube
-    static RoomObject sword = new RoomObject("Schwert", "Schwerter", "Waffe", "Waffen", "", "Eine Reihe geschliffener Schwerter schimmert in den Halterungen.", "Stichwaffen sind etwas für Straßenräuber.", null, 0);
-    static RoomObject bat = new RoomObject("Knüppel", "Schlagstock", "Schlagstöcke", "", "Kantige Kiefernholzknüppel, geordnet in Reih und Glied.", "Schlagwaffen sind etwas für Kneipenschläger.", null, 0);
-    static RoomObject shield = new RoomObject("Schild", "Schilde", "", "Polierte Schilde mit dem Wappen des Hauses, einem doppelköpfigen Adler mit Heiligenschein.", "Mit so einer Platte am Arm lassen sich keine Zauber wirken.", null, 0);
-    static RoomObject armor = new RoomObject("Rüstung", "Rüstungen", "", "Einige Rüstungsgarnituren aus Leder, imprägniert mit dem Schweiß der Vorbesitzerinnen und Vorbesitzer.", "In so steifem Leder lassen sich kaum Zauber wirken. Und sie müffeln.", null, 0);
+    static RoomObject sword = new RoomObject("sword", "Schwert", "Schwerter", "Waffe", "Waffen", "", "Eine Reihe geschliffener Schwerter schimmert in den Halterungen.", "Stichwaffen sind etwas für Straßenräuber.", null, 0);
+    static RoomObject bat = new RoomObject("bat", "Knüppel", "Schlagstock", "Schlagstöcke", "", "Kantige Kiefernholzknüppel, geordnet in Reih und Glied.", "Schlagwaffen sind etwas für Kneipenschläger.", null, 0);
+    static RoomObject shield = new RoomObject("shield", "Schild", "Schilde", "", "Polierte Schilde mit dem Wappen des Hauses, einem doppelköpfigen Adler mit Heiligenschein.", "Mit so einer Platte am Arm lassen sich keine Zauber wirken.", null, 0);
+    static RoomObject armor = new RoomObject("armor", "Rüstung", "Rüstungen", "", "Einige Rüstungsgarnituren aus Leder, imprägniert mit dem Schweiß der Vorbesitzerinnen und Vorbesitzer.", "In so steifem Leder lassen sich kaum Zauber wirken. Und sie müffeln.", null, 0);
 
     //011 Vorratskammer
-    static RoomObject sausage = new RoomObject("Wurst", "Würste", "", "Haltbare Würste mit östlichen Gewürzen." ,"Danach ist mir gerade nicht.", null, 0);
-    static RoomObject ham = new RoomObject("Schinken", "", "Intensiv über heimischem Nadelholz geräuchert.", "Danach ist mir gerade nicht", null, 0);
-    static RoomObject beer = new RoomObject("Bier", "Bierfass", "", "Das dunkle Bier, für das das örtliche Kloster bekannt ist.", "Jetzt nicht.", null, 0);
-    static RoomObject wine = new RoomObject("Wein", "Weinfass", "", "Vollmundiger Wein aus südlichen Gefilden.", "Jetzt nicht.",  null, 0);
-    static RoomObject cheese = new RoomObject("Käse", "Ein Laib nussig-cremiger und sehr nahrhafter Käse.", "Ein Laib nussig-cremiger und sehr nahrhafter Käse. Eine Scheibe hast du abgeschnitten.", "Mehr ist nicht nötig.", BuildItems.cheese, 0);
-    static RoomObject bread = new RoomObject("Brot", "Ein Laib fluffiges Brot mit knuspernder Kruste.", "Ein Laib fluffiges Brot mit knuspernder Kruste. Eine Scheibe hast du abgeschnitten.", "Mehr ist nicht nötig.", BuildItems.bread, 0);
-    static RoomObject pickles = new RoomObject("Essiggurke", "Essiggurken", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt.", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt. Eine hast du dir rausgeholt.", "Mehr ist nicht nötig.", BuildItems.pickle, 0);
+    static RoomObject sausage = new RoomObject("sausage", "Wurst", "Würste", "", "Haltbare Würste mit östlichen Gewürzen." ,"Danach ist mir gerade nicht.", null, 0);
+    static RoomObject ham = new RoomObject("ham", "Schinken", "", "Intensiv über heimischem Nadelholz geräuchert.", "Danach ist mir gerade nicht", null, 0);
+    static RoomObject beer = new RoomObject("beer", "Bier", "Bierfass", "", "Das dunkle Bier, für das das örtliche Kloster bekannt ist.", "Jetzt nicht.", null, 0);
+    static RoomObject wine = new RoomObject("wine", "Wein", "Weinfass", "", "Vollmundiger Wein aus südlichen Gefilden.", "Jetzt nicht.",  null, 0);
+    static RoomObject cheese = new RoomObject("cheese", "Käse", "Ein Laib nussig-cremiger und sehr nahrhafter Käse.", "Ein Laib nussig-cremiger und sehr nahrhafter Käse. Eine Scheibe hast du abgeschnitten.", "Mehr ist nicht nötig.", BuildItems.cheese, 0);
+    static RoomObject bread = new RoomObject("bread", "Brot", "Ein Laib fluffiges Brot mit knuspernder Kruste.", "Ein Laib fluffiges Brot mit knuspernder Kruste. Eine Scheibe hast du abgeschnitten.", "Mehr ist nicht nötig.", BuildItems.bread, 0);
+    static RoomObject pickles = new RoomObject("pickles", "Essiggurke", "Essiggurken", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt.", "Ein Fässchen Gurken, süß-sauer mit Senfkörnern und Dill eingelegt. Eine hast du dir rausgeholt.", "Mehr ist nicht nötig.", BuildItems.pickle, 0);
 
     //012 Nördlicher Schlafsaal
 
     //020 Badestube
-    static RoomObject tub = new RoomObject("Badezuber", "Zuber", "Mit lauwarmem Seifenwasser angefüllt. Da schwimmt etwas … sind das Blüten?", "Mit lauwarmem Seifenwasser angefüllt.", "Viel zu schwer.", BuildItems.alche106, 0);
-    static RoomObject water = new RoomObject("Wasser", "", "Klares Wasser", "Gerade nicht.", null, 0);
-    static RoomObject hair = new RoomObject("Haar", "Haare", "Haarbüschel", "", "Der Barbier muss da gewesen sein.", "Ich mache mir Sorgen wegen der Hygiene.", null, 0);
+    static RoomObject tub = new RoomObject("tub", "Badezuber", "Zuber", "Mit lauwarmem Seifenwasser angefüllt. Da schwimmt etwas … sind das Blüten?", "Mit lauwarmem Seifenwasser angefüllt.", "Viel zu schwer.", BuildItems.alche106, 0);
+    static RoomObject water = new RoomObject("water", "Wasser", "", "Klares Wasser", "Gerade nicht.", null, 0);
+    static RoomObject hair = new RoomObject("hair", "Haar", "Haare", "Haarbüschel", "", "Der Barbier muss da gewesen sein.", "Ich mache mir Sorgen wegen der Hygiene.", null, 0);
 
     //021 Küche
-    static RoomObject latch = new RoomObject("Riegel", "", "Der Riegel verschließt die Tür nach Süden.", "Der Riegel kann verwendet werden, das Mitnehmen gestaltet sich schwieriger.", null, 21);
-    static RoomObject pot = new RoomObject("Topf", "Kessel", "", "Braun und eintönig köchelt ein Eintopf da drin schon ewig vor sich hin.", "Zu schwer. Zu schmutzig.", null, 0);
+    static RoomObject latch = new RoomObject("latch", "Riegel", "", "Der Riegel verschließt die Tür nach Süden.", "Der Riegel kann verwendet werden, das Mitnehmen gestaltet sich schwieriger.", null, 21);
+    static RoomObject pot = new RoomObject("pot", "Topf", "Kessel", "", "Braun und eintönig köchelt ein Eintopf da drin schon ewig vor sich hin.", "Zu schwer. Zu schmutzig.", null, 0);
 
     //022 Wachkantine
 
@@ -784,5 +784,17 @@ public class BuildCastle {
         castle[2][2][0] = room220;      castle[2][2][1] = room221;      castle[2][2][2] = room222;
         castle[2][1][0] = room210;      castle[2][1][1] = room211;      castle[2][1][2] = room212;
         castle[2][0][0] = room200;      castle[2][0][1] = room201;      castle[2][0][2] = room202;
+    }
+    public static void checkRooms(){
+        // Dreifach verschachtelte For-Schleife, um alle Räume im 3D-Array durchzugehen:
+        for (Room[][] a : BuildCastle.castle) {          // Stockwerke im Schloss
+            for (Room[] b : a) {                         // Raumzeilen im Stockwerk
+                for (Room r : b) {                       // Räume in Raumzeile
+                    if (r == null)                       // Absturzursache abfangen
+                        continue;
+                    // Code
+                }
+            }
+        }
     }
 }

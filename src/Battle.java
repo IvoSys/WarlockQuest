@@ -161,7 +161,7 @@ public class Battle {
 
         Format.printText("Wähle einen Dämon zum Beschwören:");
         for (Demon d : Player.team) {
-            System.out.printf(Format.INDENT + "[%d] %-16s", counter, d.name);
+            System.out.printf(Format.indent + "[%d] %-16s", counter, d.name);
             if (d.ko) {
                 System.out.println(">> BESIEGT <<");
             }
@@ -172,12 +172,12 @@ public class Battle {
         }
         while (!inputValid) {
             try {
-                System.out.print(Format.INDENT + "> ");
+                System.out.print(Format.indent + "> ");
                 pick = sc.nextInt();
                 if (pick < 1 || pick > Player.team.size()) {
-                    System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d. \n", Player.team.size());
+                    System.out.printf(Format.indent + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d. \n", Player.team.size());
                 } else if (Player.team.get(pick - 1).ko) {
-                    System.out.printf(Format.INDENT + "%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
+                    System.out.printf(Format.indent + "%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
                 } else {
                     Demon.summon(pick - 1);
                     inputValid = true;
@@ -218,7 +218,7 @@ public class Battle {
             if (!e.ko) {
                 printEntity(e.name, e.hp, e.hpMax);
             } else {
-                System.out.printf(Format.INDENT + "%-20s >> BESIEGT <<", e.name);
+                System.out.printf(Format.indent + "%-20s >> BESIEGT <<", e.name);
             }
             if (e.lifelined)
                 System.out.printf(" – Lebenslinie (%d)", e.counterlifeline);
@@ -235,7 +235,7 @@ public class Battle {
         System.out.println();
         if (demon.savage)
             Format.printText("(wütend)");
-        System.out.printf(Format.INDENT + "[1] %-16s ", demon.attackName);
+        System.out.printf(Format.indent + "[1] %-16s ", demon.attackName);
         if (demon == BuildItems.dem01 && BuildItems.dem01.roar > 0)
             System.out.printf("(+%d)\n", BuildItems.dem01.roar);
         else
@@ -247,16 +247,16 @@ public class Battle {
         Format.printText("[3] " + demon.selfBuffName);
         if (!malActed) {
             Format.printMenuDivider("-");
-            System.out.printf(Format.INDENT + "[4] Zauber           (%d/%d MP)\n", Player.mp, Player.mpMax);
+            System.out.printf(Format.indent + "[4] Zauber           (%d/%d MP)\n", Player.mp, Player.mpMax);
             Format.printText("[5] Beschwören");
 
         }
-        System.out.print(Format.INDENT + "> ");
+        System.out.print(Format.indent + "> ");
     }
     public static void printEnemies(){
         counter = 1;
         for (Enemy e : enemyTeam) {
-            System.out.printf(Format.INDENT + "[%d] %-20s", counter, e.name);
+            System.out.printf(Format.indent + "[%d] %-20s", counter, e.name);
             counter++;
             if (!e.ko)
                 System.out.printf(" (%d/%d HP)", e.hp, e.hpMax);
@@ -274,14 +274,14 @@ public class Battle {
         }
     }
     static void printEntity(String name, int hp, int hpMax) {
-        System.out.printf(Format.INDENT + "%-20s (%d/%d HP)", name, hp, hpMax);
+        System.out.printf(Format.indent + "%-20s (%d/%d HP)", name, hp, hpMax);
     }
     public static void printSpellbook() {
         boolean empty = true;
         counter = 1;
         Format.printMenuHeader("Zauberbuch");
         for (Spell s : Player.spellbook) {
-            System.out.printf(Format.INDENT + "[%d] %-13s (%d Mana", counter, s.name, s.mpCost);
+            System.out.printf(Format.indent + "[%d] %-13s (%d Mana", counter, s.name, s.mpCost);
             if (s.aoe)
                 System.out.print(", Flächenwirkung");
             if (s.dur != 0)
@@ -299,7 +299,7 @@ public class Battle {
         counter = 1;
         Format.printMenuHeader("Dämonen");
         for (Demon d : Player.team) {
-            System.out.printf(Format.INDENT + "[%d] %-16s", counter, d.name);
+            System.out.printf(Format.indent + "[%d] %-16s", counter, d.name);
             if (d.ko) {
                 System.out.println(">> BESIEGT <<");
             } else {
@@ -318,14 +318,14 @@ public class Battle {
         while (!inputValid) {
             Format.printText("Wähle ein Ziel. (Zurück: 0)");
             try {
-                System.out.print(Format.INDENT + "> ");
+                System.out.print(Format.indent + "> ");
                 pickedTarget = sc.nextInt();
                 if (pickedTarget < 0 || pickedTarget > enemyTeam.size()) {
-                    System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
+                    System.out.printf(Format.indent + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
                 } else if (pickedTarget == 0) {
                     break;
                 } else if (enemyTeam.get(pickedTarget - 1).ko) {
-                    System.out.printf(Format.INDENT + "%s wurde bereits besiegt, wähle einen anderen Gegner. \n", enemyTeam.get(pickedTarget - 1).name);
+                    System.out.printf(Format.indent + "%s wurde bereits besiegt, wähle einen anderen Gegner. \n", enemyTeam.get(pickedTarget - 1).name);
                 } else {
                     enemyTeam.get(pickedTarget - 1).applyDmgEvade(demon.attack());
                     inputValid = true;
@@ -370,7 +370,7 @@ public class Battle {
             inputValid = false;
             while (!inputValid) {
                 try {
-                    System.out.print(Format.INDENT + "> ");
+                    System.out.print(Format.indent + "> ");
                     pick = sc.nextInt();
                     if (pick == 0) {
                         break;
@@ -401,10 +401,10 @@ public class Battle {
         while (!inputValid) {
             Format.printText("Wähle ein Ziel. (Zurück: 0)");
             try {
-                System.out.print(Format.INDENT + "> ");
+                System.out.print(Format.indent + "> ");
                 pickedTarget = sc.nextInt();
                 if (pickedTarget < 0 || pickedTarget > enemyTeam.size()) {
-                    System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
+                    System.out.printf(Format.indent + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", enemyTeam.size());
                 } else if (pickedTarget == 0) {
                     break;
                 }
@@ -425,14 +425,14 @@ public class Battle {
             inputValid = false;
             while (!inputValid) {
                 try {
-                    System.out.print(Format.INDENT + "> ");
+                    System.out.print(Format.indent + "> ");
                     pick = sc.nextInt();
                     if (pick == 0) {
                         break;
                     } else if (pick < 0 || pick > Player.team.size()) {
-                        System.out.printf(Format.INDENT + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", Player.team.size());
+                        System.out.printf(Format.indent + "Ungültige Eingabe. Wähle eine Zahl zwischen 1 und %d oder die 0. \n", Player.team.size());
                     } else if (Player.team.get(pick - 1).ko) {
-                        System.out.printf(Format.INDENT + "%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
+                        System.out.printf(Format.indent + "%s wurde bereits besiegt, beschwöre einen anderen Dämon. \n", Player.team.get(pick - 1).name);
                     } else {
                         endRoundEffectsDemon();
                         endLifelines();
@@ -460,7 +460,7 @@ public class Battle {
         for (Enemy e : enemyTeam) {
             if (e.soulGrabbed) {
                 e.soulGrabbed = false;
-                System.out.printf(Format.INDENT + "Das Band zwischen Maleficarius und %s erlischt. \n", e.name);
+                System.out.printf(Format.indent + "Das Band zwischen Maleficarius und %s erlischt. \n", e.name);
             }
         }
     }
@@ -468,7 +468,7 @@ public class Battle {
         for (Enemy e : enemyTeam) {
             if (e.lifelined) {
                 e.lifelined = false;
-                System.out.printf(Format.INDENT + "Die Lebenslinie zwischen %s und %s reißt. \n", e.name, demon.name);
+                System.out.printf(Format.indent + "Die Lebenslinie zwischen %s und %s reißt. \n", e.name, demon.name);
             }
         }
     }
@@ -569,7 +569,7 @@ public class Battle {
                         System.out.println(e.name + " beißt sich fest.");
                     }
                 } else {
-                    System.out.printf(Format.INDENT + "%s hat sich in %s festgebissen und trifft automatisch. \n", e.name, demon.name);
+                    System.out.printf(Format.indent + "%s hat sich in %s festgebissen und trifft automatisch. \n", e.name, demon.name);
                     demon.applyDmg(e.attack());
                 }
             }

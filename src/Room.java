@@ -75,12 +75,11 @@ public class Room {
         String finalDesc = fullDesc.toString();
         Format.printText(finalDesc);
     }
-
     public void useItem(String input){
         boolean found = false;
-        for (Item i : Player.inv){
+        for (Item i : Player.inventory){
             if (input.contains(i.name.toLowerCase())){              // Wenn Eingabe den Namen eines Items im Inventar enthält und
-                if(i.ID == Player.room.id){                         // wenn die puzzleID dieses Items zu der des aktuellen Raums passt, dann …
+                if(i.keyID == Player.room.id){                         // wenn die puzzleID dieses Items zu der des aktuellen Raums passt, dann …
                     if (i instanceof Key){                          // a) wenn Item ein Schlüssel ist
                         unlock(i);
                     } else if (i instanceof PuzzleItem){            // b) wenn Item ein Puzzle-Item ist
@@ -99,7 +98,6 @@ public class Room {
         if (!found)
             Format.printText("Nicht zu finden.");
     }
-
     public void unlock(Item i){                     // Aktuelle Lösung mit "if != null" für automatische Umsetzung oder doch alles in Switch-Case für Übersicht, was wann passiert?
         Room room = Player.room;
         room.doorUnlocked = true;
@@ -107,8 +105,8 @@ public class Room {
             Format.printText(room.whenUnlocked);
         if (room.descDoorsB != null)                // Türbeschreibungen aktualisieren
             room.descDoors = room.descDoorsB;
-        switch (room.id){                           //Individuelle Ereignisse für entriegelte Räume
-            case 12:                                            //
+        switch (room.id){
+            case 12:
                 BuildCastle.castle[0][1][2].up = true;
                 break;
             default:
@@ -116,9 +114,8 @@ public class Room {
                 break;
         }
         if (i.isConsumed)
-            Player.inv.remove(i);                   // Schlüssel ggf. aus Inventar nehmen
+            Player.inventory.remove(i);                   // Schlüssel ggf. aus Inventar nehmen
     }
-
     public void solve(Item i){
         Room room = Player.room;
         if (room.whenSolved != null) {
@@ -144,11 +141,10 @@ public class Room {
                 break;
         }
         if (i.isConsumed) {                         // Puzzle-Item ggf. aus Inventar nehmen
-            Player.inv.remove(i);
+            Player.inventory.remove(i);
         }
         room.puzzleSolved = true;                   // Raum als gelöst markieren
     }
-
     public boolean useRoomObject(String input){
         boolean found = false;
         for (RoomObject i : Player.room.objects) {

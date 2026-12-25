@@ -1,5 +1,6 @@
 public abstract class Item {
 
+    protected String id;
     protected String name;
     protected String desc;
     protected String nameVague;
@@ -7,37 +8,36 @@ public abstract class Item {
     protected String onPickup;             // String beim Einsammeln
     protected int num = 1;
     protected boolean isConsumed = true;
-    protected int ID = 0;                  // ID für Schlüssel und Rätselitems, wird mit der ID des Raums abgeglichen, 0 für neutral, room000 stattdessen -1
+    protected int keyID = 0;               // ID für Schlüssel und Rätselitems, wird mit der ID des Raums abgeglichen, 0 für neutral, room000 stattdessen -1
     protected int combiID = 0;             // ID zum Kombinieren zweier Items. Zwei Items mit gleicher combiID können kombiniert werden, Items mit combiID  0 können nicht kombiniert werden, daher Standardwert.
                                            // Negative combiID für Bündel – mit "u.(name)" verwenden, um auszupacken. Bündel wird gelöscht, Inhalt kommt ins Inventar.
 
     public static void consume(Item itemConsumed) {
-        if (Player.inv.contains(itemConsumed)) {
-            int i = Player.inv.indexOf(itemConsumed);
-            Player.inv.get(i).num--;
-            System.out.printf(Format.INDENT + "%s verbraucht \n", Player.inv.get(i).name);
-            if  (Player.inv.get(i).num <= 0) {
-                Player.inv.remove(i);
+        if (Player.inventory.contains(itemConsumed)) {
+            int i = Player.inventory.indexOf(itemConsumed);
+            Player.inventory.get(i).num--;
+            System.out.printf(Format.indent + "%s verbraucht \n", Player.inventory.get(i).name);
+            if  (Player.inventory.get(i).num <= 0) {
+                Player.inventory.remove(i);
             }
         } else {
             Format.printText("Item nicht im Inventar.");
         }
     }
-
     public static boolean consumeMult(Item itemConsumed, int numConsumed) {
         boolean success = false;
 
-        if (Player.inv.contains(itemConsumed)) {
-            int i = Player.inv.indexOf(itemConsumed);
-            if (Player.inv.get(i).num >= numConsumed) {
-                Player.inv.get(i).num -= numConsumed;
+        if (Player.inventory.contains(itemConsumed)) {
+            int i = Player.inventory.indexOf(itemConsumed);
+            if (Player.inventory.get(i).num >= numConsumed) {
+                Player.inventory.get(i).num -= numConsumed;
                 success = true;
-                System.out.printf(Format.INDENT + "%dx %s verbraucht", numConsumed, Player.inv.get(i).name);
+                System.out.printf(Format.indent + "%dx %s verbraucht", numConsumed, Player.inventory.get(i).name);
             } else {
-                System.out.printf(Format.INDENT + "Nicht ausreichend vorhanden: %s \n", itemConsumed.name);
+                System.out.printf(Format.indent + "Nicht ausreichend vorhanden: %s \n", itemConsumed.name);
             }
-            if  (Player.inv.get(i).num <= 0) {
-                Player.inv.remove(i);
+            if  (Player.inventory.get(i).num <= 0) {
+                Player.inventory.remove(i);
                 System.out.println(", Vorrat erschöpft.");
             } else {
                 System.out.println(".");
@@ -47,33 +47,30 @@ public abstract class Item {
         }
         return success;
     }
-
     public static void obtain(Item itemObtained) {
-        if (Player.inv.contains(itemObtained)) {
-            int i = Player.inv.indexOf(itemObtained);
-            Player.inv.get(i).num++;
+        if (Player.inventory.contains(itemObtained)) {
+            int i = Player.inventory.indexOf(itemObtained);
+            Player.inventory.get(i).num++;
         } else {
-            Player.inv.add(itemObtained);
+            Player.inventory.add(itemObtained);
         }
-        System.out.printf(Format.INDENT + "%s erhalten \n", itemObtained.name);
+        System.out.printf(Format.indent + "%s erhalten \n", itemObtained.name);
     }
-
     public static void obtainMult(Item itemObtained, int numObtained) {
-        if (Player.inv.contains(itemObtained)) {
-            int i = Player.inv.indexOf(itemObtained);
-            Player.inv.get(i).num += numObtained;
+        if (Player.inventory.contains(itemObtained)) {
+            int i = Player.inventory.indexOf(itemObtained);
+            Player.inventory.get(i).num += numObtained;
         } else {
-            Player.inv.add(itemObtained);
-            Player.inv.getLast().num = numObtained;
+            Player.inventory.add(itemObtained);
+            Player.inventory.getLast().num = numObtained;
         }
         System.out.printf("%dx %s erhalten \n", numObtained, itemObtained.name);
     }
-
     public static void unpack(String input){
         Item toUnpack = null;
         int id = 0;
 
-        for (Item i : Player.inv) {
+        for (Item i : Player.inventory) {
             if (i.name.toLowerCase().equals(input) || i.nameVague.toLowerCase().equals(input)) {
                 toUnpack = i;
                 id = i.combiID;
@@ -84,7 +81,7 @@ public abstract class Item {
                 obtain(BuildItems.evoc01);
                 obtain(BuildItems.scrollViciousSeed);
                 obtain(BuildItems.scrollBloodletting);
-                Player.inv.remove(toUnpack);
+                Player.inventory.remove(toUnpack);
                 System.out.println();
                 Format.printText("Schriftrollen! … Drei von etlichen mehr. Die Wachen müssen einen Großteil deiner Pergamente und Trankzutaten gestohlen haben. \nOb diese Proleten überhaupt lesen können? Hoffentlich treiben sie mit deinen wertvollen Formeln keinen Mumpitz.");
                 break;
@@ -102,7 +99,6 @@ public abstract class Item {
                 System.out.println("DEBUG: Item-Bündel konnte nicht aufgelöst werden, Case-Zuordnung in Item.unpack() nicht möglich."); break;
         }
     }
-
     public static void combine(String input1, String input2) {
         if (input1.equals(input2)) {                // Abbruch, wenn zweimal gleiches Item eingegeben wurde
             Format.printText("Das funktioniert nur mit zwei unterschiedlichen Gegenständen.");
@@ -113,7 +109,7 @@ public abstract class Item {
             if (input1.equals("daimon") || input2.equals("daimon"))
                 Format.printText("DAIMON: \"Denk nicht mal dran!\"");
 
-            for (Item i : Player.inv) {                                // Inventar durchgeben,
+            for (Item i : Player.inventory) {                                // Inventar durchgeben,
                 if (input1.equals(i.name.toLowerCase())) {      // wenn input mit Namen eines Items genau übereinstimmt
                     item1 = i;                                  // Item in Wegwerfvariable speichern
                 }
@@ -183,99 +179,61 @@ public abstract class Item {
                 }
             }
         }
+    }}
+
+class CoreItem extends Item {
+    public CoreItem(String id, String name, String desc) {
+        this.id = id;
+        this.name = name;
+        this.desc = desc;
+        this.keyID = 0;
+        this.combiID = 0;
+        this.nameVague = "";
     }
 }
-
-class Evocation extends Item {
-
-    String demonName;
-    String hint;
-
-    public Evocation(String scrollTitle, String nameVague, String desc, String onPickup, String demonName, String hint) {
-        name = scrollTitle;                     //Name der Beschwörungsformel
-        this.nameVague = nameVague;
-        this.desc = desc;                       //Text mit Rätsel zum trueName des Dämonen
-        this.onPickup = onPickup;
-        this.demonName = demonName;   //Kann mit name-Variablen des Dämonen abgeglichen werden
-        this.hint = hint;
-    }
-
-    public static void bind() {
-        boolean success = false;
-        Format.printText("Du machst dich bereit, einen neuen Dämon zu versklaven. Gib seinen wahren Namen ein, und sei genau!");
-        System.out.print(Format.INDENT + "> ");
-        WarlockQuest.input = WarlockQuest.sc.nextLine().trim();                     // Nutzer gibt ein, was er für wahren Namen eines Dämonen hält.
-        for (int i = 0; i < BuildItems.freeDem.size(); i++) {                     // Liste durchgehen und
-            if (BuildItems.freeDem.get(i).name.equalsIgnoreCase(WarlockQuest.input)) {  // Dämon finden, dessen name mit der Eingabe übereinstimmt.
-                Demon toBind = BuildItems.freeDem.get(i);                         // Treffer für Lesbarkeit in temp-Variablen speichern.
-
-                if (Player.team.contains(toBind)) {                                 // Prüfen, ob dieser Dämon bereits gebunden wurde.
-                    Format.printText("Diesen Dämon hast du bereits gebunden.");
-
-                } else {                                                            // Wenn nicht, dann
-                    for (Item j : Player.inv) {                                     // Inventar durchgehen und prüfen,
-                        if (j.name.contains("Beschwörungsformel") && !j.name.contains("des vertrauten Geistes")) {
-                            if (((Evocation) j).demonName.equals(toBind.name)) { // ob Beschwörungsformel für diesen Dämon in Besitz ist
-                                Player.inv.remove(j);                                   // Wenn ja, kann Formel vernichtet und Dämon gebunden werden.
-                                toBind.toPlayerLevel();                                 // Dämon-Stufe anpassen und …
-                                Player.team.add(toBind);                                // endlich ins Team aufnehmen!
-                                Format.printText(toBind.textWhenBound);
-                                System.out.println();
-                                success = true;                                         // Den Prozess als erfolgreich kennzeichnen und Schleife abbrechen.
-                                if (toBind.name.equals(BuildItems.dem01.name)) {
-                                    Format.printDaimon("Yeah, mit diesem Viech zeigen wir den Wachen, wo der Hammer hängt!");
-                                    BuildCastle.dorm012.daimon = BuildCastle.dorm012.daimonB;
-                                }
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        if (!success)                   // Wenn das Ganze nicht funktioniert hat, anderen Text ausgeben
-            Format.printText("Hämisches Gelächter hämmert in deinem Schädel hin und her wie der Klöppel eine Glocke. Dieses Mal hast du keinen neuen Diener erhalten.");
-    }
-
-    public static void hint() {
-        boolean found = false;
-        for (Item i : Player.inv)
-            if (i instanceof Evocation) {
-                System.out.println(Format.INDENT + ((Evocation) i).hint);
-                found = true;
-            }
-        if (!found)
-            Format.printText("Keine ungelöste Beschwörungsformel im Inventar.");
-
-    }
-
-}
-
 class GeneralItem extends Item {
-    public GeneralItem(String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
+    public GeneralItem(String id, String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
+        this.id = id;
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
         this.descInRoom = descInRoom;
         this.onPickup = onPickup;
-        this.ID = roomID;
+        this.keyID = roomID;
         this.combiID = combiID;
     }
 }
+class Key extends Item {
 
-class CoreItem extends Item {
-    public CoreItem(String name, String desc) {
+    public Key(String id, String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
+        this.id = id;
         this.name = name;
+        this.nameVague = nameVague;
         this.desc = desc;
-        this.ID = 0;
-        this.combiID = 0;
-        this.nameVague = "";
+        this.descInRoom = descInRoom;
+        this.onPickup = onPickup;
+        this.keyID = roomID;
+        this.combiID = combiID;
+    }
+}
+class PuzzleItem extends Item {
+
+    public PuzzleItem(String id, String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
+        this.id = id;
+        this.name = name;
+        this.nameVague = nameVague;
+        this.desc = desc;
+        this.descInRoom = descInRoom;
+        this.onPickup = onPickup;
+        this.keyID = roomID;
+        this.combiID = combiID;
     }
 }
 
 class Ingredience extends Item {
 
-    public Ingredience(String name, String nameVague, String desc, String descInRoom, String onPickup, int combiID) {
+    public Ingredience(String id, String name, String nameVague, String desc, String descInRoom, String onPickup, int combiID) {
+        this.id = id;
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
@@ -284,33 +242,6 @@ class Ingredience extends Item {
         this.combiID = combiID;
     }
 }
-
-class Key extends Item {
-
-    public Key(String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
-        this.name = name;
-        this.nameVague = nameVague;
-        this.desc = desc;
-        this.descInRoom = descInRoom;
-        this.onPickup = onPickup;
-        this.ID = roomID;
-        this.combiID = combiID;
-    }
-}
-
-class PuzzleItem extends Item {
-
-    public PuzzleItem(String name, String nameVague, String desc, String descInRoom, String onPickup, int roomID, int combiID) {
-        this.name = name;
-        this.nameVague = nameVague;
-        this.desc = desc;
-        this.descInRoom = descInRoom;
-        this.onPickup = onPickup;
-        this.ID = roomID;
-        this.combiID = combiID;
-    }
-}
-
 abstract class Potion extends Item{
 
     protected int str;
@@ -318,7 +249,7 @@ abstract class Potion extends Item{
     public Potion() {}
 
     public static void drink(String trank) {
-        for (Item i : Player.inv) {
+        for (Item i : Player.inventory) {
             if (i instanceof Potion && i.name.toLowerCase().equals(trank)) {
                 if (((Potion) i).effect()) {
                     Item.consume(i);
@@ -331,10 +262,10 @@ abstract class Potion extends Item{
     public abstract boolean effect();
 
 }
-
 class Healthpotion extends Potion{
 
-    public Healthpotion(String name, String nameVague, String desc, int str, int combiID) {
+    public Healthpotion(String id, String name, String nameVague, String desc, int str, int combiID) {
+        this.id = id;
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
@@ -354,20 +285,20 @@ class Healthpotion extends Potion{
         } else {
 
             for (Demon d : Player.team) {
-                System.out.printf(Format.INDENT + "[%d] %s \t", count, d.name);
+                System.out.printf(Format.indent + "[%d] %s \t", count, d.name);
                 if (d.ko)
                     System.out.println(">> BESIEGT <<");
                 else
                     System.out.printf(" (%d/%d HP) \n", d.hp, d.hpMax);
             }
             Format.printText("Welchem Dämon willst du den Trank einflößen?");
-            System.out.print(Format.INDENT + "> ");
+            System.out.print(Format.indent + "> ");
             pick = WarlockQuest.sc.nextInt();
 
             Demon healedDemon = Player.team.get(pick - 1);
 
             if (healedDemon.hp == healedDemon.hpMax) {
-                System.out.printf(Format.INDENT + "%s ist nicht verletzt", healedDemon.name);
+                System.out.printf(Format.indent + "%s ist nicht verletzt", healedDemon.name);
             } else {
                 healedDemon.hp += str;
                 healedDemon.ko = false;             // falls Heiltränke wiederbeleben können sollen, sonst stattdessen in if-Bedingung aufnehmen.
@@ -376,17 +307,17 @@ class Healthpotion extends Potion{
                     healedDemon.hp = healedDemon.hpMax;
                     Format.printText(healedDemon.name + " wurde vollständig geheilt.");
                 } else {
-                    System.out.printf(Format.INDENT + "%s wurde auf %d/%d HP geheilt.\n", healedDemon.name, healedDemon.hp, healedDemon.hpMax);
+                    System.out.printf(Format.indent + "%s wurde auf %d/%d HP geheilt.\n", healedDemon.name, healedDemon.hp, healedDemon.hpMax);
                 }
             }
         }
         return success;
     }
 }
-
 class Levelpotion extends Potion {
 
-    public Levelpotion(String name, String nameVague, String desc, int combiID) {
+    public Levelpotion(String id, String name, String nameVague, String desc, int combiID) {
+        this.id = id;
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
@@ -394,15 +325,13 @@ class Levelpotion extends Potion {
     }
 
     public boolean effect() {
-
         return Player.levelUp();
-
     }
 }
-
 class Manapotion extends Potion{
 
-    public Manapotion(String name, String nameVague, String desc, int str, int combiID) {
+    public Manapotion(String id, String name, String nameVague, String desc, int str, int combiID) {
+        this.id = id;
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;
@@ -432,11 +361,74 @@ class Manapotion extends Potion{
     }
 }
 
+class Evocation extends Item {
+
+    String demonName;
+    String hint;
+
+    public Evocation(String id, String scrollTitle, String nameVague, String desc, String onPickup, String demonName, String hint) {
+        name = scrollTitle;                     //Name der Beschwörungsformel
+        this.nameVague = nameVague;
+        this.desc = desc;                       //Text mit Rätsel zum trueName des Dämonen
+        this.onPickup = onPickup;
+        this.demonName = demonName;   //Kann mit name-Variablen des Dämonen abgeglichen werden
+        this.hint = hint;
+    }
+
+    public static void bind() {
+        boolean success = false;
+        Format.printText("Du machst dich bereit, einen neuen Dämon zu versklaven. Gib seinen wahren Namen ein, und sei genau!");
+        System.out.print(Format.indent + "> ");
+        WarlockQuest.input = WarlockQuest.sc.nextLine().trim();                     // Nutzer gibt ein, was er für wahren Namen eines Dämonen hält.
+        for (int i = 0; i < BuildItems.freeDem.size(); i++) {                     // Liste durchgehen und
+            if (BuildItems.freeDem.get(i).name.equalsIgnoreCase(WarlockQuest.input)) {  // Dämon finden, dessen name mit der Eingabe übereinstimmt.
+                Demon toBind = BuildItems.freeDem.get(i);                         // Treffer für Lesbarkeit in temp-Variablen speichern.
+
+                if (Player.team.contains(toBind)) {                                 // Prüfen, ob dieser Dämon bereits gebunden wurde.
+                    Format.printText("Diesen Dämon hast du bereits gebunden.");
+
+                } else {                                                            // Wenn nicht, dann
+                    for (Item j : Player.inventory) {                                     // Inventar durchgehen und prüfen,
+                        if (j.name.contains("Beschwörungsformel") && !j.name.contains("des vertrauten Geistes")) {
+                            if (((Evocation) j).demonName.equals(toBind.name)) { // ob Beschwörungsformel für diesen Dämon in Besitz ist
+                                Player.inventory.remove(j);                                   // Wenn ja, kann Formel vernichtet und Dämon gebunden werden.
+                                toBind.toPlayerLevel();                                 // Dämon-Stufe anpassen und …
+                                Player.team.add(toBind);                                // endlich ins Team aufnehmen!
+                                Format.printText(toBind.textWhenBound);
+                                System.out.println();
+                                success = true;                                         // Den Prozess als erfolgreich kennzeichnen und Schleife abbrechen.
+                                if (toBind.name.equals(BuildItems.dem01.name)) {
+                                    Format.printDaimon("Yeah, mit diesem Viech zeigen wir den Wachen, wo der Hammer hängt!");
+                                    BuildCastle.dorm012.daimon = BuildCastle.dorm012.daimonB;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (!success)                   // Wenn das Ganze nicht funktioniert hat, anderen Text ausgeben
+            Format.printText("Hämisches Gelächter hämmert in deinem Schädel hin und her wie der Klöppel eine Glocke. Dieses Mal hast du keinen neuen Diener erhalten.");
+    }
+    public static void hint() {
+        boolean found = false;
+        for (Item i : Player.inventory)
+            if (i instanceof Evocation) {
+                System.out.println(Format.indent + ((Evocation) i).hint);
+                found = true;
+            }
+        if (!found)
+            Format.printText("Keine ungelöste Beschwörungsformel im Inventar.");
+
+    }
+}
 class Spellscroll extends Item {
 
     String nameSpell;
 
-    public Spellscroll(String name, String nameVague, String desc, String descInRoom, String onPickup, String nameSpell) {
+    public Spellscroll(String id, String name, String nameVague, String desc, String descInRoom, String onPickup, String nameSpell) {
+        this.id = id;
         this.name = name;
         this.nameVague = nameVague;
         this.desc = desc;

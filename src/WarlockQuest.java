@@ -2,7 +2,7 @@ import java.util.Scanner;
 
 public class WarlockQuest {
 
-    static String version = "v0.5.12";
+    static String version = "v0.5.13";
 
     static boolean loopMainMenu = true;
 
@@ -59,11 +59,16 @@ public class WarlockQuest {
                     case "info":
                     case "credits": info(); break;
                     case "tipp": Evocation.hint(); break;
+                    case "laden":
+                    case "load": Format.printText("Ladefunktion folgt in Kürze."); break;
+                    case "save":
+                    case "speichern": Format.printText("Speicherfunktion folgt in Kürze."); break;
                     case "ende": quit(); break;
                     case "nenn mir einen namen": Riddles.showName(); break;
                     case "stell mir ein rätsel": Riddles.nextRiddle(); break;
                     case "löse ein rätsel": Riddles.showAnswer(); break;
-                    case "ich bin der geist, der stets verneint!": Player.cheatAllDemsAndSpells(); break;
+                    case "ich bin der geist, der stets verneint!": cheatAllDemsAndSpells(); break;
+                    case "gamestate": checkGameState(); break;
                     default: Format.printText("Sprich deutlich!"); break;
                 }
             } else {
@@ -87,6 +92,20 @@ public class WarlockQuest {
         }
     }
 
+    public static void enterToContinue() {
+        System.out.println();
+        Format.printText("(Weiter mit Eingabetaste …)");
+        System.out.print(Format.indent + "> ");
+        try {
+            do {
+                System.in.read();
+            } while(System.in.available() > 0);
+
+        }
+        catch(Exception e){
+            System.out.println("ERROR: " + e.getMessage());
+        }
+    }
     public static void mainMenu(){
         System.out.println();
         Format.printCentered("=====================");
@@ -104,7 +123,7 @@ public class WarlockQuest {
             System.out.println();
             switch (input) {
                 case "1": loopMainMenu = false; break;
-                case "2": load(); break;
+                case "2": loadDummy(); break;
                 case "3": info(); break;
                 case "0": quit(); break;
                 default: Format.printCentered("Ungültige Eingabe."); break;
@@ -112,34 +131,38 @@ public class WarlockQuest {
         }
 
     }
-
-    public static void save(){}
-    public static void load(){
+    public static void loadDummy(){
         Format.printText("Funktion noch in Entwicklung. Neues Spiel wird gestartet.");
         System.out.println();
         loopMainMenu = false;
         WarlockQuest.enterToContinue();
     }
-
-    public static void enterToContinue() {
+    public static void info(){
+        Format.printLineFooter();
+        Format.printText("WARLOCK QUEST " + version);
         System.out.println();
-        Format.printText("(Weiter mit Eingabetaste …)");
-        System.out.print(Format.INDENT + "> ");
-        try {
-            do {
-                System.in.read();
-            } while(System.in.available() > 0);
-
-        }
-        catch(Exception e){
-            System.out.println("ERROR: " + e.getMessage());
-        }
+        Format.printText("Hexenmeister Maleficarius will aus dem Kerker ausbrechen und den König stürzen!");
+        Format.printText("Ein Textadventure mit Dialogen, Rätseln, Kampfsystem, Alchemiesystem und mehr.");
+        System.out.println();
+        Format.printText("Erdacht und umgesetzt von Ivo Haarmann, handgetippt am Ammersee (2026/27).");
+        //System.out.println();
+        //System.out.println("Mit besonderem Dank an meine Trainer.");
+        System.out.println();
+        Format.printText("Herzlichen Dank an die Betatester für die wertvollen Rückmeldungen:");
+        Format.printText("- Sebastian Bathiany");
+        System.out.println();
+        Format.printLineFooter();
     }
-
+    public static void quit(){
+        System.out.println();
+        Format.printLineHeader("Auf Wiedersehen");
+        System.out.println();
+        System.exit(0);
+    }
     public static void callToAction(){
         System.out.println();
         Format.printText("+++ Zeit zu handeln! +++");
-        System.out.print(Format.INDENT);
+        System.out.print(Format.indent);
         System.out.print("> ");
         input = sc.nextLine().toLowerCase().trim();
     }
@@ -155,7 +178,6 @@ public class WarlockQuest {
             Player.moved = false;
         }
     }
-
     public static void use(String[] inputSplit){
         if (inputSplit[1].contains("trank") && !inputSplit[1].contains("gurt")) {
             Potion.drink(inputSplit[1]);
@@ -173,48 +195,21 @@ public class WarlockQuest {
             Player.room.useItem(inputSplit[1]);
         }
     }
-
-    public static void info(){
-        Format.printLineFooter();
-        Format.printText("WARLOCK QUEST " + version);
-        System.out.println();
-        Format.printText("Hexenmeister Maleficarius will aus dem Kerker ausbrechen und den König stürzen!");
-        Format.printText("Ein Textadventure mit Dialogen, Rätseln, Kampfsystem, Alchemiesystem und mehr.");
-        System.out.println();
-        Format.printText("Erdacht und umgesetzt von Ivo Haarmann, handgetippt am Ammersee (2026/27).");
-        //System.out.println();
-        //System.out.println("Mit besonderem Dank an meine Trainer.");
-        System.out.println();
-        Format.printText("Herzlichen Dank an die Betatester für die wertvollen Rückmeldungen:");
-        Format.printText("- Sebastian Bathiany");
-        System.out.println();
-        Format.printLineFooter();
-    }
-
-    public static void quit(){
-        System.out.println();
-        Format.printLineHeader("Auf Wiedersehen");
-        System.out.println();
-        System.exit(0);
-    }
-
     public static void demoFinished(){
         ASCII.congrats();
         System.out.println("Die Demo von Warlock Quest endet hier – vielen Dank fürs Spielen!");
         System.out.println("Komm gerne für die Vollversion zurück, wenn sie fertig ist.");
         System.exit(0);
     }
-
     public static void battleTest(){
         Player.curZ = 2;
         Player.curY = 2;
         Player.curX = 2;
         Format.printText("Ich bin der Geist, der stets verneint!");
-        Player.cheatAllDemsAndSpells();
+        cheatAllDemsAndSpells();
         System.out.println();
         gameLoop();
     }
-
     public static void startInRoom(int z, int y, int x){
         Player.curZ = z;
         Player.curY = y;
@@ -222,6 +217,20 @@ public class WarlockQuest {
         System.out.printf("\nENTWICKLER-FEATURE: Du beginnst in Raum %d%d%d.\n", z, y, x);
         System.out.println();
         gameLoop();
+    }
+    public static void cheatAllDemsAndSpells() {
+        for (Demon d : BuildItems.freeDem)
+            if (!Player.team.contains(d))
+                Player.team.add(d);
+        for (Spell s : BuildItems.freeSpells)
+            if (!Player.spellbook.contains(s))
+                Player.spellbook.add(s);
+        Format.printText("Und das mit Recht; denn alles was entsteht,");
+        Format.printText("Ist wert, dass es zugrunde geht.");
+    }
+    public static void checkGameState(){
+        System.out.println("ENTWICKLER-FEATURE:");
+        System.out.println(GameState.capture());
     }
 
 }

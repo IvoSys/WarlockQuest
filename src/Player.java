@@ -7,7 +7,7 @@ public class Player {
     static int spellpower = 10;
     static int level = 1;
 
-    static ArrayList<Item> inv = new ArrayList<>();
+    static ArrayList<Item> inventory = new ArrayList<>();
     static ArrayList<Spell> spellbook = new ArrayList<>();
     static ArrayList<Demon> team = new ArrayList<>();
     static int counterKO;
@@ -56,7 +56,7 @@ public class Player {
         boolean inRoomObjects = false;
         boolean isPerson = false;
 
-        for (Item i : inv) {                                // Inventar durchsuchen,
+        for (Item i : inventory) {                                // Inventar durchsuchen,
             if (input.contains(i.name.toLowerCase())) {     // bei Treffer Beschreibung ausgeben
                 Format.printText(i.desc);
                 if (i == BuildItems.bagAlche) {             // Bei bestimmten Items außerdem Methode starten
@@ -140,8 +140,8 @@ public class Player {
                         Format.printText("Du erhältst die " + i.name + ".");
                         Spell.learnOnTake(((Spellscroll) i).nameSpell);
                     } else {
-                        inv.add(i);
-                        System.out.printf(Format.INDENT + "Du nimmst an dich: %s \n", i.name);
+                        inventory.add(i);
+                        System.out.printf(Format.indent + "Du nimmst an dich: %s \n", i.name);
                         if (i.onPickup != null)
                             Format.printText(i.onPickup);
                     }
@@ -163,8 +163,8 @@ public class Player {
                         Format.printText("Du erhältst die " + o.loot.name + ".");
                         Spell.learnOnTake(((Spellscroll) o.loot).nameSpell);
                     } else {
-                        inv.add(o.loot);
-                        System.out.print(Format.INDENT);
+                        inventory.add(o.loot);
+                        System.out.print(Format.indent);
                         System.out.printf("Du nimmst an dich: %s \n", o.loot.name);
                     }
                     o.loot = null;
@@ -209,10 +209,10 @@ public class Player {
     public static void showInv() {
         Format.printMenuHeader("Inventar");
         boolean empty = true;
-        for (Item i : inv) {
+        for (Item i : inventory) {
             if ((i instanceof Ingredience) || (i instanceof Potion) || (i instanceof CoreItem))
                 continue;
-            System.out.printf(Format.INDENT + "· %s ", i.name);
+            System.out.printf(Format.indent + "· %s ", i.name);
             if (i.num > 1)
                 System.out.printf("[%d] \n", i.num);
             else
@@ -227,9 +227,9 @@ public class Player {
         Format.printMenuSubHeader("Tränke");
         //System.out.println("Verwende diese Tränke AUSSERHALB von Kämpfen:");
         boolean noPotion = true;
-        for (Item i : inv) {
+        for (Item i : inventory) {
             if (i instanceof Potion) {
-                System.out.printf(Format.INDENT + "· %s [%d]\n", i.name, i.num);
+                System.out.printf(Format.indent + "· %s [%d]\n", i.name, i.num);
                 Format.printText("  " + i.desc);
                 noPotion = false;
             }
@@ -242,9 +242,9 @@ public class Player {
         Format.printMenuSubHeader("Alchemiezutaten");
         //System.out.println("Braue Tränke aus diesen Zutaten:");
         boolean noIngred = true;
-        for (Item i : inv) {
+        for (Item i : inventory) {
             if (i instanceof Ingredience) {
-                System.out.printf(Format.INDENT + "· %s [%d] \n", i.name, i.num);
+                System.out.printf(Format.indent + "· %s [%d] \n", i.name, i.num);
                 noIngred = false;
             }
         }
@@ -254,9 +254,9 @@ public class Player {
         System.out.println();
 
         Format.printMenuSubHeader("Wichtige Habseligkeiten");
-        for (Item i : inv) {
+        for (Item i : inventory) {
             if (i instanceof CoreItem) {
-                System.out.printf(Format.INDENT + "· %s \n", i.name);
+                System.out.printf(Format.indent + "· %s \n", i.name);
             }
         }
         Format.printMenuFooter();
@@ -264,9 +264,9 @@ public class Player {
     public static void showIngredients() {
         boolean noIngred = true;
         Format.printMenuHeader("Alchemiezutaten");
-        for (Item i : inv) {
+        for (Item i : inventory) {
             if (i instanceof Ingredience) {
-                System.out.printf(Format.INDENT + "· %s [%d] \n", i.name, i.num);
+                System.out.printf(Format.indent + "· %s [%d] \n", i.name, i.num);
                 noIngred = false;
             }
         }
@@ -278,9 +278,9 @@ public class Player {
     public static void showDemons() {
         Format.printLineHeader(BuildItems.bookCodex.name);
         for (Demon d : Player.team) {
-            System.out.print(Format.INDENT + d.name.toUpperCase());
+            System.out.print(Format.indent + d.name.toUpperCase());
             System.out.println(", " + d.altName);
-            System.out.printf(Format.INDENT + "Leben: %3d/%-3d HP      Macht: %d      Gewandheit: %d\n", d.hp, d.hpMax, d.power, d.dex);
+            System.out.printf(Format.indent + "Leben: %3d/%-3d HP      Macht: %d      Gewandheit: %d\n", d.hp, d.hpMax, d.power, d.dex);
             Format.printText(d.desc);
             System.out.println();
             Format.printText("1. " + d.attackName);
@@ -302,13 +302,13 @@ public class Player {
         Format.printLineHeader("Zauberbuch");
         for (Spell i : spellbook) {
             count++;
-            System.out.printf(Format.INDENT + "%d) %s \n", count, i.name.toUpperCase());
-            System.out.printf(Format.INDENT + "Manakosten: %d ", i.mpCost);
+            System.out.printf(Format.indent + "%d) %s \n", count, i.name.toUpperCase());
+            System.out.printf(Format.indent + "Manakosten: %d ", i.mpCost);
             if (i.dur != 0)
                 System.out.printf("\t\tDauer: %d Runden\n", i.dur);
             else
                 System.out.println();
-            System.out.printf(Format.INDENT + "%s \n\n", i.desc);
+            System.out.printf(Format.indent + "%s \n\n", i.desc);
             empty = false;
         }
         if (empty) {
@@ -319,10 +319,10 @@ public class Player {
     public static void showPotions() {
         boolean noPotion = true;
         Format.printMenuHeader("Tränke");
-        for (Item i : inv) {
+        for (Item i : inventory) {
             if (i instanceof Potion) {
-                System.out.printf(Format.INDENT + "· %s [%d]\n", i.name, i.num);
-                System.out.printf(Format.INDENT + "  %s \n", i.desc);
+                System.out.printf(Format.indent + "· %s [%d]\n", i.name, i.num);
+                System.out.printf(Format.indent + "  %s \n", i.desc);
                 noPotion = false;
             }
         }
@@ -333,13 +333,13 @@ public class Player {
     }
     public static void showStatus() {
         Format.printMenuHeader("Status");
-        System.out.printf(Format.INDENT + "Maleficarius: \t%d/%d MP \n", mp, mpMax);
-        System.out.printf(Format.INDENT + "Hexenmeister der Stufe %d \n", level);
-        System.out.printf(Format.INDENT + "Zaubermacht: %d \n", spellpower);
+        System.out.printf(Format.indent + "Maleficarius: \t%d/%d MP \n", mp, mpMax);
+        System.out.printf(Format.indent + "Hexenmeister der Stufe %d \n", level);
+        System.out.printf(Format.indent + "Zaubermacht: %d \n", spellpower);
         Format.printMenuDivider("-");
         boolean noDemon = true;
         for (Demon i : team) {
-            System.out.printf(Format.INDENT + "%s: \t%d/%d HP \n", i.name, i.hp, i.hpMax);
+            System.out.printf(Format.indent + "%s: \t%d/%d HP \n", i.name, i.hp, i.hpMax);
             noDemon = false;
         }
         if (noDemon) {
@@ -347,9 +347,9 @@ public class Player {
         }
         Format.printMenuDivider("-");
         boolean noPotion = true;
-        for (Item i : inv) {
+        for (Item i : inventory) {
             if (i instanceof Potion) {
-                System.out.printf(Format.INDENT + "· %s [%d]\n", i.name, i.num);
+                System.out.printf(Format.indent + "· %s [%d]\n", i.name, i.num);
                 noPotion = false;
             }
         }
@@ -383,6 +383,19 @@ public class Player {
         }
         return !alreadyMax;
     }
+    public static void setLevel(int level) {
+        switch (level) {
+            case 1: mpMax = 50; spellpower = 10; break;
+            case 2: mpMax = 65; mp = mpMax; spellpower = 13; break;
+            case 3: mpMax = 80; mp = mpMax; spellpower = 16; break;
+            case 4: mpMax = 100; mp = mpMax; spellpower = 20; break;
+            case 5: mpMax = 125; mp = mpMax; spellpower = 25; break;
+            default: System.out.println("ERROR: Spielerstufe nicht erkannt."); mpMax = 50; spellpower = 10; break;
+        }
+        for (Demon demon : team) {
+            demon.toPlayerLevel();
+        }
+    }
 
     public static boolean applyMpCost(int mpCost) {
         if (mp - mpCost >= 0) {
@@ -391,17 +404,6 @@ public class Player {
         } else {
             return false;
         }
-    }
-
-    public static void cheatAllDemsAndSpells() {
-        for (Demon d : BuildItems.freeDem)
-            if (!team.contains(d))
-                team.add(d);
-        for (Spell s : BuildItems.freeSpells)
-            if (!spellbook.contains(s))
-                spellbook.add(s);
-        Format.printText("Und das mit Recht; denn alles was entsteht,");
-        Format.printText("Ist wert, dass es zugrunde geht.");
     }
 
 }

@@ -11,7 +11,7 @@ public class Story {
     static String daimonDidNotUnderstand = "Was nuschelst du da in deinen Ziegenbart?";
 
     public static void inputLine() {
-        System.out.print(Format.INDENT);
+        System.out.print(Format.indent);
         System.out.print("> ");
         input = sc.nextLine().toLowerCase().trim();
     }
@@ -32,7 +32,7 @@ class Daimon extends Story {
     }
     // region Daimon-Dialoge
     public static void intro() {
-        Format.printText("DAIMON: \"Malefiz, alter Halunke, da hast du dir aber was eingebrockt!");
+        Format.printText("DAIMON: \"Malefiz, alter Halunke, da hast du dir aber etwas eingebrockt!");
         Format.printText("Kein Wunder, dass ein Griesgram wie du irgendwann im Kerker endet.\"");
         System.out.println();
         Format.printText("Daimon, dein persönliches Teufelchen, erscheint in einer aufbrausenden Flamme, hockt sich betont lässig auf deine Schulter und spielt schelmisch mit seiner Schwanzspitze.");
@@ -155,7 +155,7 @@ class Daimon extends Story {
             Format.printDaimon("Ich bin nicht SO ein Dämon!");
         } else {
             refuseViolence++;
-            System.out.print(Format.INDENT);
+            System.out.print(Format.indent);
             System.out.printf("DAIMON: \"Ich sag's dir jetzt zum %d. Mal: Ich bin nicht SO ein Dämon!\" \n", refuseViolence);
         }
     }
@@ -268,7 +268,7 @@ class Dialogue extends Story {
     }
 
     public static void dialogue020() {
-        if (!Player.inv.contains(BuildItems.cheeseBread) && !Player.inv.contains(BuildItems.sandwich)) {
+        if (!Player.inventory.contains(BuildItems.cheeseBread) && !Player.inventory.contains(BuildItems.sandwich)) {
             Format.printText("STIMME HINTER DER TÜR: \"Alfred? ALFRED! Schleichst du da draußen herum?");
             System.out.println();
             Format.printText("Wähle eine Antwort:");
@@ -283,7 +283,7 @@ class Dialogue extends Story {
                 default: Format.printText("STIMME HINTER DER TÜR: \"Alfred, mit dem Herumgedruckse wird das noch länger nichts mit der Beförderung. Sei nicht so ein Waschlappen und bring mir mein abendliches Käsebrot. Und zwar WIE ÜBRLICH, und ein wenig zackig!\""); break;
             }
         }
-        else if (Player.inv.contains(BuildItems.cheeseBread)) {
+        else if (Player.inventory.contains(BuildItems.cheeseBread)) {
             Format.printText("STIMME HINTER DER TÜR: \"Alfred? Hast du endlich mein Käsebrot? Hast du's auch richtig gemacht?");
             System.out.println();
             Format.printText("Wähle eine Antwort:");
@@ -300,7 +300,7 @@ class Dialogue extends Story {
             }
         }
 
-        else if (Player.inv.contains(BuildItems.sandwich)) {
+        else if (Player.inventory.contains(BuildItems.sandwich)) {
             Format.printText("STIMME HINTER DER TÜR: \"Alfred? Hast du endlich mein Käsebrot? Hast du's auch richtig gemacht?");
             System.out.println();
             Format.printText("Wähle eine Antwort:");
@@ -339,8 +339,7 @@ class Intro extends Story {
     // region Intro-Methoden
     public static void intro() {
         Format.printText("Dieses Mal ist der König zu weit gegangen!");
-        Format.printText("Du, Maleficarius Liebwerk, der größte Hexenmeister, Alchemist und Dämonologe im Diesseits, sollst \"ethisch nicht mehr tragbar\" sein?! Lächerlich! Wo stünde dieses kümmerliche Reich schon ohne deine Forschung?");
-        Format.printText("\"Aber Meister Liebwerk, Ihr lÄsTeRt DeR ScHöPfUnG GoTtEs!\". Pahh!");
+        Format.printText("Du, Maleficarius Liebwerk, der größte Hexenmeister, Alchemist und Dämonologe im Diesseits, sollst \"ethisch nicht mehr tragbar\" sein?! Lächerlich! Wo stünde dieses Reich schon ohne deine Forschung? \"Aber Meister Liebwerk, Ihr lÄsTeRt DeR ScHöPfUnG GoTtEs!\". Pahh!");
         System.out.println();
         Format.printText("Und dann haben sie dich in den Kerker geworfen. Bauerntrampel ohne Ambition oder Vorstellungskraft! Es wird Zeit, den König über kleiner Flamme zu rösten!");
         System.out.println();
@@ -350,7 +349,7 @@ class Intro extends Story {
     public static void needHelp() {
         Format.printText("Du hast dich etwas beruhigt. Also, wie ging das Ganze hier noch gleich?");
         Format.printText("Anleitung anzeigen? (j/n)");
-        System.out.print(Format.INDENT);
+        System.out.print(Format.indent);
         System.out.print("> ");
 
         input = sc.nextLine().toLowerCase().trim();
@@ -488,7 +487,7 @@ class Riddles extends Story {
 
     public static void showAnswer(){
         String answer = "Das ist natürlich: ";
-        System.out.println("Wie lautet das Rätsel?");
+        Format.printText("Wie lautet das Rätsel?");
         inputLine();
         if (input.contains(riddleText01.toLowerCase()))
             Format.printText(answer + riddleSolv01);
@@ -510,7 +509,7 @@ class Riddles extends Story {
 class Tutorials extends Story {
 
     public static void printRow(String cell1, String cell2, String cell3) {
-        System.out.print(Format.INDENT);
+        System.out.print(Format.indent);
         System.out.printf("%-19s| %-17s| %-47s\n", cell1, cell2, cell3);
     }
 
@@ -595,9 +594,7 @@ class Tutorials extends Story {
         System.out.println();
         Format.printText("Den meisten konventionellen Angriffen kann mit gewisser Chance ausgewichen werden. Die Flüche eines Hexenmeisters binden sich an die Seele eines Wesens und verfehlen niemals.");
         System.out.println();
-        Format.printText("Du kannst einen neuen Dämon beschwören, anschließend sind aber zuerst die Gegner an der Reihe. Zu jedem Zeitpunkt kann nur ein Dämon im Kampf sein.");
-        System.out.println();
-        Format.printText("Fallen die HP eines Dämons auf 0, kannst du einen neuen beschwören. Nach dem Kampf erhalten besiegte Dämonen 1 HP zurück. Wurden alle deine Dämonen besiegt, ist Maleficarius' Ende gekommen.");
+        Format.printText("Zu jedem Zeitpunkt kann nur einer deiner Dämonen im Kampf sein. Wählst du die Option Beschwören oder fallen die HP deines Dämons auf 0, kannst du einen anderen herbeirufen. Nach dem Kampf erhalten besiegte Dämonen 1 HP zurück. Wurden alle Dämonen besiegt, ist Maleficarius' Ende gekommen.");
         System.out.println();
 
         Format.printLineFooter();

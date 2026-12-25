@@ -46,16 +46,16 @@ public abstract class Enemy {
     //Dmg-Setter
     public void applyDmgEvade(int dmg){
         if (Battle.rnd.nextInt(100) < dex)
-            Format.printText(Format.INDENT + name + " weicht aus!");
+            Format.printText(Format.indent + name + " weicht aus!");
         else {
             hp -= dmg;
-            System.out.printf(Format.INDENT.repeat(2) + "%s erleidet %d Schaden", name, dmg);
+            System.out.printf(Format.indent.repeat(2) + "%s erleidet %d Schaden", name, dmg);
             if (hp > 0) {
                 System.out.println(".");
             } else {
                 System.out.println(" und stirbt.");
                 if (onDeath != null)
-                    System.out.printf(Format.INDENT + "%s: \"%s\"\n", name, onDeath);
+                    System.out.printf(Format.indent + "%s: \"%s\"\n", name, onDeath);
                 die();
             }
         }
@@ -63,19 +63,19 @@ public abstract class Enemy {
 
     public void applyDmg(int dmg){
         hp -= dmg;
-        System.out.printf(Format.INDENT.repeat(2) + "%s erleidet %d Schaden", name, dmg);
+        System.out.printf(Format.indent.repeat(2) + "%s erleidet %d Schaden", name, dmg);
         if (hp > 0) {
             System.out.println(".");
         } else {
             System.out.println(" und stirbt.");
             if (onDeath != null)
-                System.out.printf(Format.INDENT + "%s: \"%s\"\n", name, onDeath);
+                System.out.printf(Format.indent + "%s: \"%s\"\n", name, onDeath);
             die();
         }
     }
 
     public void applyMaidenDmg(int dmg){
-        System.out.printf(Format.INDENT + "%s verletzt sich durch den Fluch \"%s\" selbst: ", name, BuildItems.ironMaiden.name);
+        System.out.printf(Format.indent + "%s verletzt sich durch den Fluch \"%s\" selbst: ", name, BuildItems.ironMaiden.name);
         applyDmg(dmg);
     }
 
@@ -84,14 +84,14 @@ public abstract class Enemy {
         if (potions > 0) {
             hp += potionStr;
             potions -= 1;
-            System.out.printf(Format.INDENT + "%s trinkt einen Heiltrank und", name);
+            System.out.printf(Format.indent + "%s trinkt einen Heiltrank und", name);
             if (hp >= hpMax) {
                 hp = hpMax;
                 System.out.println(" ist wieder kerngesund.");
             } else
                 System.out.printf(" heilt sich um %d HP. \n", potionStr);
         } else {
-            System.out.printf(Format.INDENT + "%s hat keinen Heiltrank mehr.", name);
+            System.out.printf(Format.indent + "%s hat keinen Heiltrank mehr.", name);
         }
     }
 
@@ -100,7 +100,7 @@ public abstract class Enemy {
         if (hp > hpMax) {
             hp = hpMax;
         }
-        System.out.printf(Format.INDENT.repeat(2) + "%s wird um %d HP geheilt", name, heal);
+        System.out.printf(Format.indent.repeat(2) + "%s wird um %d HP geheilt", name, heal);
         if (hp == hpMax)
             System.out.println(" und ist wieder kerngesund.");
         else
@@ -135,11 +135,11 @@ public abstract class Enemy {
     public int attack(){
         int dmg = rnd.nextInt(6) + power;
         if (inIronMaiden) {
-            System.out.printf(Format.INDENT + "\"%s\" wirkt:\n", BuildItems.ironMaiden.name);
+            System.out.printf(Format.indent + "\"%s\" wirkt:\n", BuildItems.ironMaiden.name);
             applyMaidenDmg(dmg);
         }
         if (Battle.demon == BuildItems.dem02 && BuildItems.dem02.isBlazing && meele) {
-            System.out.printf(Format.INDENT + "%s ist in Flammen gehüllt:\n", BuildItems.dem02.name);
+            System.out.printf(Format.indent + "%s ist in Flammen gehüllt:\n", BuildItems.dem02.name);
             applyDmg(BuildItems.dem02.power / 2);
         }
         return dmg;
@@ -197,7 +197,7 @@ class Guard extends Enemy{
     @Override
     public int attack(){
         battlecry();
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 
@@ -220,7 +220,7 @@ class Watchdog extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 }
@@ -242,7 +242,7 @@ class Soldier extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 
@@ -265,7 +265,7 @@ class Archer extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 
@@ -289,7 +289,7 @@ class Apprentice extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 
@@ -315,13 +315,13 @@ class Novice extends Enemy {
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return super.attack();
     }
 
     @Override
     public int heal() {
-        System.out.printf(Format.INDENT + "%s wirkt einen Heilzauber:\n", name);
+        System.out.printf(Format.indent + "%s wirkt einen Heilzauber:\n", name);
         casts--;
         return super.heal();
     }
@@ -363,14 +363,14 @@ class Knight extends Enemy{
     public void applyDmgEvade(int dmg){
         if (Battle.rnd.nextInt(100) < (dex + block)) {     // Ritter ist nicht schnell, hat aber eine solide Chance zum Blocken und Parieren.
             if (Battle.demon.melee) {
-                Format.printText(Format.INDENT + name + " pariert den Schlag und kontert!");
+                Format.printText(Format.indent + name + " pariert den Schlag und kontert!");
                 Battle.counterAtk = true;
             } else
-                Format.printText(Format.INDENT + name + " blockt den Angriff mit dem Schild.");
+                Format.printText(Format.indent + name + " blockt den Angriff mit dem Schild.");
         }
         else {
             hp -= dmg;
-            System.out.printf(Format.INDENT.repeat(2) + "%s erleidet %d Schaden", name, dmg);
+            System.out.printf(Format.indent.repeat(2) + "%s erleidet %d Schaden", name, dmg);
             if (hp > 0) {
                 System.out.println(".");
             } else {
@@ -382,7 +382,7 @@ class Knight extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 
@@ -418,7 +418,7 @@ class Ranger extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 }
@@ -441,7 +441,7 @@ class Mage extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 }
@@ -464,7 +464,7 @@ class Cleric extends Enemy {
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 
@@ -508,20 +508,20 @@ class Boss01 extends Enemy{
     public void applyDmgEvade(int dmg){
         if (Battle.rnd.nextInt(100) < dex) {
             if (Battle.demon.melee) {
-                Format.printText(Format.INDENT + name + " pariert den Schlag und kontert!");
+                Format.printText(Format.indent + name + " pariert den Schlag und kontert!");
                 Battle.counterAtk = true;
             } else
-                Format.printText(Format.INDENT + name + " wehrt den Angriff mit der Klinge ab.");
+                Format.printText(Format.indent + name + " wehrt den Angriff mit der Klinge ab.");
         }
         else {
             hp -= dmg;
-            System.out.printf(Format.INDENT.repeat(2) + "%s erleidet %d Schaden", name, dmg);
+            System.out.printf(Format.indent.repeat(2) + "%s erleidet %d Schaden", name, dmg);
             if (hp > 0) {
                 System.out.println(".");
             } else {
                 System.out.println(" und stirbt.");
                 if (onDeath != null)
-                    System.out.printf(Format.INDENT + "%s: \"%s\"", name, onDeath);
+                    System.out.printf(Format.indent + "%s: \"%s\"", name, onDeath);
                 die();
             }
         }
@@ -567,7 +567,7 @@ class Boss02 extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 }
@@ -588,7 +588,7 @@ class Boss03 extends Enemy{
 
     @Override
     public int attack(){
-        System.out.printf(Format.INDENT + "%s greift mit %s an:\n", name, weapon);
+        System.out.printf(Format.indent + "%s greift mit %s an:\n", name, weapon);
         return (super.attack());
     }
 }
